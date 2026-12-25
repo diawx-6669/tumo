@@ -30,7 +30,7 @@ describe('ответы по данным', () => {
   it('контрольные примеры', () => {
     expect(answer('Менің келесі воркшопым қашан?', d('2018'), 'ru')).toMatchObject({ language: 'kk', text: expect.stringContaining('12 қаңтар') });
     expect(answer('Сколько пропусков в декабре?', d('2005'), 'kk')).toMatchObject({ language: 'ru', text: 'В декабре 4 пропуска.' });
-    expect(answer('Куда идти?', d('2023'), 'ru')!.text).toBe('Сегодня, 14:30–16:30: Workshop room 9, 3 этаж.');
+    expect(answer('Куда идти?', d('2023'), 'ru')!.text).toBe('Сегодня, 14:30–16:30: Workshop room 9, 3\u00a0этаж.');
     expect(answer('что сдать', d('2023'), 'ru')).toMatchObject({ text: 'Для Generative AI Level 1 осталось 1 из 3.', action: { target: { screen: 'path', activityId: 'GENAI-04' } } });
     const f = answer('почему freeze', d('2046'), 'ru')!;
     expect(f.facts.join(' ')).toContain('не указывают');

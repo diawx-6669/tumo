@@ -1,3 +1,4 @@
+import { spawn } from 'node:child_process';
 import { existsSync, rmSync } from 'node:fs';
 import { networkInterfaces } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
@@ -28,7 +29,11 @@ const listen = (port: number) => {
       for (const n of Object.values(networkInterfaces()).flat()) if (n && n.family === 'IPv4' && !n.internal) console.log(`  С телефона в той же сети: http://${n.address}:${port}`);
     }
     console.log('  Остановить: Ctrl + C\n');
-    process.send?.({ port });
+    if (process.argv.includes('--open')) {
+      const url = `http://localhost:${port}`;
+      const [cmd, args] = process.platform === 'darwin' ? ['open', [url]] : process.platform === 'win32' ? ['cmd', ['/c', 'start', '', url]] : ['xdg-open', [url]];
+      spawn(cmd as string, args as string[], { stdio: 'ignore', detached: true }).on('error', () => {}).unref();
+    }
   });
   for (const sig of ['SIGINT', 'SIGTERM'] as const) process.once(sig, () => { server.close(); process.exit(0); });
 };

@@ -10,6 +10,7 @@
 .fam-req li { display: grid; grid-template-columns: 20px 1fr auto; gap: 10px; align-items: center; min-height: 40px; }
 .fam-req .icon { color: var(--muted); }
 .fam-req .is-done .icon { color: var(--ok); }
+.fam-never li { display: grid; grid-template-columns: 20px 1fr; gap: 10px; padding: 5px 0; }
 .fam-week { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; text-align: center; }
 .fam-week .btn { padding: 0; }
 .fam-make { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); }

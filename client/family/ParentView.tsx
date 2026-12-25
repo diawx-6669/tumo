@@ -6,7 +6,8 @@ import { Button, Chip, Icon } from '../ui';
 /** Одна сводка для предпросмотра ученика и для настоящей ссылки. Чего нет в ответе сервера, того нет на экране */
 export function ParentView({ s, lang, small }: { s: ParentSummary; lang: Language; small?: boolean }) {
   const t = makeT(lang);
-  const [week, setWeek] = useState(0);
+  // эта неделя только началась, поэтому сначала показываем последнюю полную
+  const [week, setWeek] = useState(s.weeks.length > 1 ? 1 : 0);
   const p = s.progress, a = s.attendance, c = s.schedule;
   const w = s.weeks[Math.min(week, s.weeks.length - 1)];
   return (

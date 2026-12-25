@@ -54,7 +54,7 @@ export const roomLabel = (room: RoomId | null, lang: Language): string => {
   if (room === 'Кафе') return 'Кафе';
   return `Workshop room ${room}`;
 };
-export const floorLabel = (floor: number, lang: Language) => (lang === 'kk' ? `${floor}-\u2060қабат` : `${floor} этаж`);
+export const floorLabel = (floor: number, lang: Language) => (lang === 'kk' ? `${floor}-\u2060қабат` : `${floor}\u00a0этаж`);
 export const placeLabel = (room: RoomId | null, floor: number | null, lang: Language) => (room && floor ? `${roomLabel(room, lang)}, ${floorLabel(floor, lang)}` : roomLabel(room, lang));
 
 export const sessionTitle = (s: Pick<SessionItem, 'kind' | 'title'>, lang: Language): string => {
