@@ -8,6 +8,7 @@ type Sub = { lang: Language; day: number; hour: number; until: number };
 type Reply = {
   mode: 'demo' | 'live';
   subscription: Sub | null;
+  chatNumber?: string;
   link?: string;
   deadline?: number;
   message?: string;
@@ -128,6 +129,13 @@ export function WhatsApp({ childRef, language, expires }: Props) {
     return failed ? (
       <Note tone="wait">{t('WhatsApp временно недоступен.', 'WhatsApp уақытша қолжетімсіз.')}</Note>
     ) : null;
+  const draft = demo
+    ? t('Здравствуйте! Хочу узнать, как пользоваться семейным кабинетом TUMO Qadam.',
+        'Сәлеметсіз бе! TUMO Qadam отбасы кабинетін қалай қолдануға болады?')
+    : chat('Сводка', 'Қорытынды');
+  const directChat = status.chatNumber && /^[1-9]\d{6,14}$/.test(status.chatNumber)
+    ? 'https://wa.me/' + status.chatNumber + '?text=' + encodeURIComponent(draft)
+    : null;
   const label = demo ? t('Демо', 'Демо') : sub ? t('Подключено', 'Қосылды') : t('Настроить', 'Баптау');
   return (
     <section className="qwa no-print">
@@ -155,11 +163,26 @@ export function WhatsApp({ childRef, language, expires }: Props) {
       <div hidden={!open} id={id}>
         <div className="qwa-panel">
           <div className="stack stack--s">
+            {directChat && (demo || sub) && !invite && (
+              <>
+                <a className="btn btn--main" target="_blank" rel="noopener noreferrer" href={directChat}>
+                  <Icon name="chat" />
+                  {t('Открыть WhatsApp', 'WhatsApp ашу')}
+                </a>
+                <p className="small muted">
+                  {demo
+                    ? t('Откроется чат с командой Qadam. Проверьте текст и отправьте его сами.',
+                        'Qadam командасымен чат ашылады. Мәтінді тексеріп, өзіңіз жіберіңіз.')
+                    : t('Отправьте команду, чтобы получить ссылку на кабинет.',
+                        'Кабинет сілтемесін алу үшін пәрменді жіберіңіз.')}
+                </p>
+              </>
+            )}
             {demo && (
               <Note tone="none" title={t('Пробный режим', 'Сынақ режимі')}>
                 {t(
-                  'Сообщения остаются на этой странице. Номер телефона не нужен.',
-                  'Хабарламалар тек осы бетте көрсетіледі. Телефон нөмірі қажет емес.',
+                  'Попробуйте команды на сайте без отправки в WhatsApp.',
+                  'Пәрмендерді WhatsApp-қа жібермей, сайтта сынап көріңіз.',
                 )}
               </Note>
             )}
@@ -210,7 +233,7 @@ export function WhatsApp({ childRef, language, expires }: Props) {
                   />
                 )}
                 <Button
-                  variant="main"
+                  variant={demo && directChat ? 'plain' : 'main'}
                   icon="chat"
                   busy={busy}
                   disabled={!demo && (!consent || tooLate)}
