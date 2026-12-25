@@ -146,7 +146,7 @@ export function createBot(d: BotDeps): QadamBot {
       await rememberExistingAttempts(provider, storage, userId, v.s);
       const profile = await provider.getProfile(v.s);
       // Ученик пришёл с конкретной страницы сайта: сразу показываем её пару в боте.
-      if (target && target !== "home") {
+      if (target) {
         const screen = await openTarget(v, target);
         if (screen) return { ...screen, text: `${t.start.linked(esc(profile.firstName)).split("\n")[0]}\n\n${screen.text}` };
       }
