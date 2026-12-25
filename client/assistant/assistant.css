@@ -1,11 +1,21 @@
 /* Модуль «Быстрые ответы». Все классы начинаются с as-, цвета только из tokens.css */
 .as-panel, .as-reject { min-width: 0; }
-.as-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s2); }
-.as-form .btn { min-height: 48px; }
+.as-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s2); padding: clamp(16px, 3vw, 32px); border-radius: var(--r-core); background: var(--accent); }
+.as-form .input { min-height: 64px; padding-inline: 20px; border-color: var(--white); font-size: 20px; }
+.as-form .input:focus { border-color: var(--ink); box-shadow: 0 0 0 3px var(--white); }
+.as-form .btn { min-height: 64px; padding-inline: 26px; border-color: var(--ink); background: var(--ink); color: var(--white); font-size: 18px; }
+.as-form .btn:hover { background: var(--ink-soft); }
+@media (max-width: 480px) { .as-form { grid-template-columns: minmax(0, 1fr); } }
 .as-topics { display: flex; flex-wrap: wrap; gap: var(--s2); }
 .as-topic { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--r-room); background: var(--white); text-align: left; line-height: 1.3; }
 .as-topic:hover { border-color: var(--ink); background: var(--mist); }
+.as-panel > .as-topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+.as-panel > .as-topics .as-topic { width: 100%; height: 100%; min-height: 92px; padding: 16px 18px; border: 0; font-size: 18px; font-weight: 700; line-height: 1.25; }
+@media (max-width: 480px) { .as-panel > .as-topics .as-topic { min-height: 60px; } }
+/* ответ встаёт сразу под полем, частые вопросы уходят ниже */
+.as-panel:has(.as-entry) > .as-topics { order: 1; }
 .as-log { display: grid; }
+.as-log > .as-entry:first-child .as-answer { font-size: clamp(22px, 5.6vw, 32px); font-weight: 800; line-height: 1.2; }
 .as-entry { padding: var(--s4) 0; border-top: 1px solid var(--line); }
 .as-answer { font-size: 18px; font-weight: 600; line-height: 1.4; }
 .as-facts { padding-left: var(--s3); border-left: 3px solid var(--line); }

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useApp } from '../context';
 import { fmtDay, fmtMonth, sessionTitle } from '../i18n';
 import { CoachMessage } from '../life';
+import { TelegramGo } from '../telegram';
 import { AttendanceChip } from '../ui';
 import { Details, FreezeGuard, MarkLegend, MarkStrip } from './parts';
 
@@ -20,22 +21,21 @@ export function AttendanceScreen({ focus }: { focus: string | null }) {
           <button type="button" aria-pressed={month === null} onClick={() => setMonth(null)}>{t('Весь период', 'Барлық кезең')}</button>
           {a.months.map((m) => <button key={m.month} type="button" aria-pressed={month === m.month} onClick={() => setMonth(m.month)}>{fmtMonth(m.month, lang)}</button>)}
         </div></header>
-      <div className="two two--wide">
-        <section className="card stack" aria-live="polite">
+        <section className={`flood att ${freeze.atRisk ? 'flood--bad' : ''}`} aria-live="polite">
           <h2>{title}</h2>
           <p className="big big--xl"><b className="sign num">{s.percent === null ? '—' : `${s.percent}%`}</b><span className="muted">{s.percent === null ? t('Нет данных', 'Дерек жоқ') : t(`${s.attended} из ${s.counted} занятий`, `${s.counted} сабақтың ${s.attended}-і`)}</span></p>
           <dl className="counts">
             {([['present', t('Посещения', 'Болды'), s.present], ['late', t('Опоздания', 'Кешікті'), s.late], ['absent', t('Пропуски', 'Келмеді'), s.absent], ['excused', t('По причине', 'Себепті'), s.excused]] as const).map(([k, l, n]) => <div key={k}><dt>{l}</dt><dd className="sign num">{n}</dd></div>)}
           </dl>
-          <Details summary={t('Как посчитано', 'Қалай есептелді')} open>
+          <Details summary={t('Как посчитано', 'Қалай есептелді')}>
             {s.percent === null ? <p>{t('Все занятия с уважительной причиной, делить не на что.', 'Барлық сабақ себепті, бөлетін сан жоқ.')}</p>
               : <p className="num">{t(`Посещения ${s.present} + опоздания ${s.late} = ${s.attended}. Вместе с пропусками занятий ${s.counted}. ${s.attended} ÷ ${s.counted} = ${s.percent}%.`, `Болды ${s.present} + кешікті ${s.late} = ${s.attended}. Қалдырғанымен бірге барлығы ${s.counted}. ${s.attended} ÷ ${s.counted} = ${s.percent}%.`)}</p>}
             <p className="small muted">{t('Опоздание считается посещением. Уважительная причина в расчёт не входит.', 'Кешігу қатысу болып саналады. Себепті келмеу есепке кірмейді.')}</p>
           </Details>
         </section>
-        <FreezeGuard f={freeze} asOf={asOf} />
-      </div>
-      <section className="card stack">
+      <FreezeGuard f={freeze} asOf={asOf} />
+      <div className="row"><TelegramGo target={freeze.atRisk ? 'risk' : 'attendance'}>{t('Открыть в Telegram', 'Telegram-да ашу')}</TelegramGo></div>
+      <section className="open stack">
         <h2>{t('Все занятия по порядку', 'Барлық сабақ ретімен')}</h2>
         {records.length ? <><MarkStrip records={records} window={freeze.window} /><MarkLegend /></> : <p className="muted">{t('В этом периоде записей нет.', 'Бұл кезеңде жазба жоқ.')}</p>}
         <Details summary={t('Показать журнал списком', 'Журналды тізіммен көрсету')}>

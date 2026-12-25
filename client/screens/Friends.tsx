@@ -23,8 +23,8 @@ export function Friends() {
     <div className="stack">
       <h1>{t('Друзья', 'Достар')}</h1>
       <div className="two">
-        <section className="card stack">
-          <div className="row row--between"><h2>{t('Приняли друг друга', 'Өзара достар')}</h2><b className="sign num">{friends.length}</b></div>
+        <section className="flood stack pals">
+          <div className="pals__head"><b className="sign num">{friends.length}</b><h2>{t('Приняли друг друга', 'Өзара достар')}</h2></div>
           {friends.length ? (
             <ul className="stack stack--s">{friends.map((f) => (
               <li key={f.ref} className="person"><span className="ava" aria-hidden="true">{f.firstName[0]}{f.lastName[0]}</span>
@@ -33,7 +33,7 @@ export function Friends() {
           ) : <Note icon="users" title={t('Принятых друзей пока нет', 'Әзірге қабылданған дос жоқ')}>{requests.length ? t('Заявки ещё ждут ответа, они в соседнем блоке.', 'Өтініштер жауап күтуде, олар көрші бөлімде.') : t('Познакомиться проще всего на занятии своей пары.', 'Өз сабағыңда танысқан оңай.')}</Note>}
         </section>
         <div className="stack">
-          <section className="card stack">
+          <section className="open stack">
             <h2>{t('Заявки', 'Өтініштер')}</h2>
             <h3>{t('Тебе', 'Саған')} <span className="num muted">{incoming.length}</span></h3>
             {incoming.length ? <ul className="stack stack--s">{incoming.map((r) => <Request key={r.ref} r={r} />)}</ul> : <p className="muted small">{t('Входящих нет.', 'Келген өтініш жоқ.')}</p>}
@@ -42,12 +42,12 @@ export function Friends() {
             {hidden.length > 0 && <><h3>{t('Скрытые', 'Жасырылған')} <span className="num muted">{hidden.length}</span></h3><ul className="stack stack--s">{hidden.map((r) => <Request key={r.ref} r={r} />)}</ul></>}
             <p className="small muted">{t('Заявка ещё не дружба и в счёт друзей не входит. Незнакомого можно скрыть, он об этом не узнает.', 'Өтініш әлі достық емес және достар санына кірмейді. Бейтаныс адамды жасыруға болады, ол мұны білмейді.')}</p>
           </section>
-          <section className="card stack stack--s">
+          <section className="open stack stack--s">
             <h2>{t('Кто тебя видит', 'Сені кім көреді')}</h2>
             <p>{t('Только принятые друзья: имя и дату дружбы. Поиска учеников здесь нет, остальные тебя не найдут.', 'Тек қабылданған достар: атың мен достық күнін. Мұнда оқушыларды іздеу жоқ, басқалар сені таба алмайды.')}</p>
             <p className="small muted">{t('Пропуски, проценты и замечания друзья не видят никогда.', 'Қалдырған сабақты, пайыз бен ескертулерді достарың ешқашан көрмейді.')}</p>
           </section>
-          <section className="card">
+          <section className="open">
             <h2>{t('Когда пересечёмся', 'Қашан кездесеміз')}</h2>
             <Switch label={t('Показывать друзьям мою пару', 'Сабақ уақытымды достарыма көрсету')} hint={t('Совпадение увидите оба и только если включили оба. Кабинет, пропуски и статус не видны никому.', 'Екеуің де қоссаңдар ғана сәйкестікті екеуің көресіңдер. Кабинет, қалдырған сабақ және мәртебе ешкімге көрінбейді.')} checked={me.privacy.showPairToFriends} disabled={busy} onChange={(v) => run(api.setPrivacy(v), v ? t('Включено', 'Қосылды') : t('Выключено, совпадения скрыты', 'Өшірілді, сәйкестіктер жасырылды'))} />
             {me.privacy.showPairToFriends && <p className="small">{met ? t(`Совпадений: ${met}.`, `Сәйкестік: ${met}.`) : t('Совпадений пока нет: друг ещё не включил показ или ходит в другое время.', 'Әзірге сәйкестік жоқ: дос көрсетуді қоспаған немесе басқа уақытта келеді.')}</p>}

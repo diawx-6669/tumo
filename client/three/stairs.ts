@@ -28,9 +28,9 @@ const sector = (width: number, r1 = R1, thick = THICK) => {
   g.translate(0, -thick, 0);
   return g;
 };
-const FILL: Record<Exclude<StepState, 'todo'>, [string, string]> = {
+const fill = (): Record<Exclude<StepState, 'todo'>, [string, string]> => ({
   done: [C.lime, C.limeSide], workshop: [C.white, C.line], pending: [C.amber, C.amberSide], rework: [C.coral, C.coralSide], blocked: [C.coral, C.coralSide],
-};
+});
 
 export class StairStage extends Stage {
   private tower = new Group();
@@ -70,7 +70,7 @@ export class StairStage extends Stage {
     const treadGeo = sector(TURN * 0.94);
     this.steps.forEach((s, i) => {
       const ghost = s.state === 'todo';
-      const [cap, side] = ghost ? [C.paper, C.paper] : FILL[s.state as keyof typeof FILL];
+      const [cap, side] = ghost ? [C.paper, C.paper] : fill()[s.state as Exclude<StepState, 'todo'>];
       const mesh = new Mesh(treadGeo, ghost ? [flat(cap, 0.07), flat(side, 0.05)] : [flat(cap), flat(side)]);
       mesh.position.y = i * RISE;
       mesh.rotation.y = i * TURN;

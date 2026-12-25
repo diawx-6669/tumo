@@ -9,7 +9,7 @@ import { drawEmblem, emblemOf } from './look';
 import { passportOf, type Story } from './model';
 import { CARD, drawBack, drawFoil, drawFront, highlightOf, loadFonts, passportPng, saveBlob, THEMES, type ThemeId } from './passport-art';
 
-const themeName = (id: ThemeId, t: ReturnType<typeof makeT>) => ({ night: t('Ночь', 'Түн'), lime: t('Лайм', 'Лайм'), paper: t('Бумага', 'Қағаз') })[id];
+const themeName = (id: ThemeId, t: ReturnType<typeof makeT>) => ({ night: t('Ночь', 'Түн'), lime: t('Орхидея', 'Орхидея'), paper: t('Бумага', 'Қағаз') })[id];
 
 export default function Passport({ story, language, onClose }: { story: Story; language: Language; onClose: () => void }) {
   const t = makeT(language), calm = useCalm();

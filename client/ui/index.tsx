@@ -18,6 +18,9 @@ export const Icon = ({ name, className = '' }: { name: IconName; className?: str
   <svg className={`icon ${className}`} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={name === 'more' ? 3 : 2} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={PATHS[name]} /></svg>
 );
 
+/** Та же иконка как маска: для значка у заголовка, который рисует CSS */
+export const iconMask = (name: IconName) => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${PATHS[name]}"/></svg>`)}")`;
+
 type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'main' | 'lime' | 'quiet' | 'bad' | 'plain'; icon?: IconName; wide?: boolean; busy?: boolean };
 export const Button = ({ variant = 'plain', icon, wide, busy, className = '', children, disabled, ...rest }: ButtonProps) => (
   <button type="button" {...rest} disabled={disabled || busy} aria-busy={busy || undefined} className={`btn ${variant === 'plain' ? '' : `btn--${variant}`} ${wide ? 'btn--wide' : ''} ${className}`}>

@@ -1,0 +1,103 @@
+/* Модуль «Каждый день». Классы начинаются с next-, цвета только из tokens.css */
+.next-block { display: block; }
+.next-quote { padding-left: var(--s3); border-left: 3px solid var(--bad); }
+.next-item { padding-bottom: var(--s4); border-bottom: 1px solid var(--line); }
+.next-check { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: var(--s3); min-height: 48px; padding: var(--s2) 0; cursor: pointer; }
+.next-check input { width: 24px; height: 24px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.next-ok { display: flex; align-items: center; gap: var(--s2); color: var(--ok); font-weight: 700; }
+
+/* QR: тёмное на белом с полями, иначе камера не читает */
+.next-qr { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); align-items: center; gap: var(--s5); }
+.next-qr > svg { display: block; width: 100%; background: var(--white); border: 2px solid var(--ink); border-radius: var(--r-room); }
+.next-qr path { fill: var(--ink); }
+.next-qr figcaption { display: grid; gap: var(--s3); }
+@media (max-width: 640px) { .next-qr { grid-template-columns: minmax(0, 1fr); } .next-qr > svg { max-width: 340px; margin: 0 auto; } }
+
+/* поиск и таймер поверх экрана */
+.next-float { position: fixed; right: 16px; bottom: calc(78px + env(safe-area-inset-bottom)); z-index: 15; display: grid; justify-items: end; gap: var(--s2); }
+.next-find, .next-pill { display: inline-flex; align-items: center; gap: var(--s2); min-height: 48px; padding: 0 16px; border: 2px solid var(--white); border-radius: 24px; background: var(--ink); color: var(--white); font-weight: 700; }
+.next-find:hover, .next-pill:hover { background: var(--ink-soft); }
+.next-pill { background: var(--accent); color: var(--ink); }
+.next-pill:hover { background: var(--white); }
+.next-find kbd { display: none; font: 600 14px var(--text); }
+@media (max-width: 959px) { .next-find { justify-content: center; width: 52px; min-height: 52px; padding: 0; border-radius: 26px; } .next-find span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (min-width: 960px) { .next-float { right: 24px; bottom: 24px; } .next-find kbd { display: inline; } }
+/* последняя кнопка страницы не прячется под поиском */
+.shell:has(+ .next-float) .page { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+.next-search ul { display: grid; max-height: 52dvh; overflow-y: auto; border-top: 1px solid var(--line); }
+.next-search li { display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: center; gap: var(--s3); min-height: 56px; padding: var(--s2) var(--s3); border-radius: var(--r-room); cursor: pointer; }
+.next-search li > span { display: grid; }
+.next-search li[aria-selected='true'] { background: var(--mist); box-shadow: inset 4px 0 0 var(--ink); }
+
+/* цель */
+/* на компьютере оба блока занимают всю строку, как план на пару */
+@media (min-width: 760px) { .today > .next-goal, .today > .next-tools { grid-column: 1 / -1; order: 1; } }
+.next-picks { display: grid; gap: 8px; }
+.next-picks button { display: grid; grid-template-columns: 24px minmax(0, 1fr) 24px; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 10px 16px; border: 0; border-radius: var(--r-room); background: var(--mist); color: var(--ink); text-align: left; }
+.next-picks button:hover { background: var(--line); }
+.next-picks .muted { color: var(--ink); }
+@media (min-width: 760px) { .next-picks { grid-template-columns: repeat(2, minmax(0, 1fr)); } .next-picks button { height: 100%; } }
+
+.next-tools ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: var(--s2); }
+.next-tools button { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: var(--s3); width: 100%; min-height: 56px; padding: var(--s2) var(--s3); border: 2px solid var(--ink); border-radius: var(--r-room); background: var(--white); font-weight: 700; text-align: left; }
+.next-tools button:hover { background: var(--mist); }
+
+/* экскурсия */
+.next-tour { position: fixed; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 30; display: grid; gap: var(--s3); width: min(560px, calc(100vw - 24px)); max-height: 60dvh; padding: var(--s4); border: 2px solid var(--accent); border-radius: var(--r-core); background: var(--ink); color: var(--white); overflow: auto; transform: translateX(-50%); }
+.next-tour > div:first-child { display: grid; gap: var(--s1); }
+.next-tour__nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); }
+.next-tour .btn--quiet[disabled] { color: var(--line); }
+@media (min-width: 960px) { .next-tour { bottom: 24px; } }
+
+/* книга замечаний */
+.next-fact { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--s4); }
+.next-fact b { font-size: clamp(36px, 11vw, 56px); line-height: 1; }
+
+/* иду в TUMO */
+.next-go { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--ink); color: var(--white); overflow-y: auto; }
+.next-go::backdrop { background: var(--ink); }
+.next-go__body { display: grid; grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: var(--s4); width: min(100%, 720px); min-height: 100%; margin: 0 auto; padding: calc(12px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom)); }
+.next-go__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); }
+.next-go__time { font-size: clamp(64px, 23vw, 128px); line-height: 1; }
+.next-go__mid { font-size: clamp(22px, 6.4vw, 34px); line-height: 1.25; }
+.next-go__where { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--s4); }
+.next-go__room { padding: var(--s3) var(--s4); border-radius: var(--r-room); background: var(--accent); color: var(--ink); font-size: clamp(48px, 17vw, 96px); line-height: 1; }
+.next-go__room.is-long { font-size: clamp(22px, 6.6vw, 44px); }
+.next-go__how { padding-left: var(--s3); border-left: 4px solid var(--accent); font-size: clamp(20px, 5.4vw, 28px); line-height: 1.3; }
+.next-go__do p { color: var(--mist); }
+.next-go__do b { font-size: clamp(22px, 6.2vw, 32px); line-height: 1.2; }
+html.life-large .next-go__time { font-size: clamp(56px, 22vw, 150px); }
+html.life-large .next-go__mid, html.life-large .next-go__do b { font-size: clamp(24px, 7vw, 42px); }
+html.life-large .next-go__how { font-size: clamp(22px, 6.4vw, 35px); }
+.next-go__warn { display: flex; gap: var(--s2); font-size: 18px; font-weight: 700; }
+.next-go__warn .icon { margin-top: 3px; color: var(--accent); }
+
+/* сравнение: на телефоне строка превращается в блок с подписями */
+.next-set { min-width: 0; margin: 0; padding: 0; border: 0; }
+.next-set legend { padding: 0; font-weight: 700; }
+.next-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.next-table th, .next-table td { padding: var(--s2); border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.next-table li + li { margin-top: var(--s1); }
+.next-table__of { display: none; }
+.dialog:has(.next-table) { width: min(860px, 100vw); }
+@media (max-width: 720px) {
+  .next-table, .next-table tbody, .next-table tr, .next-table th, .next-table td { display: block; }
+  .next-table thead { display: none; }
+  .next-table tr { padding: var(--s3) 0; border-top: 2px solid var(--ink); }
+  .next-table th, .next-table td { padding: var(--s1) 0; border: 0; }
+  .next-table td { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--s3); align-items: start; }
+  .next-table__of { display: block; }
+}
+
+html.life-large .next-table td { grid-template-columns: minmax(0, 1fr); gap: 0; }
+
+/* вопросы коучу */
+.next-list { display: grid; counter-reset: q; }
+.next-list li { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: var(--s2); min-height: 52px; border-bottom: 1px solid var(--line); }
+.next-list span::before { counter-increment: q; content: counter(q) '. '; font-weight: 700; }
+.next-list .vh::before { content: none; counter-increment: none; }
+
+/* таймер */
+.next-clock { padding: var(--s5) var(--s4); border-radius: var(--r-core); background: var(--ink); color: var(--white); text-align: center; }
+.next-clock b { font-size: clamp(56px, 19vw, 104px); line-height: 1.1; }
+.next-clock p { font-size: 18px; font-weight: 700; }

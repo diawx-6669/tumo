@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Center, Language, Me } from '@shared/contracts';
 import { api, onSessionLost } from './api';
 import { AssistantPanel } from './assistant';
@@ -8,6 +8,7 @@ import { LangContext, makeT } from './i18n';
 import { buildReminder } from './reminder';
 import { LargeText } from './life';
 import { useRoute } from './nav';
+import { NextLayer } from './next';
 import { AttendanceScreen } from './screens/Attendance';
 import { Friends } from './screens/Friends';
 import { Login } from './screens/Login';
@@ -18,6 +19,7 @@ import { Schedule } from './screens/Schedule';
 import { Today } from './screens/Today';
 import { Broken, Shell } from './Shell';
 import { canRender3d, Fallback } from './StairView';
+import { paint, readColor } from './theme';
 import { Button, Toasts } from './ui';
 
 const readLang = (): Language => {
@@ -76,6 +78,8 @@ function Student({ lang, setLang }: { lang: Language; setLang: (l: Language) => 
 
   useEffect(() => { api.me().then(setMe, () => {}).finally(() => setReady(true)); }, []);
   const learnerId = me?.dashboard.learner.id;
+  // до отрисовки 3D, и сбрасываем при выходе: чужой цвет не остаётся
+  useLayoutEffect(() => { paint(learnerId ? readColor(learnerId) : null); return () => paint(null); }, [learnerId]);
   useEffect(() => {
     if (!learnerId) { setCenter(null); return; }
     api.center().then(setCenter, () => {});
@@ -108,5 +112,5 @@ function Student({ lang, setLang }: { lang: Language; setLang: (l: Language) => 
     family: () => <><h1 className="page__title">{t('Семья', 'Отбасы')}</h1><FamilyScreen dashboard={d} language={lang} onNavigate={go} /></>,
     assistant: () => <><h1 className="vh">{t('Быстрые ответы', 'Жылдам жауаптар')}</h1><AssistantPanel dashboard={d} language={lang} onNavigate={go} /></>,
   }[screen]();
-  return <AppContext.Provider value={app}><Shell screen={screen}>{body}</Shell></AppContext.Provider>;
+  return <AppContext.Provider value={app}><Shell screen={screen}>{body}</Shell><NextLayer /></AppContext.Provider>;
 }

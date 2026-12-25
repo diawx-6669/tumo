@@ -10,4 +10,4 @@
 .tg-narrow { display: none; }
 /* на телефоне наводить камеру не на что: оставляем кнопку */
 @media (max-width: 640px) { .tg-qr, .tg-wide { display: none; } .tg-narrow { display: list-item; } .tg-strip > .btn { flex: 1 1 auto; } }
-@media (min-width: 760px) { .today > .tg-strip { grid-column: 1 / -1; } .today:has(> .tg-strip) { grid-auto-flow: dense; } }
+@media (min-width: 760px) { .today > .tg-strip { grid-column: 1 / -1; } }

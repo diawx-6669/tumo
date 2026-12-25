@@ -3,9 +3,9 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { TelegramCategory, TelegramLink } from '@shared/contracts';
 import { api, type ApiFail } from '../api';
 import { useApp } from '../context';
+import { qrMatrix, qrPath } from '../next/qr';
 import { errorText, fmtMoment } from '../i18n';
 import { Button, Chip, copyText, Dialog, Icon, Note, Switch, toast } from '../ui';
-import { qr } from './qr';
 import { refresh, setStatus, useTelegram } from './state';
 import './telegram.css';
 
@@ -162,7 +162,7 @@ function Connect({ target, onClose }: { target: Target; onClose: () => void }) {
 }
 
 function Qr({ text, label }: { text: string; label: string }) {
-  const m = useMemo(() => qr(text), [text]);
-  const n = m.length + 8;
-  return <svg className="tg-qr" viewBox={`0 0 ${n} ${n}`} role="img" aria-label={label} shapeRendering="crispEdges"><rect width={n} height={n} fill="#fff" /><path fill="#000" d={m.flatMap((r, y) => r.map((on, x) => (on ? `M${x + 4} ${y + 4}h1v1h-1z` : ''))).join('')} /></svg>;
+  const m = useMemo(() => qrMatrix(text), [text]);
+  if (!m) return null;
+  return <svg className="tg-qr" viewBox={`0 0 ${m.length + 8} ${m.length + 8}`} role="img" aria-label={label} shapeRendering="crispEdges"><rect width="100%" height="100%" fill="#fff" /><path fill="#000" d={qrPath(m)} /></svg>;
 }

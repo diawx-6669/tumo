@@ -9,8 +9,12 @@ import { LineGeometry } from 'three/addons/lines/LineGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 
 /** Те же цвета, что в tokens.css: сцена рисуется плоскими заливками и контуром, как схемы центра */
+/** Цвета, которые ученик меняет в профиле, берём со страницы в момент сборки сцены */
+const page = (name: string, spare: string) => getComputedStyle(document.documentElement).getPropertyValue(name).trim() || spare;
 export const C = {
-  ink: '#0D2226', inkSoft: '#1B3539', muted: '#4E6165', paper: '#F7FAF5', white: '#FFFFFF', mist: '#E3EAE6', line: '#B9C6C1', lime: '#B7FF96', limeSide: '#74C95C',
+  ink: '#111111', inkSoft: '#2A2A2A', muted: '#54595F', white: '#FFFFFF',
+  get paper() { return page('--paper', '#FBF7FB'); }, get mist() { return page('--mist', '#EDD9EB'); }, get line() { return page('--line', '#DDB9D8'); },
+  get lime() { return page('--accent', '#CA7ED4'); }, get limeSide() { return `#${new Color(page('--accent', '#CA7ED4')).multiplyScalar(0.55).getHexString()}`; },
   green: '#43D977', sl: '#EEF9E6', amber: '#FFD27A', amberSide: '#C08A2B', coral: '#FF9F92', coralSide: '#BF5043',
 };
 
@@ -133,7 +137,8 @@ export abstract class Stage {
   private loop = (now: number) => {
     this.raf = 0;
     if (this.dead) return;
-    const dt = Math.min(0.05, (now - this.last) / 1000);
+    // метка кадра бывает раньше last после долгой отрисовки: отрицательный шаг уносит лестницу из кадра
+    const dt = Math.max(0, Math.min(0.05, (now - this.last) / 1000));
     this.last = now;
     const more = this.tick(dt);
     this.renderer.render(this.scene, this.camera);
