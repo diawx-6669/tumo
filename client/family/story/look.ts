@@ -28,7 +28,8 @@ export function random(seed: number) {
   let a = seed >>> 0;
   return () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 }
-const channel = (hex: string, i: number) => parseInt(hex.slice(1 + i * 2, 3 + i * 2), 16);
+/** #111 тоже понимает: сборка сокращает #111111 в стилях */
+const channel = (hex: string, i: number) => parseInt(hex.length === 4 ? hex[1 + i]!.repeat(2) : hex.slice(1 + i * 2, 3 + i * 2), 16);
 export const mix = (a: string, b: string, k: number) => `#${[0, 1, 2].map((i) => Math.round(channel(a, i) + (channel(b, i) - channel(a, i)) * k).toString(16).padStart(2, '0')).join('')}`;
 export const alpha = (hex: string, a: number) => `rgb(${channel(hex, 0)} ${channel(hex, 1)} ${channel(hex, 2)} / ${a})`;
 
