@@ -133,7 +133,7 @@ export abstract class Stage {
   private loop = (now: number) => {
     this.raf = 0;
     if (this.dead) return;
-    const dt = Math.min(0.05, (now - this.last) / 1000);
+    const dt = Math.max(0, Math.min(0.05, (now - this.last) / 1000));
     this.last = now;
     const more = this.tick(dt);
     this.renderer.render(this.scene, this.camera);
