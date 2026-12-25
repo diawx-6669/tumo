@@ -4,6 +4,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { get, put } from '@vercel/blob';
 import { createApp, type Remote } from './app';
+import { botEnv } from './bot';
 
 const FILE = process.env.STATE_FILE ?? 'state.json';
 let etag: string | undefined;
@@ -28,6 +29,6 @@ const remote: Remote = {
 const here = dirname(fileURLToPath(import.meta.url));
 let app: ReturnType<typeof createApp> | undefined;
 export default async (req: IncomingMessage, res: ServerResponse) => {
-  app ??= createApp({ dataDir: join(here, 'data'), stateDir: '/tmp/qadam', bot: { key: process.env.API_SERVICE_KEY || undefined, username: process.env.TELEGRAM_BOT_USERNAME || undefined }, publicDir: join(here, 'public'), remote }).catch((e) => { app = undefined; throw e; });
+  app ??= createApp({ dataDir: join(here, 'data'), stateDir: '/tmp/qadam', bot: botEnv(process.env), publicDir: join(here, 'public'), remote }).catch((e) => { app = undefined; throw e; });
   (await app)(req, res);
 };
