@@ -34,6 +34,9 @@
 @media (min-width: 760px) { .today > .next-goal, .today > .next-tools { grid-column: 1 / -1; order: 1; } }
 .next-goal .menu { border-radius: var(--r-room); }
 
+.next-tools ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: var(--s2); }
+.next-tools button { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: var(--s3); width: 100%; min-height: 56px; padding: var(--s2) var(--s3); border: 2px solid var(--ink); border-radius: var(--r-room); background: var(--white); font-weight: 700; text-align: left; }
+.next-tools button:hover { background: var(--mist); }
 
 
 

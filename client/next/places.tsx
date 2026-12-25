@@ -19,9 +19,13 @@ function ToolMenu({ title, tools }: { title: string; tools: Tool[] }) {
 }
 /** Не больше двух блоков: цель и инструменты */
 export const NextToday = () => {
+  const { t } = useApp();
   return (
     <>
       <GoalCard />
+      <ToolMenu title={t('Под рукой', 'Қол астында')} tools={[
+        'check',
+      ]} />
     </>
   );
 };
