@@ -26,6 +26,7 @@ export const NextToday = () => {
       <ToolMenu title={t('Под рукой', 'Қол астында')} tools={[
         'go',
         'check',
+        'coach',
       ]} />
     </>
   );

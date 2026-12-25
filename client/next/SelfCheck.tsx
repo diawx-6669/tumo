@@ -3,6 +3,7 @@ import type { Activity } from '@shared/contracts';
 import { useApp } from '../context';
 import { fmtDate } from '../i18n';
 import { ActivityChip, Button, Dialog, Note } from '../ui';
+import { openTool } from './open';
 import { isStrings, keyOf, NONE, useStored } from './store';
 
 export const rejectsOf = (a: Activity) => a.attempts.filter((x) => x.status === 'Reject');
@@ -39,6 +40,7 @@ export function SelfCheck({ onClose }: { onClose: () => void }) {
             <div className="row row--between"><h3>{a.title}</h3><ActivityChip state={a.state} /></div>
             <Note tone="bad" icon="lock" title={t('Сначала к коучу', 'Алдымен коучқа')}>{t(`Здесь три отказа подряд, новую попытку открывает коуч: ${coach}. Покажи замечания и спроси, с чего начать.`, `Мұнда үш рет қайтарылған, жаңа әрекетті коуч ашады: ${coach}. Ескертулерді көрсетіп, неден бастау керегін сұра.`)}</Note>
             <ul className="stack stack--s">{rejectsOf(a).map((x) => <li key={x.n} className="next-quote"><span className="muted small next-block">{t(`Попытка ${x.n}, ${fmtDate(x.date, lang)}`, `${x.n}-әрекет, ${fmtDate(x.date, lang)}`)}</span><span lang="ru">{x.feedback ?? noText}</span></li>)}</ul>
+            <div><Button variant="main" icon="chat" onClick={() => openTool('coach')}>{t('Записать вопрос коучу', 'Коучқа сұрақ жазу')}</Button></div>
           </section>
         ))}
         {!rework.length && !blocked.length && <Note tone="ok">{t('Исправлять сейчас нечего.', 'Қазір түзететін ештеңе жоқ.')}</Note>}
