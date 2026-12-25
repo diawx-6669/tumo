@@ -24,6 +24,7 @@ export const NextToday = () => {
     <>
       <GoalCard />
       <ToolMenu title={t('Под рукой', 'Қол астында')} tools={[
+        'go',
         'check',
       ]} />
     </>
