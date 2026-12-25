@@ -5,6 +5,8 @@ import { fmtDate, LangContext, makeT } from '../../i18n';
 import { Icon, Note } from '../../ui';
 import { Canvas, useCalm, type Draw } from './engine';
 import { drawEmblem, emblemOf, LOOKS } from './look';
+import { CityDoor } from '../../wow/4';
+import { GameDoor } from '../../wow/5';
 import { canSimulate, passportOf, readiness, simOf, simOfSummary, simulateAttendance, NOTHING, storyOf, storyOfSummary, timelineOf, timelineOfSummary, type SimSource, type Story, type Timeline } from './model';
 
 const Wrapped = lazy(() => import('./Wrapped')), Passport = lazy(() => import('./Passport')), Universe = lazy(() => import('./Universe')), Simulator = lazy(() => import('./Simulator')), TimeMachine = lazy(() => import('./TimeMachine'));
@@ -17,7 +19,7 @@ export const dataOfSummary = (s: ParentSummary): StoryData => { const sim = simO
 export const allowed = (d: StoryData, f: Feature) => (f === 'sim' ? d.sim !== null : f === 'time' ? d.timeline !== null : d.story !== null);
 export const hasStory = (s: ParentSummary) => (['film', 'sim', 'time'] as const).some((f) => allowed(dataOfSummary(s), f));
 
-export const StudentStory = ({ dashboard, ...rest }: { dashboard: Dashboard; language: Language; first?: Feature }) => { const data = useMemo(() => dataOf(dashboard), [dashboard]); return <Hub data={data} {...rest} />; };
+export const StudentStory = ({ dashboard, ...rest }: { dashboard: Dashboard; language: Language; first?: Feature }) => { const data = useMemo(() => dataOf(dashboard), [dashboard]); return <Hub data={data} {...rest} city={<><CityDoor dashboard={dashboard} language={rest.language} /><GameDoor dashboard={dashboard} language={rest.language} /></>} />; };
 /** Сводка приходит заново каждые 5 секунд. Пока в ней ничего не поменялось, сцены не перезапускаются */
 export const ParentStory = ({ summary, language }: { summary: ParentSummary; language: Language }) => { const same = JSON.stringify(summary), data = useMemo(() => dataOfSummary(JSON.parse(same) as ParentSummary), [same]); return <Hub data={data} language={language} />; };
 
@@ -46,7 +48,7 @@ class Guard extends Component<{ fallback: ReactNode; children: ReactNode }, { ba
   render() { return this.state.bad ? this.props.fallback : this.props.children; }
 }
 
-export function Hub({ data, language, first }: { data: StoryData; language: Language; first?: Feature }) {
+export function Hub({ data, language, first, city }: { data: StoryData; language: Language; first?: Feature; city?: ReactNode }) {
   const t = makeT(language), calm = useCalm();
   const [open, setOpen] = useState<Feature | null>(first ?? null);
   const { story, sim, timeline } = data;
@@ -65,6 +67,7 @@ export function Hub({ data, language, first }: { data: StoryData; language: Lang
           <span className="btn btn--lime"><svg className="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4l13 8-13 8z" /></svg>{me ? t('Посмотреть мою историю', 'Оқиғамды көру') : t('Посмотреть историю', 'Оқиғаны көру')}</span>
         </button>
       )}
+      {city}
       {story && (
         <button type="button" className="fam-hub__uni" onClick={() => setOpen('universe')}>
           <svg viewBox="0 0 320 170" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><radialGradient id="fam-shade" cx=".32" cy=".28" r=".85"><stop offset="0" stopColor="#fff" stopOpacity=".5" /><stop offset=".35" stopColor="#120B14" stopOpacity="0" /><stop offset="1" stopColor="#120B14" stopOpacity=".92" /></radialGradient></defs>{[0, 1, 2].map((k) => <ellipse key={k} cx="160" cy="85" rx={58 + k * 44} ry={22 + k * 23} />)}{(skills.length ? skills : [null, null, null]).slice(0, 6).map((s, i, all) => { const a = (i / all.length) * Math.PI * 2 + 0.6, k = i % 3; const at = { cx: 160 + Math.cos(a) * (58 + k * 44), cy: 85 + Math.sin(a) * (22 + k * 23), r: 10 + k * 5 }; return <g key={i}><circle {...at} style={{ fill: s ? LOOKS[s.id].color : '#54595F' }} /><circle {...at} fill="url(#fam-shade)" /></g>; })}<circle cx="160" cy="85" r="13" className="is-core" /></svg>
