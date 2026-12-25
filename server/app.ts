@@ -32,7 +32,9 @@ const hostOf = (origin: string) => { try { return new URL(origin).host; } catch 
 type Session = { key: string; learnerId: string; csrf: string; device: string; createdAt: number; seenAt: number };
 type FamilySession = { key: string; opened: { ref: string; shareId: string; tokenHash: string }[]; seenAt: number };
 
-export type AppOptions = { dataDir: string; stateDir: string; publicDir?: string; now?: () => number; scryptN?: number };
+/** Общее состояние для нескольких копий сервера (Vercel). save отвечает false, если его успел изменить кто-то другой */
+export type Remote = { load(): Promise<string | null>; save(text: string): Promise<boolean> };
+export type AppOptions = { dataDir: string; stateDir: string; publicDir?: string; now?: () => number; scryptN?: number; remote?: Remote };
 
 export async function createApp(opts: AppOptions) {
   const now = opts.now ?? Date.now;
@@ -41,15 +43,30 @@ export async function createApp(opts: AppOptions) {
   const store = new Store(opts.stateDir);
   const userByName = new Map(accounts.map((a) => [a.username, a.learnerId]));
 
+  const sessions = new Map<string, Session>();
+  const families = new Map<string, FamilySession>();
+  const { remote } = opts;
+  // время последнего визита округляем до 10 минут, иначе каждый просмотр был бы записью
+  const rough = <T extends { seenAt: number }>(x: T): T => ({ ...x, seenAt: Math.floor(x.seenAt / 600_000) * 600_000 });
+  const dump = () => JSON.stringify({ store: store.state, sessions: [...sessions.values()].map(rough), families: [...families.values()].map(rough) });
+  const pull = async () => {
+    const raw = await remote?.load();
+    if (!raw) return;
+    const d = JSON.parse(raw) as { store: Store['state']; sessions: Session[]; families: FamilySession[] };
+    store.state = d.store;
+    sessions.clear(); for (const s of d.sessions) sessions.set(s.key, s);
+    families.clear(); for (const f of d.families) families.set(f.key, f);
+  };
+  await pull();
+
   /* начальные пароли превращаются в хеши один раз, дальше сервер работает только с ними */
   const fresh = accounts.filter((a) => !store.state.passwords[a.learnerId]);
   await Promise.all(fresh.map(async (a) => { store.state.passwords[a.learnerId] = await hashPassword(a.password, scryptN); }));
   if (fresh.length) store.save();
+  if (fresh.length && remote && !(await remote.save(dump()))) await pull();
   for (const a of accounts) a.password = '';
   const decoy = await hashPassword(randomToken(), scryptN);
 
-  const sessions = new Map<string, Session>();
-  const families = new Map<string, FamilySession>();
   const loginByUser = new Limiter(5, 60, now);
   const loginByIp = new Limiter(60, 60, now);
   const openByIp = new Limiter(30, 60, now);
@@ -183,6 +200,35 @@ export async function createApp(opts: AppOptions) {
     next();
   });
   api.use(express.json({ limit: '10kb' }));
+  if (remote) {
+    let queue = Promise.resolve();
+    // запросы одной копии идут по очереди: прочитать общее состояние, ответить, записать до отправки ответа
+    api.use(async (req, res, next) => {
+      const turn = queue;
+      let release!: () => void;
+      queue = new Promise((r) => { release = r; });
+      await turn;
+      let before: string | undefined;
+      const end = res.end.bind(res) as (...a: unknown[]) => Response;
+      res.end = ((...args: unknown[]) => {
+        void (async () => {
+          try {
+            const after = dump();
+            const saved = before === undefined || after === before || (await remote.save(after));
+            if (saved || req.method === 'GET') return void end(...args);
+            // shortcut: при одновременной записи из двух копий просим повторить, при большой нагрузке нужна база
+            for (const h of ['Set-Cookie', 'Content-Length', 'ETag']) res.removeHeader(h);
+            res.statusCode = STATUS.INTERNAL;
+            end(JSON.stringify({ error: { code: 'INTERNAL' } } satisfies ApiError));
+          } finally { release(); }
+        })();
+        return res;
+      }) as typeof res.end;
+      await pull();
+      before = dump();
+      next();
+    });
+  }
 
   api.post('/login', async (req, res) => {
     const b = body(req);

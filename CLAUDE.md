@@ -12,6 +12,8 @@
 
 Взять проект: `git clone -b main https://github.com/diawx-6669/tumo.git`. В репозитории нет `data/accounts.csv` и `data/tumo_demo_data.json`: там логины и пароли, а репозиторий публичный. Скопируйте оба файла в `data/` из архива организаторов, без них сервер не запустится. В Git их не добавлять.
 
+Сайт на Vercel (проект `tumo-qadam`) обновляется сам после каждого push в `main`. Вход: `server/vercel.ts`, сборка: `scripts/vercel.mjs`, состояние в закрытом Vercel Blob. `data/accounts.enc` это зашифрованный `accounts.csv`, ключ `ACCOUNTS_KEY` хранится только в настройках Vercel.
+
 - Запуск: `npm install`, затем `npm run dev`, адрес http://127.0.0.1:5173. Нужен Node 20.19+ или 22.12+.
 - Проверка: `npm run check` (типы и все тесты).
 - Не менять чужие папки, package.json, контракт и общие стили. Новых зависимостей не добавлять. Нужна правка — запиши в отчёт.
