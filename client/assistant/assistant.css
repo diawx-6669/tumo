@@ -1,0 +1,18 @@
+/* Модуль «Быстрые ответы». Все классы начинаются с as-, цвета только из tokens.css */
+.as-panel, .as-reject { min-width: 0; }
+.as-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--s2); }
+.as-form .btn { min-height: 48px; }
+.as-topics { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.as-topic { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: var(--r-room); background: var(--white); text-align: left; line-height: 1.3; }
+.as-topic:hover { border-color: var(--ink); background: var(--mist); }
+.as-log { display: grid; }
+.as-entry { padding: var(--s4) 0; border-top: 1px solid var(--line); }
+.as-answer { font-size: 18px; font-weight: 600; line-height: 1.4; }
+.as-facts { padding-left: var(--s3); border-left: 3px solid var(--line); }
+.as-facts ul { display: grid; gap: var(--s1); }
+.as-steps { display: grid; gap: var(--s2); padding-left: 24px; list-style: decimal; }
+.as-steps li::marker { font-weight: 700; }
+.as-history { display: grid; }
+.as-history li { display: grid; gap: var(--s1); padding: var(--s3) 0; border-top: 1px solid var(--line); }
+.as-again__label { color: var(--wait); font-weight: 700; }
+.as-reject .as-draft { min-height: 280px; }
