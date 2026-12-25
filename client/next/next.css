@@ -93,3 +93,7 @@ html.life-large .next-table td { grid-template-columns: minmax(0, 1fr); gap: 0; 
 .next-list span::before { counter-increment: q; content: counter(q) '. '; font-weight: 700; }
 .next-list .vh::before { content: none; counter-increment: none; }
 
+/* таймер */
+.next-clock { padding: var(--s5) var(--s4); border-radius: var(--r-core); background: var(--ink); color: var(--white); text-align: center; }
+.next-clock b { font-size: clamp(56px, 19vw, 104px); line-height: 1.1; }
+.next-clock p { font-size: 18px; font-weight: 700; }

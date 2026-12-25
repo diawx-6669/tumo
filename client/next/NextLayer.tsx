@@ -9,6 +9,7 @@ import { Book } from './Book';
 import { GoScreen } from './GoScreen';
 import { Compare } from './Compare';
 import { Coach } from './Coach';
+import { Timer, TimerPill } from './Timer';
 import './next.css';
 
 const VIEW: Record<Tool, ComponentType<{ onClose: () => void }>> = {
@@ -19,6 +20,7 @@ const VIEW: Record<Tool, ComponentType<{ onClose: () => void }>> = {
   go: GoScreen,
   compare: Compare,
   coach: Coach,
+  timer: Timer,
 };
 
 export function NextLayer() {
@@ -41,6 +43,7 @@ export function NextLayer() {
     <>
       {tool !== 'tour' && (
       <div className="next-float no-print">
+        <TimerPill />
         <button type="button" className="next-find" aria-keyshortcuts="Control+K Meta+K" onClick={() => setTool('search')}><SearchIcon /><span>{t('Поиск', 'Іздеу')}</span><kbd aria-hidden="true">Ctrl K</kbd></button>
       </div>
       )}
