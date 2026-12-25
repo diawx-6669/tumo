@@ -45,6 +45,9 @@
 .next-tour .btn--quiet[disabled] { color: var(--line); }
 @media (min-width: 960px) { .next-tour { bottom: 24px; } }
 
+/* книга замечаний */
+.next-fact { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--s4); }
+.next-fact b { font-size: clamp(36px, 11vw, 56px); line-height: 1; }
 
 
 

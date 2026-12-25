@@ -56,6 +56,7 @@ const SECTIONS: Row[] = [
 type ToolRow = [tool: Tool, icon: IconName, ru: string, kk: string, also: string, when: (d: Dashboard) => boolean];
 export const TOOLS: ToolRow[] = [
   ['check', 'check', 'Проверь себя перед сдачей', 'Тапсырар алдында өзіңді тексер', 'замечания исправить ескерту түзету', (d) => d.activities.some((a) => a.state === 'rework' || a.state === 'blocked')],
+  ['book', 'redo', 'Книга замечаний', 'Ескертулер кітабы', 'reject отзывы преподаватель', (d) => d.activities.some((a) => a.rejects > 0)],
   ['tour', 'eye', 'Экскурсия за 90 секунд', '90 секундтық экскурсия', 'показать обучение таныстыру', () => true],
 ];
 
