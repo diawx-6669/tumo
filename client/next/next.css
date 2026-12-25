@@ -49,6 +49,24 @@
 .next-fact { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--s4); }
 .next-fact b { font-size: clamp(36px, 11vw, 56px); line-height: 1; }
 
+/* иду в TUMO */
+.next-go { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--ink); color: var(--white); overflow-y: auto; }
+.next-go::backdrop { background: var(--ink); }
+.next-go__body { display: grid; grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: var(--s4); width: min(100%, 720px); min-height: 100%; margin: 0 auto; padding: calc(12px + env(safe-area-inset-top)) 20px calc(20px + env(safe-area-inset-bottom)); }
+.next-go__top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2); }
+.next-go__time { font-size: clamp(64px, 23vw, 128px); line-height: 1; }
+.next-go__mid { font-size: clamp(22px, 6.4vw, 34px); line-height: 1.25; }
+.next-go__where { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--s4); }
+.next-go__room { padding: var(--s3) var(--s4); border-radius: var(--r-room); background: var(--accent); color: var(--ink); font-size: clamp(48px, 17vw, 96px); line-height: 1; }
+.next-go__room.is-long { font-size: clamp(22px, 6.6vw, 44px); }
+.next-go__how { padding-left: var(--s3); border-left: 4px solid var(--accent); font-size: clamp(20px, 5.4vw, 28px); line-height: 1.3; }
+.next-go__do p { color: var(--mist); }
+.next-go__do b { font-size: clamp(22px, 6.2vw, 32px); line-height: 1.2; }
+html.life-large .next-go__time { font-size: clamp(56px, 22vw, 150px); }
+html.life-large .next-go__mid, html.life-large .next-go__do b { font-size: clamp(24px, 7vw, 42px); }
+html.life-large .next-go__how { font-size: clamp(22px, 6.4vw, 35px); }
+.next-go__warn { display: flex; gap: var(--s2); font-size: 18px; font-weight: 700; }
+.next-go__warn .icon { margin-top: 3px; color: var(--accent); }
 
 
 
