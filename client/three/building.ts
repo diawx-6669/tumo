@@ -50,6 +50,11 @@ export class BuildingStage extends Stage {
   private from: Cam | null = null;
   private to: Cam = { ...this.cam };
   private fly = 1;
+  /** Здание целиком показываем один раз за вход, дальше камера сразу у этажа */
+  private static introSeen = false;
+  private pause = 0;
+  /** До первого focus() размер кадра не двигает камеру, иначе влёта не видно */
+  private ready = false;
   private flyTime = 1;
   private route: { group: Group; lines: { geometry: { instanceCount: number } }[]; pts: Vector3[]; pawn: Group } | null = null;
   private walk = 1;
@@ -65,6 +70,7 @@ export class BuildingStage extends Stage {
     for (const m of maps) this.buildFloor(readPlan(m), rooms.filter((r) => r.floor === m.floor));
     this.cage = this.sphere();
     this.scene.add(this.cage);
+    if (BuildingStage.introSeen) this.cam = { ...this.cam, r: 15, az: -0.35, el: 0.7 };
     this.listen();
     this.resize();
   }
@@ -159,6 +165,7 @@ export class BuildingStage extends Stage {
 
   /** Показать комнату и путь до неё либо весь этаж */
   focus(roomId: RoomId | null, floor: 2 | 3, instant = false) {
+    this.ready = true;
     this.focusOn = { room: roomId, floor };
     if (this.picked) this.paint(this.picked, false);
     this.picked = roomId ? this.rooms.get(roomId) ?? null : null;
@@ -184,7 +191,13 @@ export class BuildingStage extends Stage {
     // угол доворачиваем кратчайшим путём
     this.cam.az = ((this.cam.az + Math.PI) % (2 * Math.PI) + 2 * Math.PI) % (2 * Math.PI) - Math.PI;
     if (instant) { this.cam = next; this.from = null; this.fly = 1; }
-    else { this.from = { ...this.cam }; this.fly = 0; this.flyTime = this.cam.r > 20 ? 1.9 : 0.9; }
+    else {
+      this.from = { ...this.cam };
+      this.fly = 0;
+      this.flyTime = this.cam.r > 20 ? 2.1 : 0.9;
+      this.pause = this.cam.r > 20 && !BuildingStage.introSeen ? 0.55 : 0;
+      BuildingStage.introSeen = true;
+    }
     this.to = next;
     this.invalidate();
   }
@@ -215,12 +228,13 @@ export class BuildingStage extends Stage {
     const half = (this.camera.fov * Math.PI) / 360;
     const side = Math.atan(Math.tan(half) * (w / h));
     this.fit = Math.sin(Math.min(half * 1.12, side));
-    if (this.fly >= 1) this.aim(true);
+    if (this.ready && this.fly >= 1) this.aim(true);
   }
 
   protected tick(dt: number): boolean {
     let more = false;
-    if (this.fly < 1 && this.from) {
+    if (this.pause > 0) { this.pause -= dt; more = true; }
+    else if (this.fly < 1 && this.from) {
       this.fly = Math.min(1, this.fly + dt / this.flyTime);
       const t = ease(this.fly), a = this.from, b = this.to;
       for (const k of ['x', 'y', 'z', 'r', 'az', 'el'] as const) this.cam[k] = a[k] + (b[k] - a[k]) * t;

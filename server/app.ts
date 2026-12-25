@@ -27,6 +27,8 @@ class Fail extends Error {
   constructor(public code: ErrorCode, public extra: Omit<ApiError['error'], 'code'> = {}) { super(code); }
 }
 
+const hostOf = (origin: string) => { try { return new URL(origin).host; } catch { return null; } };
+
 type Session = { key: string; learnerId: string; csrf: string; device: string; createdAt: number; seenAt: number };
 type FamilySession = { key: string; opened: { ref: string; shareId: string; tokenHash: string }[]; seenAt: number };
 
@@ -175,7 +177,7 @@ export async function createApp(opts: AppOptions) {
       const site = req.headers['sec-fetch-site'];
       const origin = req.headers.origin;
       // сравниваем только хост: за HTTPS-прокси сервер видит http, а браузер присылает https
-      const foreign = (site && site !== 'same-origin' && site !== 'none') || (origin && !(URL.canParse(origin) && new URL(origin).host === req.headers.host));
+      const foreign = (site && site !== 'same-origin' && site !== 'none') || (origin && hostOf(origin) !== req.headers.host);
       if (foreign) throw new Fail('FORBIDDEN');
     }
     next();

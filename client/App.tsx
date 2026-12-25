@@ -15,6 +15,7 @@ import { More, Profile } from './screens/Profile';
 import { Schedule } from './screens/Schedule';
 import { Today } from './screens/Today';
 import { Shell } from './Shell';
+import { canRender3d } from './StairView';
 import { Toasts } from './ui';
 
 const readLang = (): Language => {
@@ -47,7 +48,11 @@ function Student({ lang, setLang }: { lang: Language; setLang: (l: Language) => 
 
   useEffect(() => { api.me().then(setMe, () => {}).finally(() => setReady(true)); }, []);
   const learnerId = me?.dashboard.learner.id;
-  useEffect(() => { if (learnerId) api.center().then(setCenter, () => {}); else setCenter(null); }, [learnerId]);
+  useEffect(() => {
+    if (!learnerId) { setCenter(null); return; }
+    api.center().then(setCenter, () => {});
+    if (canRender3d) import('./three/Building').catch(() => {}); // карта понадобится почти наверняка, грузим заранее
+  }, [learnerId]);
   // сессию закрыли на другом устройстве или она истекла: личные данные сразу убираем с экрана
   useEffect(() => {
     onSessionLost.handler = () => { setMe(null); setNotice(t('Сессия закончилась. Войди ещё раз.', 'Сессия аяқталды. Қайта кір.')); };

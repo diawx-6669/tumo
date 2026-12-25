@@ -63,7 +63,7 @@ export function MapScreen({ roomId }: { roomId: string | null }) {
         </div>
       </header>
       <div className="mapx__stage card">
-        {mode === '3d' ? <Fallback fallback={plan}><Suspense fallback={plan}><Building center={center} room={room?.id ?? null} floor={floor} onPick={pick} /></Suspense></Fallback> : plan}
+        {mode === '3d' ? <Fallback fallback={plan}><Suspense fallback={null}><Building center={center} room={room?.id ?? null} floor={floor} onPick={pick} /></Suspense></Fallback> : plan}
         {mode === 'plan' && room && <Button className="mapx__zoom" icon="eye" onClick={() => setZoom(!zoom)}>{zoom ? t('Весь этаж', 'Бүкіл қабат') : t('Приблизить', 'Жақындату')}</Button>}
         {mode === '3d' && <Button className="mapx__zoom" icon="redo" onClick={() => go('map', true)} disabled={!room}>{t('Весь этаж', 'Бүкіл қабат')}</Button>}
       </div>
