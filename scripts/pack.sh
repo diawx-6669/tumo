@@ -3,6 +3,7 @@
 set -e
 cd "$(dirname "$0")/.."
 TEAM="${1:?Укажите название команды}"
+[ -f data/accounts.csv ] || { echo "Нет data/accounts.csv: скопируйте файл из архива организаторов, без него архив не запустится"; exit 1; }
 OUT="${2:-..}/AIandProgramming_Senior_${TEAM}.zip"
 npx tsc --noEmit && npx vitest run >/dev/null && node scripts/build.mjs >/dev/null
 rm -f "$OUT"
