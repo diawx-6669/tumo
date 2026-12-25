@@ -258,3 +258,12 @@
 .menu button { display: grid; grid-template-columns: 22px 1fr 18px; align-items: center; gap: 14px; width: 100%; min-height: 58px; padding: 8px 16px; border: 0; background: none; font-weight: 600; text-align: left; }
 .menu button:hover { background: var(--paper); }
 @media (max-width: 420px) { .page > .stack > header > .tabs, .page > .stack > header > .btn { width: 100%; } }
+
+/* ── модули «Семья» и «Быстрые ответы» внутри оболочки ── */
+.page__title { margin-bottom: var(--s5); }
+.page > .vh + .as-panel h2:first-child { font-size: clamp(24px, 6.4vw, 34px); }
+.parent { max-width: 892px; margin: 0 auto; padding: calc(16px + env(safe-area-inset-top)) 16px 40px; }
+/* напоминание появляется только под открытой сводкой: на экранах кода и закрытой ссылки его нет */
+.parent__remind { display: none; }
+.parent:has(.fam-foot) > .parent__remind { display: grid; justify-items: start; gap: var(--s2); margin-top: var(--s4); }
+@media print { .parent { max-width: none; padding: 0; } }

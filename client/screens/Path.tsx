@@ -2,10 +2,11 @@ import { useMemo, useState } from 'react';
 import type { Activity, Workshop } from '@shared/contracts';
 import { SKILLS } from '@shared/skills';
 import { RejectHelp } from '../assistant';
+import { fmtDateFull } from '../assistant/answer';
 import { useApp } from '../context';
 import { activityLabel, fmtDate, fmtPair, plural, subscriptionHint, subscriptionLabel } from '../i18n';
 import { buildStaircase, type Step } from '../steps';
-import { StairView } from '../StairView';
+import { Fallback, StairView } from '../StairView';
 import { ActivityChip, Button, Chip, Dialog, Icon, Note } from '../ui';
 import { ActivityRow, Details, Readiness, WorkshopFacts } from './parts';
 
@@ -52,7 +53,7 @@ function Climb({ onOpen }: { onOpen: (id: string) => void }) {
           {step ? (
             <>
               <h2 className={step.kind === 'workshop' ? 'sign' : ''}>{name}</h2>
-              <p className="muted">{step.kind === 'activity' ? step.activity.skill[lang] : t('Воркшоп пройден', 'Воркшоп аяқталды')}{step.date && `, ${fmtDate(step.date, lang)}`}</p>
+              <p className="muted">{step.kind === 'activity' ? step.activity.skill[lang] : t('Воркшоп пройден', 'Воркшоп аяқталды')}{step.date && `, ${fmtDateFull(step.date, d.asOf, lang)}`}</p>
               <div className="row">
                 {step.kind === 'activity' ? <ActivityChip state={step.activity.state} /> : <Chip tone="ok" icon="check">{subscriptionLabel('Complete', lang)}</Chip>}
                 {step.kind === 'activity' && <Button variant={step.state === 'done' ? 'quiet' : 'lime'} onClick={() => onOpen(step.activity.id)}>{step.state === 'done' || step.state === 'todo' ? t('Открыть', 'Ашу') : t('Разобрать', 'Талдау')}</Button>}
@@ -210,7 +211,7 @@ function ActivityDialog({ a, onClose }: { a: Activity; onClose: () => void }) {
       <div className="stack">
         <div className="row"><ActivityChip state={a.state} /><span className="muted small">{a.skill[lang]}, {a.branch}</span></div>
         {need ? <p>{t(`Обязательна для ${need.title}.`, `${need.title} үшін міндетті.`)}</p> : a.requiredForLevel ? <p className="muted">{t(`Нужна для воркшопа уровня ${a.requiredForLevel} по этому направлению.`, `Осы бағыттағы ${a.requiredForLevel}-деңгей воркшобы үшін керек.`)}</p> : <p className="muted">{t('Для записи на воркшоп не обязательна.', 'Воркшопқа жазылу үшін міндетті емес.')}</p>}
-        {a.state === 'todo' ? <Note title={t('Попыток ещё нет', 'Әрекет әлі жоқ')}>{t('Открой активность в TUMO и отправь первую работу. Здесь появится ответ workshop leader.', 'Тапсырманы TUMO-да ашып, алғашқы жұмысыңды жібер. Workshop leader жауабы осында шығады.')}</Note> : <RejectHelp dashboard={d} activity={a} language={lang} />}
+        {a.state === 'todo' ? <Note title={t('Попыток ещё нет', 'Әрекет әлі жоқ')}>{t('Открой активность в TUMO и отправь первую работу. Здесь появится ответ workshop leader.', 'Тапсырманы TUMO-да ашып, алғашқы жұмысыңды жібер. Workshop leader жауабы осында шығады.')}</Note> : <Fallback fallback={a.attempts.map((x) => x.feedback && <p key={x.n}>{x.feedback}</p>)}><RejectHelp dashboard={d} activity={a} language={lang} /></Fallback>}
       </div>
     </Dialog>
   );

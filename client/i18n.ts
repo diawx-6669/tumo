@@ -30,7 +30,7 @@ export const fmtDate = (d: IsoDate, lang: Language) => { const p = parts(d); ret
 export const fmtDay = (d: IsoDate, lang: Language) => `${DAYS[lang][weekdayOf(d) - 1]}, ${fmtDate(d, lang)}`;
 /** «14–20 декабря», «30 ноября – 6 декабря» */
 export const fmtRange = (a: IsoDate, b: IsoDate, lang: Language) =>
-  a.slice(0, 7) === b.slice(0, 7) ? `${parts(a).day}–\u2060${fmtDate(b, lang)}` : `${fmtDate(a, lang)} – ${fmtDate(b, lang)}`;
+  a.slice(0, 7) === b.slice(0, 7) ? `${parts(a).day}–${fmtDate(b, lang)}` : `${fmtDate(a, lang)} – ${fmtDate(b, lang)}`;
 /** 'YYYY-MM' → «Декабрь» */
 export const fmtMonth = (month: string, lang: Language) => MONTHS[lang][Number(month.slice(5, 7)) - 1]!;
 export const dayShort = (w: Weekday, lang: Language) => DAYS_SHORT[lang][w - 1]!;
@@ -54,7 +54,9 @@ export const roomLabel = (room: RoomId | null, lang: Language): string => {
   if (room === 'Кафе') return 'Кафе';
   return `Workshop room ${room}`;
 };
-export const floorLabel = (floor: number, lang: Language) => (lang === 'kk' ? `${floor}-\u2060қабат` : `${floor}\u00a0этаж`);
+export const floorLabel = (floor: number, lang: Language) => (lang === 'kk' ? `${floor}-қабат` : `${floor} этаж`);
+/** «8–21 декабря» и «3 этаж» не рвутся на переносе строки. Только для показа: сравнивать нужно обычный текст */
+export const keep = (s: string) => s.replace(/–(?=\S)/g, '–\u2060').replace(/(\d) (?=этаж)/g, '$1\u00a0').replace(/(\d)-(?=қабат)/g, '$1-\u2060');
 export const placeLabel = (room: RoomId | null, floor: number | null, lang: Language) => (room && floor ? `${roomLabel(room, lang)}, ${floorLabel(floor, lang)}` : roomLabel(room, lang));
 
 export const sessionTitle = (s: Pick<SessionItem, 'kind' | 'title'>, lang: Language): string => {
@@ -147,7 +149,7 @@ const ERRORS: Record<ErrorCode, Pair> = {
   UNAUTHENTICATED: ['Сессия закончилась. Войди ещё раз.', 'Сессия аяқталды. Қайта кір.'],
   FORBIDDEN: ['Действие отклонено. Обнови страницу.', 'Әрекет қабылданбады. Бетті жаңарт.'],
   NOT_FOUND: ['Не нашли такую запись.', 'Мұндай жазба табылмады.'],
-  WEAK_PASSWORD: ['Нужно от 8 разных символов, без твоего имени.', 'Кемінде 8 түрлі таңба керек, атың болмасын.'],
+  WEAK_PASSWORD: ['Нужно не меньше 8 символов, из них хотя бы 4 разных. Твоё имя и прежний пароль не подойдут.', 'Кемінде 8 таңба керек, оның кемінде 4-і әртүрлі болсын. Атың мен бұрынғы құпиясөзің жарамайды.'],
   LIMIT_REACHED: ['Уже 10 активных ссылок. Отзови ненужные.', 'Белсенді сілтеме 10-ға жетті. Қажет емесін өшір.'],
   SHARE_NOT_FOUND: ['Такой ссылки нет. Проверь, что она скопирована целиком.', 'Мұндай сілтеме жоқ. Толық көшірілгенін тексеріңіз.'],
   SHARE_EXPIRED: ['Срок ссылки закончился. Попросите у ребёнка новую.', 'Сілтеменің мерзімі бітті. Баладан жаңасын сұраңыз.'],

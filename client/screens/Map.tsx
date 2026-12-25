@@ -1,7 +1,7 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 import type { Center, Language, RoomId } from '@shared/contracts';
 import { useApp } from '../context';
-import { floorLabel, fmtDay, roomLabel } from '../i18n';
+import { floorLabel, fmtDay, keep, roomLabel } from '../i18n';
 import { canRender3d, Fallback } from '../StairView';
 import { Button, Note } from '../ui';
 import { howTo, routeTo, smooth } from './map/routes';
@@ -73,7 +73,7 @@ export function MapScreen({ roomId }: { roomId: string | null }) {
             <RoomPlate room={room.id} size={104} />
             <div className="stack stack--s">
               <h2>{t('Как пройти', 'Қалай бару керек')}</h2>
-              <p>{floorLabel(room.floor, lang)}. {howTo(room, lang)}.</p>
+              <p>{keep(floorLabel(room.floor, lang))}. {howTo(room, lang)}.</p>
               {room.kind === 'self-learning' && <p>{t('Закреплённых мест нет: садись за любой свободный стол.', 'Бекітілген орын жоқ: кез келген бос үстелге отыр.')}</p>}
               <p className="small muted">{t('Линия показывает путь от винтовой лестницы по схеме, а не по геолокации.', 'Сызық бұрандалы баспалдақтан сызба бойынша жолды көрсетеді, геолокация емес.')}</p>
             </div>

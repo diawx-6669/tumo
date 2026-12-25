@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { IsoDate, Weekday } from '@shared/contracts';
 import { useApp } from '../context';
-import { dayLong, dayShort, fmtDay, fmtPair, fmtRange, weekdayOf } from '../i18n';
+import { dayLong, dayShort, fmtDay, fmtPair, fmtRange, keep, weekdayOf } from '../i18n';
 import { Button, Icon } from '../ui';
 import { SessionCard } from './parts';
 
@@ -27,7 +27,7 @@ export function Schedule({ date }: { date: string | null }) {
       <div className="week card">
         <div className="week__nav">
           <Button variant="quiet" icon="left" disabled={from <= first} onClick={() => setFrom(add(from, -7))}><span className="vh">{t('Прошлая неделя', 'Алдыңғы апта')}</span></Button>
-          <div className="week__name" aria-live="polite"><b>{fmtRange(from, days[6]!, lang)}</b>{from === current ? <span className="muted small">{t('Эта неделя', 'Осы апта')}</span> : <button type="button" className="linkish small" onClick={() => setFrom(current)}>{t('Вернуться к этой неделе', 'Осы аптаға оралу')}</button>}</div>
+          <div className="week__name" aria-live="polite"><b>{keep(fmtRange(from, days[6]!, lang))}</b>{from === current ? <span className="muted small">{t('Эта неделя', 'Осы апта')}</span> : <button type="button" className="linkish small" onClick={() => setFrom(current)}>{t('Вернуться к этой неделе', 'Осы аптаға оралу')}</button>}</div>
           <Button variant="quiet" icon="right" disabled={from >= last} onClick={() => setFrom(add(from, 7))}><span className="vh">{t('Следующая неделя', 'Келесі апта')}</span></Button>
         </div>
         <ol className="week__days">

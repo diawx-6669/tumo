@@ -1,7 +1,7 @@
 import { useId, useState, type ReactNode } from 'react';
 import type { Activity, Attendance, FreezeReport, IsoDate, SessionItem, Workshop, WorkshopInfo } from '@shared/contracts';
 import { useApp } from '../context';
-import { attendanceLabel, dayShort, floorLabel, fmtDate, fmtDay, fmtMonth, fmtPair, fmtRange, plural, roomLabel, sessionTitle } from '../i18n';
+import { attendanceLabel, dayShort, floorLabel, fmtDate, fmtDay, fmtMonth, fmtPair, fmtRange, keep, plural, roomLabel, sessionTitle } from '../i18n';
 import { ActivityChip, AttendanceChip, Button, Chip, Icon } from '../ui';
 
 const DAY_MS = 86_400_000;
@@ -38,7 +38,7 @@ export function SessionCard({ s, heading, compact }: { s: SessionItem; heading?:
       {s.room && s.floor && (
         <button type="button" className="session__place" onClick={() => go({ screen: 'map', roomId: s.room! })}>
           <RoomPlate room={s.room} size={76} />
-          <span><b>{roomLabel(s.room, lang)}</b><span className="muted small">{floorLabel(s.floor, lang)}</span></span>
+          <span><b>{roomLabel(s.room, lang)}</b><span className="muted small">{keep(floorLabel(s.floor, lang))}</span></span>
           <span className="session__go"><Icon name="map" />{t('Как пройти', 'Қалай бару')}</span>
         </button>
       )}
@@ -67,7 +67,7 @@ export const WorkshopFacts = ({ w }: { w: WorkshopInfo }) => {
     <dl className="facts">
       <div><dt>{t('Первый урок', 'Алғашқы сабақ')}</dt><dd>{fmtDate(w.firstSession, lang)}</dd></div>
       <div><dt>{t('Дни и время', 'Күні мен уақыты')}</dt><dd className="num">{fmtPair(w, lang)}</dd></div>
-      <div><dt>{t('Место', 'Орны')}</dt><dd>{roomLabel(w.room, lang)}, {floorLabel(w.floor, lang)}</dd></div>
+      <div><dt>{t('Место', 'Орны')}</dt><dd>{roomLabel(w.room, lang)}, {keep(floorLabel(w.floor, lang))}</dd></div>
       <div><dt>Workshop leader</dt><dd>{w.leader}</dd></div>
     </dl>
   );
@@ -93,7 +93,7 @@ export function MarkStrip({ records, window: win }: { records: Attendance[]; win
           })}
         </ol></div>
       ))}
-      {win && <p className="small muted marks__note"><span className="marks__bar" />{t(`Контрольное окно Freeze: ${fmtRange(win.from, win.to, lang)}`, `Freeze бақылау аралығы: ${fmtRange(win.from, win.to, lang)}`)}</p>}
+      {win && <p className="small muted marks__note"><span className="marks__bar" />{keep(t(`Контрольное окно Freeze: ${fmtRange(win.from, win.to, lang)}`, `Freeze бақылау аралығы: ${fmtRange(win.from, win.to, lang)}`))}</p>}
     </div>
   );
 }
@@ -123,7 +123,7 @@ export function FreezeGuard({ f, asOf, brief }: { f: FreezeReport; asOf: IsoDate
       {f.status === 'Freeze' && <p>{t(`Аккаунт уже заморожен. Официальную причину и дату разморозки в данных не указывают. Их знает коуч ${me.dashboard.learner.coach}.`, `Аккаунт қазірдің өзінде Freeze күйінде. Ресми себебі мен ашылу күні деректерде жоқ. Оны коуч ${me.dashboard.learner.coach} біледі.`)}</p>}
       {f.atRisk && (
         <>
-          <p>{t(`За ${fmtRange(f.window.from, f.window.to, lang)} посещений: ${f.visitsInWindow}.`, `${fmtRange(f.window.from, f.window.to, lang)} аралығындағы қатысу саны: ${f.visitsInWindow}.`)} {missed.length > 0 && <>{t('Пропуски', 'Келмеген күндер')}: {missed.map((r) => `${dayShort(((new Date(`${r.date}T00:00Z`).getUTCDay() + 6) % 7 + 1) as 1, lang)} ${fmtDate(r.date, lang)}`).join(', ')}.</>}</p>
+          <p>{keep(t(`За ${fmtRange(f.window.from, f.window.to, lang)} посещений: ${f.visitsInWindow}.`, `${fmtRange(f.window.from, f.window.to, lang)} аралығындағы қатысу саны: ${f.visitsInWindow}.`))} {missed.length > 0 && <>{t('Пропуски', 'Келмеген күндер')}: {missed.map((r) => `${dayShort(((new Date(`${r.date}T00:00Z`).getUTCDay() + 6) % 7 + 1) as 1, lang)} ${fmtDate(r.date, lang)}`).join(', ')}.</>}</p>
           {f.status === 'Active' && next && (
             <div className="note note--ok"><Icon name="calendar" /><div><b>{t('Что снимет риск', 'Қауіпті не жояды')}</b><p>{t(`По правилу 14 дней хватит одного посещения, даже с опозданием. Ближайшее занятие: ${fmtDay(next.date, lang)}, ${next.start}.`, `14 күн ережесі бойынша бір рет келу жеткілікті, тіпті кешіксең де. Жақын сабақ: ${fmtDay(next.date, lang)}, ${next.start}.`)}</p><Button variant="quiet" icon="calendar" onClick={() => go({ screen: 'schedule', date: next.date })}>{t('Открыть расписание', 'Кестені ашу')}</Button></div></div>
           )}

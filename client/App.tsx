@@ -5,6 +5,7 @@ import { AssistantPanel } from './assistant';
 import { AppContext, type AppState } from './context';
 import { FamilyScreen, ParentApp } from './family';
 import { LangContext, makeT } from './i18n';
+import { buildReminder } from './reminder';
 import { useRoute } from './nav';
 import { AttendanceScreen } from './screens/Attendance';
 import { Friends } from './screens/Friends';
@@ -14,9 +15,9 @@ import { Path } from './screens/Path';
 import { More, Profile } from './screens/Profile';
 import { Schedule } from './screens/Schedule';
 import { Today } from './screens/Today';
-import { Shell } from './Shell';
-import { canRender3d } from './StairView';
-import { Toasts } from './ui';
+import { Broken, Shell } from './Shell';
+import { canRender3d, Fallback } from './StairView';
+import { Button, Toasts } from './ui';
 
 const readLang = (): Language => {
   try { const v = localStorage.getItem('qadam-lang'); if (v === 'ru' || v === 'kk') return v; } catch { /* приватный режим */ }
@@ -32,9 +33,34 @@ export function App() {
   useEffect(() => { const on = () => setToken(location.hash.slice(1) || null); if (parent) addEventListener('hashchange', on); return () => removeEventListener('hashchange', on); }, [parent]);
   return (
     <LangContext.Provider value={lang}>
-      {parent ? <ParentApp key={token} token={token} language={lang} onLanguage={setLang} /> : <Student lang={lang} setLang={setLang} />}
+      {parent ? (
+        <main className="parent">
+          <Fallback fallback={<Broken />}><ParentApp token={token} language={lang} onLanguage={setLang} /></Fallback>
+          {token && <WeeklyReminder token={token} lang={lang} />}
+        </main>
+      ) : <Student lang={lang} setLang={setLang} />}
       <Toasts />
     </LangContext.Provider>
+  );
+}
+
+/** Видно только рядом с открытой сводкой (см. .parent__remind). Доступ на устройстве живёт 12 часов, поэтому календарь хранит саму ссылку */
+function WeeklyReminder({ token, lang }: { token: string; lang: Language }) {
+  const t = makeT(lang);
+  const save = async () => {
+    const ends = (await api.parent.summary()).children.flatMap((c) => (c.ok ? [c.expiresAt] : [])).sort().at(-1);
+    if (!ends) return;
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([buildReminder(`${location.origin}/family#${token}`, ends, lang)], { type: 'text/calendar;charset=utf-8' }));
+    a.download = 'tumo-qadam-week.ics';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+  return (
+    <div className="parent__remind no-print">
+      <Button icon="calendar" onClick={() => save().catch(() => {})}>{t('Напоминать по воскресеньям', 'Жексенбі сайын еске салу')}</Button>
+      <p className="small muted">{t('Каждое воскресенье в 18:00 календарь откроет эту сводку. В файле ваша личная ссылка, не пересылайте его.', 'Күнтізбе жексенбі сайын 18:00-де осы қорытындыны ашады. Файлда жеке сілтемеңіз бар, оны басқаға жібермеңіз.')}</p>
+    </div>
   );
 }
 
@@ -77,7 +103,8 @@ function Student({ lang, setLang }: { lang: Language; setLang: (l: Language) => 
   const body = {
     today: () => <Today />, path: () => <Path activityId={route.extra} />, schedule: () => <Schedule date={route.extra} />, map: () => <MapScreen roomId={route.extra} />,
     attendance: () => <AttendanceScreen focus={route.extra} />, friends: () => <Friends />, profile: () => <Profile />, more: () => <More />,
-    family: () => <FamilyScreen dashboard={d} language={lang} onNavigate={go} />, assistant: () => <AssistantPanel dashboard={d} language={lang} onNavigate={go} />,
+    family: () => <><h1 className="page__title">{t('Семья', 'Отбасы')}</h1><FamilyScreen dashboard={d} language={lang} onNavigate={go} /></>,
+    assistant: () => <><h1 className="vh">{t('Быстрые ответы', 'Жылдам жауаптар')}</h1><AssistantPanel dashboard={d} language={lang} onNavigate={go} /></>,
   }[screen]();
   return <AppContext.Provider value={app}><Shell screen={screen}>{body}</Shell></AppContext.Provider>;
 }

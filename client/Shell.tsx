@@ -1,8 +1,10 @@
 import type { ReactNode } from 'react';
 import type { Language } from '@shared/contracts';
 import { useApp } from './context';
+import { useT } from './i18n';
 import type { Screen } from './nav';
-import { Icon, type IconName } from './ui';
+import { Fallback } from './StairView';
+import { Icon, Note, type IconName } from './ui';
 
 export const Brand = () => (
   <span className="brand"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><path d="M12 50h13V38h13V26h13V14" fill="none" stroke="var(--lime)" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" /></svg><span className="sign">TUMO Qadam</span></span>
@@ -13,6 +15,9 @@ export const LangSwitch = ({ lang, setLang }: { lang: Language; setLang: (l: Lan
     <button type="button" aria-pressed={lang === 'ru'} onClick={() => setLang('ru')} lang="ru">Рус</button>
   </div>
 );
+
+/** Вместо раздела, который упал: остальное приложение продолжает работать */
+export const Broken = () => { const t = useT(); return <Note tone="bad" role="alert">{t('Раздел не открылся. Поможет перезагрузка страницы.', 'Бөлім ашылмады. Бетті қайта жүктеу көмектеседі.')}</Note>; };
 
 type Item = { screen: Screen; icon: IconName; ru: string; kk: string };
 export const NAV: Item[] = [
@@ -46,7 +51,7 @@ export function Shell({ screen, children }: { screen: Screen; children: ReactNod
         </div>
       </aside>
       <header className="top on-ink no-print"><Brand /><LangSwitch lang={lang} setLang={setLang} /></header>
-      <main id="main" tabIndex={-1} className="page">{children}</main>
+      <main id="main" tabIndex={-1} className="page"><Fallback key={screen} fallback={<Broken />}>{children}</Fallback></main>
       <nav className="tabbar on-ink no-print" aria-label={t('Разделы', 'Бөлімдер')}>
         {NAV.slice(0, 4).map((i) => link(i))}
         <a href="#/more" aria-current={inMore ? 'page' : undefined} onClick={(e) => { e.preventDefault(); go('more'); }}><Icon name="more" /><span>{t('Ещё', 'Тағы')}</span></a>

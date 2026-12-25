@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { useApp } from '../context';
-import { describeAction, fmtDate, fmtDay, fmtPair, plural } from '../i18n';
+import { describeAction, fmtDate, fmtDay, fmtPair, keep, plural } from '../i18n';
 import { buildStaircase } from '../steps';
 import { StairView } from '../StairView';
 import { Button, Chip, Icon } from '../ui';
@@ -32,12 +32,12 @@ export function Today() {
       <section className="hero card--core on-ink" aria-labelledby="next-step">
         <div className="hero__text">
           <h2 id="next-step">{action.title}</h2>
-          <p>{action.text}</p>
+          <p>{keep(action.text)}</p>
           <div className="row">
             <Button variant="lime" onClick={() => go(d.nextAction.target)}>{action.cta}</Button>
             <Button variant="quiet" icon="down" className={why ? 'is-open' : ''} aria-expanded={why} aria-controls="why" onClick={() => setWhy(!why)}>{t('Почему?', 'Неге?')}</Button>
           </div>
-          <ul id="why" className="hero__why" hidden={!why}>{action.why.map((w) => <li key={w}>{w}</li>)}</ul>
+          <ul id="why" className="hero__why" hidden={!why}>{action.why.map((w) => <li key={w}>{keep(w)}</li>)}</ul>
         </div>
         <button type="button" className="hero__stairs" onClick={() => go('path')} aria-label={t(`Открыть путь: ${stair.here + 1} ступеней пройдено`, `Жолды ашу: ${stair.here + 1} баспалдақ өтілді`)}>
           <StairView steps={stair.steps} here={stair.here} door={stair.door} />
