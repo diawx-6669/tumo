@@ -55,7 +55,7 @@ function Climb({ onOpen }: { onOpen: (id: string) => void }) {
               <p className="muted">{step.kind === 'activity' ? step.activity.skill[lang] : t('Воркшоп пройден', 'Воркшоп аяқталды')}{step.date && `, ${fmtDate(step.date, lang)}`}</p>
               <div className="row">
                 {step.kind === 'activity' ? <ActivityChip state={step.activity.state} /> : <Chip tone="ok" icon="check">{subscriptionLabel('Complete', lang)}</Chip>}
-                {step.kind === 'activity' && <Button variant={step.state === 'done' ? 'quiet' : 'lime'} onClick={() => onOpen(step.activity.id)}>{step.state === 'done' ? t('Открыть', 'Ашу') : t('Разобрать', 'Талдау')}</Button>}
+                {step.kind === 'activity' && <Button variant={step.state === 'done' ? 'quiet' : 'lime'} onClick={() => onOpen(step.activity.id)}>{step.state === 'done' || step.state === 'todo' ? t('Открыть', 'Ашу') : t('Разобрать', 'Талдау')}</Button>}
               </div>
             </>
           ) : (

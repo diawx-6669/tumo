@@ -14,7 +14,10 @@ if (process.argv.includes('--reset')) {
 }
 
 const publicDir = join(root, 'dist', 'public');
-const app = await createApp({ dataDir: join(root, 'data'), stateDir, publicDir: existsSync(publicDir) ? publicDir : undefined });
+const app = await createApp({ dataDir: join(root, 'data'), stateDir, publicDir: existsSync(publicDir) ? publicDir : undefined }).catch((e: Error) => {
+  console.error(`Не удалось запустить: ${e.message}`);
+  process.exit(1);
+});
 const first = Number(process.env.PORT) || 4173;
 
 const listen = (port: number) => {

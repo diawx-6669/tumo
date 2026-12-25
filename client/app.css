@@ -9,7 +9,7 @@
 .brand { display: inline-flex; align-items: center; gap: 10px; font-size: 17px; }
 .brand .sign { font-weight: 700; }
 .lang { display: inline-flex; padding: 3px; border-radius: 11px; background: var(--ink-soft); }
-.lang button { min-width: 48px; min-height: 38px; border: 0; border-radius: 8px; background: transparent; color: var(--white); font-weight: 700; font-size: 14px; }
+.lang button { min-width: 48px; min-height: 44px; border: 0; border-radius: 8px; background: transparent; color: var(--white); font-weight: 700; font-size: 14px; }
 .lang button[aria-pressed='true'] { background: var(--white); color: var(--ink); }
 .tabbar { position: fixed; inset: auto 0 0; z-index: 20; display: grid; grid-template-columns: repeat(5, 1fr); padding: 6px 4px calc(6px + env(safe-area-inset-bottom)); background: var(--ink); }
 .tabbar a { display: grid; justify-items: center; align-content: center; gap: 3px; min-height: 54px; border-radius: var(--r-room); color: #B5C6C2; font-size: 12px; font-weight: 600; text-decoration: none; }
@@ -86,7 +86,7 @@
 .login__form :focus-visible { outline-color: var(--ink); }
 .login__pass { position: relative; display: block; }
 .login__pass .input { padding-right: 54px; }
-.login__pass button { position: absolute; right: 4px; top: 4px; width: 44px; height: 40px; display: grid; place-items: center; border: 0; border-radius: 9px; background: transparent; color: var(--muted); }
+.login__pass button { position: absolute; right: 4px; top: 2px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 9px; background: transparent; color: var(--muted); }
 .login__pass button[aria-pressed='true'] { background: var(--mist); color: var(--ink); }
 .login__hint { display: flex; gap: 10px; color: #C9D7D3; }
 @media (min-width: 960px) {
@@ -137,9 +137,10 @@
 .card--sl .session__place { background: var(--white); }
 .session__place:hover { background: var(--mist); }
 .session__place > span:nth-child(2) { display: grid; align-self: end; }
+.session__place b { font-size: 15.5px; }
 .session__place .plate { grid-row: 1 / span 2; }
 .session__go { display: inline-flex; align-items: center; gap: 7px; align-self: start; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
-@media (min-width: 600px) { .session { grid-template-columns: minmax(max-content, 1fr) minmax(0, 270px); align-items: stretch; } }
+@media (min-width: 600px) { .session { grid-template-columns: minmax(0, 1fr) 256px; align-items: stretch; } }
 @media (min-width: 760px) { .two > .session { grid-template-columns: 1fr; } }
 .plate__room { fill: var(--white); stroke: var(--ink); stroke-width: 4; }
 .plate__sl { fill: var(--sl); stroke: var(--green); stroke-width: 4; stroke-dasharray: 11 7; }
@@ -177,6 +178,9 @@
 .skillhead { display: flex; flex: 1; justify-content: space-between; gap: 12px; }
 .skills { display: grid; gap: 12px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); }
 .skills__on { border: 2.5px solid var(--ink); }
+.skills .arow { grid-template-columns: minmax(0, 1fr) 18px; }
+.skills .arow .chip { grid-column: 1; grid-row: 2; justify-self: start; }
+.skills .arow > .icon { grid-row: 1 / span 2; }
 
 /* ── расписание ── */
 .week { display: grid; gap: 14px; }
@@ -196,6 +200,7 @@
 /* ── карта ── */
 .mapx { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
 .mapx__stage { position: relative; height: min(112vw, 560px); padding: 0; overflow: hidden; background: var(--paper); }
+.plan__way { pointer-events: none; }
 .mapx__zoom { position: absolute; right: 10px; bottom: 10px; }
 @media (min-width: 960px) { .mapx { grid-template-columns: minmax(0, 1fr) 330px; } .mapx > header { grid-column: 1 / -1; } .mapx__stage { height: min(72dvh, 720px); } }
 .plan { display: block; width: 100%; height: 100%; }

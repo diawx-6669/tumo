@@ -84,6 +84,10 @@ export async function createApp(opts: AppOptions) {
     s.seenAt = now();
     return s;
   };
+  const sweep = () => {
+    for (const s of sessions.values()) if (now() - s.seenAt > SESSION_IDLE || now() - s.createdAt > SESSION_MAX) sessions.delete(s.key);
+    for (const f of families.values()) if (now() - f.seenAt > SESSION_MAX) families.delete(f.key);
+  };
   const student = (req: Request): Session => {
     const s = sessionOf(req);
     if (!s) throw new Fail('UNAUTHENTICATED');
@@ -170,7 +174,8 @@ export async function createApp(opts: AppOptions) {
     if (req.method !== 'GET') {
       const site = req.headers['sec-fetch-site'];
       const origin = req.headers.origin;
-      const foreign = (site && site !== 'same-origin' && site !== 'none') || (origin && origin !== `${req.protocol}://${req.headers.host}`);
+      // сравниваем только хост: за HTTPS-прокси сервер видит http, а браузер присылает https
+      const foreign = (site && site !== 'same-origin' && site !== 'none') || (origin && !(URL.canParse(origin) && new URL(origin).host === req.headers.host));
       if (foreign) throw new Fail('FORBIDDEN');
     }
     next();
@@ -195,6 +200,7 @@ export async function createApp(opts: AppOptions) {
       throw locked ? new Fail('TOO_MANY_ATTEMPTS', { retryAfterSec: locked }) : new Fail('INVALID_CREDENTIALS');
     }
     loginByUser.clear(key);
+    sweep();
     const old = sessionOf(req);
     if (old) sessions.delete(old.key);
     const sid = randomToken();
@@ -351,6 +357,7 @@ export async function createApp(opts: AppOptions) {
     store.save();
     let family = existing;
     if (!family) {
+      sweep();
       const sid = randomToken();
       family = { key: sha256(sid), opened: [], seenAt: now() };
       families.set(family.key, family);

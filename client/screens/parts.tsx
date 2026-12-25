@@ -37,7 +37,7 @@ export function SessionCard({ s, heading, compact }: { s: SessionItem; heading?:
       </div>
       {s.room && s.floor && (
         <button type="button" className="session__place" onClick={() => go({ screen: 'map', roomId: s.room! })}>
-          <RoomPlate room={s.room} size={compact ? 72 : 92} />
+          <RoomPlate room={s.room} size={76} />
           <span><b>{roomLabel(s.room, lang)}</b><span className="muted small">{floorLabel(s.floor, lang)}</span></span>
           <span className="session__go"><Icon name="map" />{t('Как пройти', 'Қалай бару')}</span>
         </button>
@@ -123,9 +123,9 @@ export function FreezeGuard({ f, asOf, brief }: { f: FreezeReport; asOf: IsoDate
       {f.status === 'Freeze' && <p>{t(`Аккаунт уже заморожен. Официальную причину и дату разморозки в данных не указывают. Их знает коуч ${me.dashboard.learner.coach}.`, `Аккаунт қазірдің өзінде Freeze күйінде. Ресми себебі мен ашылу күні деректерде жоқ. Оны коуч ${me.dashboard.learner.coach} біледі.`)}</p>}
       {f.atRisk && (
         <>
-          <p>{t(`С ${fmtRange(f.window.from, f.window.to, lang)} посещений: ${f.visitsInWindow}.`, `${fmtRange(f.window.from, f.window.to, lang)} аралығындағы қатысу саны: ${f.visitsInWindow}.`)} {missed.length > 0 && <>{t('Пропуски', 'Келмеген күндер')}: {missed.map((r) => `${dayShort(((new Date(`${r.date}T00:00Z`).getUTCDay() + 6) % 7 + 1) as 1, lang)} ${fmtDate(r.date, lang)}`).join(', ')}.</>}</p>
+          <p>{t(`За ${fmtRange(f.window.from, f.window.to, lang)} посещений: ${f.visitsInWindow}.`, `${fmtRange(f.window.from, f.window.to, lang)} аралығындағы қатысу саны: ${f.visitsInWindow}.`)} {missed.length > 0 && <>{t('Пропуски', 'Келмеген күндер')}: {missed.map((r) => `${dayShort(((new Date(`${r.date}T00:00Z`).getUTCDay() + 6) % 7 + 1) as 1, lang)} ${fmtDate(r.date, lang)}`).join(', ')}.</>}</p>
           {f.status === 'Active' && next && (
-            <div className="note note--ok"><Icon name="calendar" /><div><b>{t('Что снимет риск', 'Қауіпті не жояды')}</b><p>{t(`Одно посещение, даже с опозданием. Ближайшее занятие: ${fmtDay(next.date, lang)}, ${next.start}.`, `Бір рет келу, тіпті кешіксең де. Жақын сабақ: ${fmtDay(next.date, lang)}, ${next.start}.`)}</p><Button variant="quiet" icon="calendar" onClick={() => go({ screen: 'schedule', date: next.date })}>{t('Открыть расписание', 'Кестені ашу')}</Button></div></div>
+            <div className="note note--ok"><Icon name="calendar" /><div><b>{t('Что снимет риск', 'Қауіпті не жояды')}</b><p>{t(`По правилу 14 дней хватит одного посещения, даже с опозданием. Ближайшее занятие: ${fmtDay(next.date, lang)}, ${next.start}.`, `14 күн ережесі бойынша бір рет келу жеткілікті, тіпті кешіксең де. Жақын сабақ: ${fmtDay(next.date, lang)}, ${next.start}.`)}</p><Button variant="quiet" icon="calendar" onClick={() => go({ screen: 'schedule', date: next.date })}>{t('Открыть расписание', 'Кестені ашу')}</Button></div></div>
           )}
         </>
       )}

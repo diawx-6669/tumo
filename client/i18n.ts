@@ -98,7 +98,7 @@ export function describeAction(a: NextAction, lang: Language): { title: string; 
     };
     case 'AT_RISK': return {
       title: t('Приди на ближайшее занятие', 'Жақын сабаққа кел'),
-      text: t(`С ${fmtRange(a.from, a.to, lang)} нет ни одного посещения. Это риск Freeze.`, `${fmtRange(a.from, a.to, lang)} аралығында бірде-бір рет келмедің. Бұл Freeze қаупі.`),
+      text: t(`За ${fmtRange(a.from, a.to, lang)} нет ни одного посещения. Это риск Freeze.`, `${fmtRange(a.from, a.to, lang)} аралығында бірде-бір рет келмедің. Бұл Freeze қаупі.`),
       cta: t('Показать пропуски', 'Келмеген күндерді көрсету'),
       why: [
         t(`Правило: риск есть, если за 14 дней нет ни одного present или late. Окно: ${fmtRange(a.from, a.to, lang)}.`, `Ереже: 14 күнде бірде-бір present не late болмаса, қауіп бар. Аралық: ${fmtRange(a.from, a.to, lang)}.`),

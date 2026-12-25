@@ -85,7 +85,7 @@ textarea.input { resize: vertical; min-height: 120px; line-height: 1.45; }
 
 /* выбор одного из нескольких */
 .tabs { display: flex; gap: 4px; padding: 4px; border-radius: var(--r-room); background: var(--mist); overflow-x: auto; scrollbar-width: none; }
-.tabs button { flex: 1 0 auto; min-height: 40px; padding: 8px 14px; border: 0; border-radius: 9px; background: transparent; font-weight: 700; white-space: nowrap; }
+.tabs button { flex: 1 0 auto; min-width: 48px; min-height: 44px; padding: 8px 14px; border: 0; border-radius: 9px; background: transparent; font-weight: 700; white-space: nowrap; }
 .tabs button[aria-pressed='true'], .tabs button[aria-selected='true'] { background: var(--white); box-shadow: 0 0 0 1.5px var(--ink); }
 
 /* диалог: на телефоне выезжает снизу */

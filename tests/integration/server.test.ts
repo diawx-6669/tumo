@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createApp } from '../../server/app';
+import { loadData } from '../../server/data';
 
 let base = '', server: Server, clock = Date.now();
 const stateDir = mkdtempSync(join(tmpdir(), 'qadam-'));
@@ -238,6 +239,22 @@ describe('защита аккаунта и приватность', () => {
     await a.call('PATCH', '/api/privacy', { showPairToFriends: true });
     expect((await a.call('GET', '/api/me')).json.dashboard.friends.every((f: any) => f.meet === null)).toBe(true);
     expect((await b.call('PATCH', '/api/privacy', { showPairToFriends: true })).status).toBe(401);
+  });
+  it('пары совпали у друзей, включили оба: видно обоим, и только время', async () => {
+    const { study } = loadData('data');
+    const slot = (id: string) => { const l = study.learners.find((x) => x.id === id)!; return `${l.pairDays}|${l.pairStart}`; };
+    const f = study.friends.find((x) => x.status === 'accepted' && slot(x.from) === slot(x.to) && x.from !== 'TA-2001')!;
+    const a = new Window(), b = new Window();
+    await a.login(...creds[f.from]!);
+    await b.login(...creds[f.to]!);
+    const met = async (w: Window) => (await w.call('GET', '/api/me')).json.dashboard.friends.filter((x: any) => x.meet);
+    await a.call('PATCH', '/api/privacy', { showPairToFriends: true });
+    expect([await met(a), await met(b)]).toEqual([[], []]);
+    await b.call('PATCH', '/api/privacy', { showPairToFriends: true });
+    expect((await met(a)).length).toBe(1);
+    expect(Object.keys((await met(b))[0]).sort()).toEqual(['firstName', 'lastName', 'meet', 'ref', 'since']);
+    await a.call('PATCH', '/api/privacy', { showPairToFriends: false });
+    expect(await met(b)).toEqual([]);
   });
   it('скрытая заявка остаётся скрытой только у этого ученика', async () => {
     const w = new Window();
