@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import type {
@@ -545,7 +546,8 @@ export async function createApp(opts: AppOptions) {
   if (opts.publicDir) {
     const pub = opts.publicDir;
     app.use('/assets', express.static(join(pub, 'assets'), { immutable: true, maxAge: '1y', index: false, fallthrough: false }));
-    app.get(['/', '/family'], (_req, res) => { res.set('Cache-Control', 'no-cache').sendFile('index.html', { root: pub }); });
+    // не sendFile: его метка это размер и дата, на Vercel они у всех сборок одинаковые, и браузер оставался на старой версии. send считает метку от содержимого
+    app.get(['/', '/family'], async (_req, res) => { res.set('Cache-Control', 'no-cache').type('html').send(await readFile(join(pub, 'index.html'), 'utf8')); });
     app.get(['/icon.svg', '/apple-touch-icon.png', '/manifest.webmanifest'], (req, res) => { res.sendFile(req.path.slice(1), { root: pub }); });
   }
   app.use((_req, res) => { res.status(404).type('txt').send('404'); });
