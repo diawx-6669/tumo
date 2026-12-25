@@ -1,7 +1,9 @@
 import { useEffect, useState, type FormEvent } from 'react';
+import { flushSync } from 'react-dom';
 import type { Language, Me } from '@shared/contracts';
 import { api, ApiFail } from '../api';
 import { errorText, makeT } from '../i18n';
+import { morph, pause } from '../show/motion';
 import { StairView } from '../StairView';
 import type { StairStep } from '../three/stairs';
 import { Button, Icon, Note } from '../ui';
@@ -26,7 +28,11 @@ export function Login({ lang, setLang, onLogin, notice }: { lang: Language; setL
     const f = new FormData(e.currentTarget);
     setBusy(true);
     setError(null);
-    try { onLogin(await api.login(String(f.get('username')).trim(), String(f.get('password')))); } catch (x) {
+    try {
+      const me = await api.login(String(f.get('username')).trim(), String(f.get('password')));
+      // лестница со входа перетекает в лестницу «Сегодня»: даём новой сцене собраться до снимка
+      morph('login', async () => { flushSync(() => onLogin(me)); scrollTo(0, 0); await pause(60); });
+    } catch (x) {
       const fail = x instanceof ApiFail ? x : new ApiFail('INTERNAL');
       setError(fail);
       if (fail.retryAfterSec) setWait(fail.retryAfterSec);

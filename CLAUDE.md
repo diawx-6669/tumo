@@ -8,6 +8,8 @@
 | Claude №2 | feat/family | client/family/, tests/family/ |
 | Claude №3 | feat/assistant | client/assistant/, tests/assistant/, docs/qa/ |
 | Claude №4 | feat/life | client/life/, tests/life/ |
+| Claude «Дизайн» | feat/design | client/ui/, client/screens/ (кроме Map.tsx), client/Shell.tsx, client/StairView.tsx, client/show/, все *.css, tests/show/ |
+| Claude «Новое» | feat/next | client/next/, tests/next/ и по одной строке подключения в чужом файле |
 
 Ветки feat/family, feat/assistant, feat/wow-effects и feat/life слиты в `main` 25.12. Дальше: `git fetch && git merge origin/main`, работа по-прежнему в своей папке и ветке.
 
@@ -20,5 +22,6 @@
 - Не менять чужие папки, package.json, контракт и общие стили. Новых зависимостей не добавлять. Нужна правка — запиши в отчёт.
 - «Сегодня» = dashboard.asOf (2026-12-22). Клиент ничего не пересчитывает и не придумывает. null показываем как «нет данных».
 - Все тексты на двух языках: `t('по-русски', 'қазақша')`. Названия воркшопов и активностей, замечания преподавателя не переводим.
+- Вид описан в DESIGN.md. Он главнее старых значений в стилях.
 - Только `var(--…)` из client/ui/tokens.css и компоненты из client/ui. Без эмодзи, без капса, без градиентов.
 - Файлы из data/ никогда не импортировать в client/. Для разработки есть fixtures/.

@@ -1,5 +1,5 @@
-import { useMemo, useState } from 'react';
-import type { Activity, Workshop } from '@shared/contracts';
+import { useMemo, useState, type CSSProperties } from 'react';
+import type { Activity, SkillId, Workshop } from '@shared/contracts';
 import { SKILLS } from '@shared/skills';
 import { RejectHelp } from '../assistant';
 import { fmtDateFull } from '../assistant/answer';
@@ -8,7 +8,8 @@ import { activityLabel, fmtDate, fmtPair, plural, subscriptionHint, subscription
 import { buildStaircase, type Step } from '../steps';
 import { Fallback, StairView } from '../StairView';
 import { ActivityChip, Button, Chip, Dialog, Icon, Note } from '../ui';
-import { ActivityRow, Details, Readiness, WorkshopFacts } from './parts';
+import { LOOKS } from '../family/story/look';
+import { ActivityRow, Details, Readiness, SkillIcon, WorkshopFacts } from './parts';
 
 export function Path({ activityId }: { activityId: string | null }) {
   const { me, t, lang, go } = useApp();
@@ -89,11 +90,12 @@ function WorkshopCard({ w, now, onOpen }: { w: Workshop | null; now?: boolean; o
   );
   const missing = w.totalCount - w.doneCount;
   return (
-    <article className="card card--room stack">
-      <div className="stack stack--s">
+    <article className="card card--room stack wcard">
+      <div className="wcard__band" style={{ background: LOOKS[w.skill.id].color }}>
         <h2>{now ? t('Сейчас', 'Қазір') : t('Дальше', 'Келесі')}</h2>
         <p className="sign wtitle">{w.title}</p>
-        <p className="muted">{w.skill[lang]}, {t('уровень', 'деңгей')} {w.level}</p>
+        <p>{w.skill[lang]}, {t('уровень', 'деңгей')} {w.level}</p>
+        <SkillIcon id={w.skill.id} />
       </div>
       <WorkshopFacts w={w} />
       <div className="stack stack--s">
@@ -157,16 +159,18 @@ function Activities({ onOpen }: { onOpen: (id: string) => void }) {
   const { me, t, lang } = useApp();
   const d = me.dashboard;
   const [only, setOnly] = useState<'all' | 'open' | 'done'>('all');
+  const [pick, setPick] = useState<SkillId | null>(null);
   const fits = (a: Activity) => only === 'all' || (only === 'done') === (a.state === 'done');
   return (
     <section className="stack">
       <div className="row row--between"><h2>{t('Активности по направлениям', 'Бағыттар бойынша тапсырмалар')}</h2>
         <div className="tabs" role="group" aria-label={t('Показать', 'Көрсету')}>{([['all', t('Все', 'Бәрі')], ['open', t('Не сданы', 'Тапсырылмаған')], ['done', t('Приняты', 'Қабылданған')]] as const).map(([k, l]) => <button key={k} type="button" aria-pressed={only === k} onClick={() => setOnly(k)}>{l}</button>)}</div></div>
-      <div className="list">{d.learner.skills.map((s) => {
+      <div className="skillpick" role="group" aria-label={t('Направление', 'Бағыт')}>{d.learner.skills.map((s) => <button key={s.id} type="button" aria-pressed={pick === s.id} style={{ '--skill': LOOKS[s.id].color } as CSSProperties} onClick={() => setPick(pick === s.id ? null : s.id)}><SkillIcon id={s.id} />{s[lang]}</button>)}</div>
+      <div className={`list tuned ${pick ? 'is-tuned' : ''}`}>{d.learner.skills.map((s) => {
         const mine = d.activities.filter((a) => a.skill.id === s.id), list = mine.filter(fits), done = mine.filter((a) => a.state === 'done').length;
         return (
-          <div key={s.id}>
-            <Details summary={<span className="skillhead"><b>{s[lang]}</b><span className="muted num">{t(`${done} из ${mine.length}`, `${done}/${mine.length}`)}</span></span>}>
+          <div key={s.id} className={pick === s.id ? 'is-lit' : ''} style={{ '--skill': LOOKS[s.id].color } as CSSProperties}>
+            <Details key={String(pick === s.id)} open={pick === s.id} summary={<span className="skillhead"><b>{s[lang]}</b><span className="muted num">{t(`${done} из ${mine.length}`, `${done}/${mine.length}`)}</span></span>}>
               {list.length ? <ul className="alist">{list.map((a) => <ActivityRow key={a.id} a={a} onOpen={onOpen} />)}</ul> : <p className="muted">{t('Здесь пусто.', 'Мұнда бос.')}</p>}
             </Details>
           </div>

@@ -1,10 +1,14 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import type { SessionInfo } from '@shared/contracts';
+import type { SessionInfo, Skill } from '@shared/contracts';
 import { api, ApiFail } from '../api';
 import { useApp } from '../context';
 import { errorText, fmtDate, fmtMoment, fmtPair } from '../i18n';
 import { Button, Chip, Icon, Note, toast } from '../ui';
 import { MORE } from '../Shell';
+import { LOOKS } from '../family/story/look';
+import { pour } from '../show/motion';
+import { paint, readColor, saveColor, TUMO } from '../theme';
+import { SkillIcon, SkillTag } from './parts';
 
 const years = (d: string, asOf: string) => `${d.slice(0, 4)}` !== asOf.slice(0, 4) ? ` ${d.slice(0, 4)}` : '';
 
@@ -15,7 +19,7 @@ export function Profile() {
     <div className="stack">
       <h1>{l.firstName} {l.lastName}</h1>
       <div className="two">
-        <section className="card stack">
+        <section className="open stack">
           <div className="row">{l.status === 'Freeze' ? <Chip tone="bad" icon="lock">Freeze</Chip> : <Chip tone="ok" icon="check">Active</Chip>}<Chip icon="path">{l.stage === 'onboarding' ? t('Онбординг', 'Онбординг') : t('Самообучение и воркшопы', 'Өздік оқу және воркшоптар')}</Chip></div>
           <dl className="facts">
             <div><dt>{t('Коуч', 'Коуч')}</dt><dd>{l.coach}</dd></div>
@@ -25,11 +29,33 @@ export function Profile() {
             <div><dt>ID</dt><dd className="num">{l.id}</dd></div>
           </dl>
           <h2>{t('Направления', 'Бағыттар')}</h2>
-          {l.skills.length ? <ul className="row">{l.skills.map((s) => <li key={s.id}><Chip>{s[lang]}</Chip></li>)}</ul> : <p>{t('Ты на онбординге: пробуешь все 11 направлений и выберешь четыре позже.', 'Сен онбордингтесің: 11 бағытты байқап көріп, төртеуін кейін таңдайсың.')}</p>}
+          {l.skills.length ? <ul className="skillrow">{l.skills.map((s) => <li key={s.id}><SkillTag s={s} /></li>)}</ul> : <p>{t('Ты на онбординге: пробуешь все 11 направлений и выберешь четыре позже.', 'Сен онбордингтесің: 11 бағытты байқап көріп, төртеуін кейін таңдайсың.')}</p>}
+          <ColorPick id={l.id} skills={l.skills.length ? l.skills : me.dashboard.onboarding?.triedSkills ?? []} />
         </section>
         <Security />
       </div>
       <Button icon="logout" onClick={logout}>{t('Выйти из аккаунта', 'Аккаунттан шығу')}</Button>
+    </div>
+  );
+}
+
+/** У каждого направления на сайте TUMO свой цвет: выбранный красит весь кабинет вместе с 3D */
+function ColorPick({ id, skills }: { id: string; skills: Skill[] }) {
+  const { t, lang } = useApp();
+  const [now, setNow] = useState(() => readColor(id));
+  if (!skills.length) return null;
+  const pick = (s: Skill['id'] | null, from: Element) => { if (s === now) return; setNow(s); saveColor(id, s); pour(from, () => paint(s)); };
+  return (
+    <div className="stack stack--s">
+      <h2 id="color-pick">{t('Цвет кабинета', 'Кабинет түсі')}</h2>
+      <p className="muted">{t('Выбери цвет своего направления. Изменится весь сайт, даже лестница.', 'Бағытыңның түсін таңда. Бүкіл сайт, тіпті баспалдақ та өзгереді.')}</p>
+      <div className="swatches" role="group" aria-labelledby="color-pick">
+        {[null, ...skills].map((s) => (
+          <button key={s?.id ?? 'tumo'} type="button" aria-pressed={now === (s?.id ?? null)} style={{ background: s ? LOOKS[s.id].color : TUMO }} onClick={(e) => pick(s?.id ?? null, e.currentTarget)}>
+            {s ? <SkillIcon id={s.id} /> : <Icon name="path" />}{s ? s[lang] : 'TUMO'}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }
@@ -56,7 +82,7 @@ function Security() {
   };
   const others = (list ?? []).filter((s) => !s.current);
   return (
-    <section className="card stack">
+    <section className="open stack">
       <h2>{t('Защита аккаунта', 'Аккаунтты қорғау')}</h2>
       <div className="stack stack--s">
         <h3>{t('Где выполнен вход', 'Қай жерден кірілген')}</h3>
@@ -85,7 +111,7 @@ export function More() {
   return (
     <div className="stack">
       <h1>{l.firstName} {l.lastName}</h1>
-      <ul className="menu">{MORE.map((i) => <li key={i.screen}><button type="button" onClick={() => go(i.screen)}><Icon name={i.icon} /><span>{t(i.ru, i.kk)}</span><Icon name="right" /></button></li>)}</ul>
+      <ul className="tiles">{MORE.map((i) => <li key={i.screen}><button type="button" data-nav={i.screen} onClick={() => go(i.screen)}><Icon name={i.icon} /><span>{t(i.ru, i.kk)}</span></button></li>)}</ul>
       <Button icon="logout" onClick={logout}>{t('Выйти из аккаунта', 'Аккаунттан шығу')}</Button>
     </div>
   );

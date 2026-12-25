@@ -36,7 +36,7 @@ export default function Universe({ story, language, onClose }: { story: Story; l
   const spots = useRef<{ x: number; y: number; r: number; depth: number }[]>([]), size = useRef({ w: 1, h: 1 });
   const labels = useRef<(HTMLButtonElement | null)[]>([]), sparks = useRef<{ x: number; y: number; vx: number; vy: number; life: number; c: string }[]>([]), turn = useRef(0);
   const touches = useRef(new Map<number, { x: number; y: number }>()), moved = useRef(false);
-  const stars = useMemo(() => { const rnd = random(emblem.seed); return Array.from({ length: 330 }, () => ({ x: rnd(), y: rnd(), d: 0.12 + rnd() ** 2 * 0.9, p: rnd() * 6, c: rnd() > 0.88 ? '#B7FF96' : rnd() > 0.8 ? '#FFD9A8' : '#E6F1EE' })); }, [emblem.seed]);
+  const stars = useMemo(() => { const rnd = random(emblem.seed); return Array.from({ length: 330 }, () => ({ x: rnd(), y: rnd(), d: 0.12 + rnd() ** 2 * 0.9, p: rnd() * 6, c: rnd() > 0.88 ? '#CA7ED4' : rnd() > 0.8 ? '#FFD9A8' : '#F0E6F1' })); }, [emblem.seed]);
   const world = worlds.find((w) => w.skill.id === open) ?? null;
   // планета исчезла из данных, пока её панель открыта
   useEffect(() => { if (open && !world) setOpen(null); }, [open, world]);
@@ -47,7 +47,7 @@ export default function Universe({ story, language, onClose }: { story: Story; l
     const i = worlds.findIndex((w) => w.skill.id === id), s = spots.current[i], got = (worlds[i]?.awards?.length ?? 0) + (worlds[i]?.workshops.filter((w) => w.state === 'complete').length ?? 0);
     if (!s || calm || !got) return;
     const rnd = random(performance.now());
-    for (let k = 0; k < 26 + got * 8; k++) { const a = rnd() * TAU, v = 40 + rnd() * 150; sparks.current.push({ x: s.x, y: s.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.7 + rnd() * 0.8, c: k % 3 ? LOOKS[id].color : '#F7FAF5' }); }
+    for (let k = 0; k < 26 + got * 8; k++) { const a = rnd() * TAU, v = 40 + rnd() * 150; sparks.current.push({ x: s.x, y: s.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 0.7 + rnd() * 0.8, c: k % 3 ? LOOKS[id].color : '#FBF7FB' }); }
   };
   const zoom = (k: number) => { goal.current = { ...goal.current, z: Math.min(4, Math.max(0.5, goal.current.z * k)) }; };
 
@@ -71,13 +71,13 @@ export default function Universe({ story, language, onClose }: { story: Story; l
     const X = (x: number) => w / 2 + (x - v.x) * v.z, mid = tall ? h * 0.465 : h / 2, Y = (y: number) => mid + (y - v.y) * v.z;
 
     const bg = c.createRadialGradient(X(0), Y(0), 0, X(0), Y(0), Math.max(w, h) * 0.8);
-    bg.addColorStop(0, '#12353B'); bg.addColorStop(0.42, '#081C21'); bg.addColorStop(1, '#030B0E'); c.fillStyle = bg; c.fillRect(0, 0, w, h);
+    bg.addColorStop(0, '#33203A'); bg.addColorStop(0.42, '#1B111F'); bg.addColorStop(1, '#0B070C'); c.fillStyle = bg; c.fillRect(0, 0, w, h);
     for (const s of stars) {
       const px = (((s.x * w - v.x * v.z * s.d * 0.35) % w) + w) % w, py = (((s.y * h - v.y * v.z * s.d * 0.35) % h) + h) % h, r = 0.5 + s.d * 1.5;
       c.globalAlpha = 0.25 + s.d * 0.6 * (0.7 + 0.3 * Math.sin(time * 1.3 + s.p)); c.fillStyle = s.c; c.fillRect(px, py, r, r);
     }
     c.globalAlpha = 1; c.lineWidth = 1;
-    for (const s of spot) { c.strokeStyle = 'rgb(183 255 150 / .13)'; c.beginPath(); c.ellipse(X(0), Y(0), (tall ? s.B : s.A) * v.z, (tall ? s.A : s.B) * v.z, 0, 0, TAU); c.stroke(); }
+    for (const s of spot) { c.strokeStyle = 'rgb(202 126 212 / .13)'; c.beginPath(); c.ellipse(X(0), Y(0), (tall ? s.B : s.A) * v.z, (tall ? s.A : s.B) * v.z, 0, 0, TAU); c.stroke(); }
 
     // путь: воркшопы в том порядке, в котором они идут. К будущему ведёт пунктир
     for (let k = 1; k < route.length; k++) {
@@ -89,8 +89,8 @@ export default function Universe({ story, language, onClose }: { story: Story; l
       c.beginPath(); c.moveTo(X(a.x), Y(a.y)); c.quadraticCurveTo(mx, my, X(b.x), Y(b.y)); c.stroke(); c.setLineDash([]); c.globalAlpha = 1;
     }
     const core = unit * 0.155 * v.z, pulse = 1 + Math.sin(time * 1.1) * 0.04, cg = c.createRadialGradient(X(0), Y(0), 0, X(0), Y(0), core * 1.9 * pulse);
-    cg.addColorStop(0, 'rgb(183 255 150 / .5)'); cg.addColorStop(0.35, 'rgb(183 255 150 / .16)'); cg.addColorStop(1, 'rgb(183 255 150 / 0)');
-    const drawCore = () => { c.fillStyle = cg; c.fillRect(X(0) - core * 2, Y(0) - core * 2, core * 4, core * 4); drawEmblem(c, X(0), Y(0), core, emblem, { t: time * 1.6 }); c.fillStyle = '#F7FAF5'; c.textAlign = 'center'; c.font = `700 ${Math.max(14, 17 * Math.min(1.5, v.z))}px 'Geologica Variable', Arial, sans-serif`; c.fillText(story.firstName, X(0), Y(0) + core + 22); };
+    cg.addColorStop(0, 'rgb(202 126 212 / .5)'); cg.addColorStop(0.35, 'rgb(202 126 212 / .16)'); cg.addColorStop(1, 'rgb(202 126 212 / 0)');
+    const drawCore = () => { c.fillStyle = cg; c.fillRect(X(0) - core * 2, Y(0) - core * 2, core * 4, core * 4); drawEmblem(c, X(0), Y(0), core, emblem, { t: time * 1.6 }); c.fillStyle = '#FBF7FB'; c.textAlign = 'center'; c.font = `700 ${Math.max(14, 17 * Math.min(1.5, v.z))}px 'Geologica Variable', Arial, sans-serif`; c.fillText(story.firstName, X(0), Y(0) + core + 22); };
 
     // за кадр обновляем две планеты по очереди: на слабом телефоне вращение остаётся дешёвым
     turn.current = (turn.current + 2) % Math.max(1, n);
@@ -108,7 +108,7 @@ export default function Universe({ story, language, onClose }: { story: Story; l
       if (wd.lit) { const g = c.createRadialGradient(x, y, r * 0.9, x, y, r * (active ? 1.95 : 1.55)); g.addColorStop(0, alpha(color, active ? 0.42 + Math.sin(time * 2) * 0.08 : 0.24)); g.addColorStop(1, alpha(color, 0)); c.fillStyle = g; c.beginPath(); c.arc(x, y, r * 2, 0, TAU); c.fill(); }
       // кольцо из принятых работ: одна искра — одна работа
       const dots = wd.awards?.length ?? 0, ring = (front: boolean) => {
-        for (let k = 0; k < dots; k++) { const a = (k / dots) * TAU + time * 0.18, sx = Math.cos(a) * r * 1.52, sy = Math.sin(a) * r * 0.42; if (sy > 0 !== front) continue; const px = x + sx * 0.93 + sy * 0.37, py = y - sx * 0.37 + sy * 0.93; c.fillStyle = '#F7FAF5'; c.beginPath(); c.arc(px, py, Math.max(1.3, r * 0.05), 0, TAU); c.fill(); }
+        for (let k = 0; k < dots; k++) { const a = (k / dots) * TAU + time * 0.18, sx = Math.cos(a) * r * 1.52, sy = Math.sin(a) * r * 0.42; if (sy > 0 !== front) continue; const px = x + sx * 0.93 + sy * 0.37, py = y - sx * 0.37 + sy * 0.93; c.fillStyle = '#FBF7FB'; c.beginPath(); c.arc(px, py, Math.max(1.3, r * 0.05), 0, TAU); c.fill(); }
         if (!front && dots) { c.save(); c.translate(x, y); c.rotate(-0.38); c.strokeStyle = alpha(color, 0.4); c.lineWidth = Math.max(1, r * 0.03); c.beginPath(); c.ellipse(0, 0, r * 1.52, r * 0.42, 0, 0, TAU); c.stroke(); c.restore(); }
       };
       ring(false);
@@ -118,8 +118,8 @@ export default function Universe({ story, language, onClose }: { story: Story; l
       wd.workshops.forEach((q, k) => {
         const a = time * 0.35 + (k / wd.workshops.length) * TAU + i, mx = x + Math.cos(a) * r * 1.9, my = y + Math.sin(a) * r * 1.25, m = Math.max(3.5, r * 0.15);
         c.beginPath(); c.arc(mx, my, m, 0, TAU);
-        if (q.state === 'next') { c.strokeStyle = '#F7FAF5'; c.lineWidth = 1.6; c.setLineDash([3, 3]); c.stroke(); c.setLineDash([]); }
-        else { c.fillStyle = q.state === 'complete' ? '#B7FF96' : '#FFFFFF'; c.fill(); if (q.state === 'current') { c.strokeStyle = 'rgb(255 255 255 / .6)'; c.lineWidth = 1.4; c.beginPath(); c.arc(mx, my, m * (1.5 + Math.sin(time * 3) * 0.25), 0, TAU); c.stroke(); } }
+        if (q.state === 'next') { c.strokeStyle = '#FBF7FB'; c.lineWidth = 1.6; c.setLineDash([3, 3]); c.stroke(); c.setLineDash([]); }
+        else { c.fillStyle = q.state === 'complete' ? '#CA7ED4' : '#FFFFFF'; c.fill(); if (q.state === 'current') { c.strokeStyle = 'rgb(255 255 255 / .6)'; c.lineWidth = 1.4; c.beginPath(); c.arc(mx, my, m * (1.5 + Math.sin(time * 3) * 0.25), 0, TAU); c.stroke(); } }
       });
     });
     if (!cored) drawCore();
