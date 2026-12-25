@@ -15,3 +15,6 @@ export const onOpenTool = (f: (tool: Tool) => void) => {
   window.addEventListener(EVENT, on);
   return () => window.removeEventListener(EVENT, on);
 };
+
+/** Телефон: читаешь вниз, кнопка поиска уходит и ничего не закрывает. Чуть вверх, начало или конец страницы: она на месте */
+export const findAway = (from: number, to: number, view: number, full: number) => to > from && to > 120 && to + view < full - 140;

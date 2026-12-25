@@ -33,3 +33,13 @@ describe('поиск', () => {
   });
   it('перестановка соседних букв это одна правка', () => expect([distance('карта', 'кртаа'), distance('кабинет', 'кабнет'), distance('', 'аб')]).toEqual([2, 1, 2]));
 });
+
+describe('кнопка поиска на телефоне', () => {
+  it('уходит при чтении вниз и возвращается вверху, внизу и при прокрутке назад', async () => {
+    const { findAway } = await import('../../client/next/open');
+    expect(findAway(300, 400, 700, 3000)).toBe(true);
+    expect(findAway(400, 300, 700, 3000)).toBe(false);
+    expect(findAway(0, 90, 700, 3000)).toBe(false);
+    expect(findAway(2100, 2250, 700, 3000)).toBe(false);
+  });
+});

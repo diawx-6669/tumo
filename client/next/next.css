@@ -22,6 +22,8 @@
 .next-find kbd { display: none; font: 600 14px var(--text); }
 @media (max-width: 959px) { .next-find { justify-content: center; width: 52px; min-height: 52px; padding: 0; border-radius: 26px; } .next-find span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 /* на компьютере поиск стоит в боковом меню: плавающая кнопка закрывала текст экрана */
+@media (max-width: 959px) { .next-float .next-find { transition: transform .2s var(--ease), visibility .2s; } .next-float.is-away .next-find { transform: translateY(150px); visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) { .next-float .next-find { transition: none; } }
 @media (min-width: 960px) { .next-float { right: 24px; bottom: 24px; } .next-float .next-find { display: none; } .next-find kbd { display: inline; } }
 /* последняя кнопка страницы не прячется под поиском */
 .shell:has(+ .next-float) .page { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
@@ -42,6 +44,12 @@
 .next-tools ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: var(--s2); }
 .next-tools button { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: var(--s3); width: 100%; min-height: 56px; padding: var(--s2) var(--s3); border: 2px solid var(--ink); border-radius: var(--r-room); background: var(--white); font-weight: 700; text-align: left; }
 .next-tools button:hover { background: var(--mist); }
+/* телефон: две плитки в ряд, как в «Ещё». С крупным текстом и на 320px остаётся список */
+@media (min-width: 360px) and (max-width: 599px) {
+  html:not(.life-large) .next-tools ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  html:not(.life-large) .next-tools li:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  html:not(.life-large) .next-tools button { grid-template-columns: minmax(0, 1fr); align-content: space-between; gap: var(--s2); height: 100%; min-height: 84px; padding: var(--s3); line-height: 1.25; }
+}
 
 /* экскурсия */
 .next-tour { position: fixed; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 30; display: grid; gap: var(--s3); width: min(560px, calc(100vw - 24px)); max-height: 60dvh; padding: var(--s4); border: 2px solid var(--accent); border-radius: var(--r-core); background: var(--ink); color: var(--white); overflow: auto; transform: translateX(-50%); }
