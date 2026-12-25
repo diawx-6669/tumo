@@ -1,0 +1,977 @@
+{
+"TA-2001": {
+"name": "Алихан",
+"frozen": false,
+"onboarding": false,
+"visits": "13/14",
+"percent": 93,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 3,
+"current": {
+"id": "W21",
+"ready": "2/2"
+},
+"next": null,
+"blocked": null
+},
+"TA-2002": {
+"name": "Айдана",
+"frozen": false,
+"onboarding": false,
+"visits": "15/15",
+"percent": 100,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 3,
+"current": null,
+"next": {
+"id": "W32",
+"ready": "2/2"
+},
+"blocked": null
+},
+"TA-2003": {
+"name": "Нурсултан",
+"frozen": false,
+"onboarding": false,
+"visits": "13/14",
+"percent": 93,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 1,
+"current": {
+"id": "W18",
+"ready": "3/3"
+},
+"next": {
+"id": "W33",
+"ready": "3/3"
+},
+"blocked": null
+},
+"TA-2004": {
+"name": "Аружан",
+"frozen": false,
+"onboarding": false,
+"visits": "15/15",
+"percent": 100,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 1,
+"current": null,
+"next": null,
+"blocked": null
+},
+"TA-2005": {
+"name": "Темирлан",
+"frozen": false,
+"onboarding": false,
+"visits": "10/14",
+"percent": 71,
+"decemberAbsent": 4,
+"risk": true,
+"friends": 2,
+"current": null,
+"next": {
+"id": "W25",
+"ready": "3/3"
+},
+"blocked": null
+},
+"TA-2006": {
+"name": "Амина",
+"frozen": false,
+"onboarding": false,
+"visits": "15/15",
+"percent": 100,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 1,
+"current": null,
+"next": {
+"id": "W26",
+"ready": "3/3"
+},
+"blocked": null
+},
+"TA-2007": {
+"name": "Даниал",
+"frozen": false,
+"onboarding": false,
+"visits": "15/15",
+"percent": 100,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 2,
+"current": null,
+"next": null,
+"blocked": null
+},
+"TA-2008": {
+"name": "Сабина",
+"frozen": false,
+"onboarding": false,
+"visits": "12/14",
+"percent": 86,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 3,
+"current": null,
+"next": {
+"id": "W28",
+"ready": "3/3"
+},
+"blocked": null
+},
+"TA-2009": {
+"name": "Ерасыл",
+"frozen": false,
+"onboarding": false,
+"visits": "14/14",
+"percent": 100,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 1,
+"current": {
+"id": "W14",
+"ready": "0/3"
+},
+"next": null,
+"blocked": null
+},
+"TA-2010": {
+"name": "Алия",
+"frozen": false,
+"onboarding": false,
+"visits": "12/14",
+"percent": 86,
+"decemberAbsent": 2,
+"risk": false,
+"friends": 3,
+"current": {
+"id": "W20",
+"ready": "0/3"
+},
+"next": null,
+"blocked": null
+},
+"TA-2011": {
+"name": "Мирас",
+"frozen": false,
+"onboarding": false,
+"visits": "13/15",
+"percent": 87,
+"decemberAbsent": 2,
+"risk": false,
+"friends": 4,
+"current": {
+"id": "W16",
+"ready": "3/3"
+},
+"next": {
+"id": "W26",
+"ready": "2/3"
+},
+"blocked": null
+},
+"TA-2012": {
+"name": "Камила",
+"frozen": false,
+"onboarding": true,
+"visits": "5/6",
+"percent": 83,
+"decemberAbsent": 1,
+"risk": false,
+"friends": 1,
+"current": null,
+"next": null,
+"blocked": null
+},
+"TA-2013": {
+"name": "Санжар",
+"frozen": false,
+"onboarding": false,
+"visits": "12/14",
+"percent": 86,
+"decemberAbsent": 1,
+"risk": false,
+"friends": 2,
+"current": null,
+"next": {
+"id": "W23",
+"ready": "0/3"
+},
+"blocked": null
+},
+"TA-2014": {
+"name": "Дильназ",
+"frozen": false,
+"onboarding": false,
+"visits": "13/15",
+"percent": 87,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 3,
+"current": {
+"id": "W14",
+"ready": "0/3"
+},
+"next": {
+"id": "W24",
+"ready": "3/3"
+},
+"blocked": null
+},
+"TA-2015": {
+"name": "Арсен",
+"frozen": false,
+"onboarding": false,
+"visits": "12/14",
+"percent": 86,
+"decemberAbsent": 1,
+"risk": false,
+"friends": 3,
+"current": null,
+"next": {
+"id": "W25",
+"ready": "3/3"
+},
+"blocked": null
+},
+"TA-2016": {
+"name": "Томирис",
+"frozen": false,
+"onboarding": false,
+"visits": "13/15",
+"percent": 87,
+"decemberAbsent": 1,
+"risk": false,
+"friends": 3,
+"current": null,
+"next": {
+"id": "W26",
+"ready": "3/3"
+},
+"blocked": null
+},
+"TA-2017": {
+"name": "Ильдар",
+"frozen": false,
+"onboarding": false,
+"visits": "15/15",
+"percent": 100,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 5,
+"current": {
+"id": "W17",
+"ready": "0/3"
+},
+"next": {
+"id": "W32",
+"ready": "2/2"
+},
+"blocked": null
+},
+"TA-2018": {
+"name": "Жасмин",
+"frozen": false,
+"onboarding": false,
+"visits": "14/14",
+"percent": 100,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 5,
+"current": {
+"id": "W18",
+"ready": "3/3"
+},
+"next": {
+"id": "W33",
+"ready": "3/3"
+},
+"blocked": null
+},
+"TA-2019": {
+"name": "Бекзат",
+"frozen": false,
+"onboarding": false,
+"visits": "15/15",
+"percent": 100,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 1,
+"current": {
+"id": "W19",
+"ready": "3/3"
+},
+"next": null,
+"blocked": null
+},
+"TA-2020": {
+"name": "Мадина",
+"frozen": false,
+"onboarding": false,
+"visits": "10/14",
+"percent": 71,
+"decemberAbsent": 3,
+"risk": false,
+"friends": 4,
+"current": {
+"id": "W20",
+"ready": "0/3"
+},
+"next": {
+"id": "W25",
+"ready": "0/3"
+},
+"blocked": null
+},
+"TA-2021": {
+"name": "Адиль",
+"frozen": false,
+"onboarding": false,
+"visits": "12/15",
+"percent": 80,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 6,
+"current": null,
+"next": {
+"id": "W26",
+"ready": "3/3"
+},
+"blocked": null
+},
+"TA-2022": {
+"name": "Аяла",
+"frozen": false,
+"onboarding": false,
+"visits": "15/15",
+"percent": 100,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 3,
+"current": {
+"id": "W12",
+"ready": "3/3"
+},
+"next": null,
+"blocked": null
+},
+"TA-2023": {
+"name": "Нуржан",
+"frozen": false,
+"onboarding": false,
+"visits": "12/14",
+"percent": 86,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 5,
+"current": {
+"id": "W13",
+"ready": "3/3"
+},
+"next": {
+"id": "W23",
+"ready": "2/3"
+},
+"blocked": null
+},
+"TA-2024": {
+"name": "Сара",
+"frozen": false,
+"onboarding": false,
+"visits": "15/15",
+"percent": 100,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 3,
+"current": {
+"id": "W19",
+"ready": "3/3"
+},
+"next": null,
+"blocked": null
+},
+"TA-2025": {
+"name": "Рамазан",
+"frozen": false,
+"onboarding": false,
+"visits": "11/14",
+"percent": 79,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 2,
+"current": null,
+"next": {
+"id": "W30",
+"ready": "3/3"
+},
+"blocked": null
+},
+"TA-2026": {
+"name": "Инкар",
+"frozen": false,
+"onboarding": false,
+"visits": "12/15",
+"percent": 80,
+"decemberAbsent": 1,
+"risk": false,
+"friends": 2,
+"current": null,
+"next": null,
+"blocked": null
+},
+"TA-2027": {
+"name": "Дамир",
+"frozen": false,
+"onboarding": false,
+"visits": "14/15",
+"percent": 93,
+"decemberAbsent": 1,
+"risk": false,
+"friends": 1,
+"current": null,
+"next": {
+"id": "W32",
+"ready": "2/2"
+},
+"blocked": null
+},
+"TA-2028": {
+"name": "Карина",
+"frozen": false,
+"onboarding": false,
+"visits": "14/14",
+"percent": 100,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 3,
+"current": null,
+"next": {
+"id": "W23",
+"ready": "3/3"
+},
+"blocked": null
+},
+"TA-2029": {
+"name": "Ислам",
+"frozen": false,
+"onboarding": false,
+"visits": "13/14",
+"percent": 93,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 4,
+"current": {
+"id": "W14",
+"ready": "0/3"
+},
+"next": {
+"id": "W29",
+"ready": "3/3"
+},
+"blocked": null
+},
+"TA-2030": {
+"name": "Асем",
+"frozen": false,
+"onboarding": false,
+"visits": "14/14",
+"percent": 100,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 1,
+"current": {
+"id": "W15",
+"ready": "3/3"
+},
+"next": {
+"id": "W25",
+"ready": "3/3"
+},
+"blocked": null
+},
+"TA-2031": {
+"name": "Максим",
+"frozen": false,
+"onboarding": true,
+"visits": "5/6",
+"percent": 83,
+"decemberAbsent": 1,
+"risk": false,
+"friends": 4,
+"current": null,
+"next": null,
+"blocked": null
+},
+"TA-2032": {
+"name": "Ангелина",
+"frozen": false,
+"onboarding": false,
+"visits": "14/15",
+"percent": 93,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 3,
+"current": {
+"id": "W12",
+"ready": "3/3"
+},
+"next": {
+"id": "W32",
+"ready": "2/2"
+},
+"blocked": "ANI-12"
+},
+"TA-2033": {
+"name": "Тимур",
+"frozen": false,
+"onboarding": false,
+"visits": "14/14",
+"percent": 100,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 1,
+"current": {
+"id": "W13",
+"ready": "3/3"
+},
+"next": {
+"id": "W28",
+"ready": "3/3"
+},
+"blocked": "3D-07"
+},
+"TA-2034": {
+"name": "Виктория",
+"frozen": false,
+"onboarding": false,
+"visits": "15/15",
+"percent": 100,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 2,
+"current": {
+"id": "W14",
+"ready": "0/3"
+},
+"next": null,
+"blocked": null
+},
+"TA-2035": {
+"name": "Азамат",
+"frozen": false,
+"onboarding": false,
+"visits": "14/14",
+"percent": 100,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 3,
+"current": {
+"id": "W20",
+"ready": "0/3"
+},
+"next": {
+"id": "W30",
+"ready": "3/3"
+},
+"blocked": null
+},
+"TA-2036": {
+"name": "Милана",
+"frozen": false,
+"onboarding": false,
+"visits": "11/15",
+"percent": 73,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 4,
+"current": null,
+"next": null,
+"blocked": null
+},
+"TA-2037": {
+"name": "Артём",
+"frozen": false,
+"onboarding": false,
+"visits": "15/15",
+"percent": 100,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 3,
+"current": null,
+"next": null,
+"blocked": null
+},
+"TA-2038": {
+"name": "Диляра",
+"frozen": false,
+"onboarding": false,
+"visits": "14/14",
+"percent": 100,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 2,
+"current": {
+"id": "W13",
+"ready": "3/3"
+},
+"next": null,
+"blocked": null
+},
+"TA-2039": {
+"name": "Ернар",
+"frozen": false,
+"onboarding": false,
+"visits": "13/15",
+"percent": 87,
+"decemberAbsent": 2,
+"risk": false,
+"friends": 2,
+"current": {
+"id": "W19",
+"ready": "3/3"
+},
+"next": {
+"id": "W29",
+"ready": "3/3"
+},
+"blocked": null
+},
+"TA-2040": {
+"name": "Сафия",
+"frozen": false,
+"onboarding": false,
+"visits": "10/14",
+"percent": 71,
+"decemberAbsent": 2,
+"risk": false,
+"friends": 1,
+"current": {
+"id": "W20",
+"ready": "0/3"
+},
+"next": null,
+"blocked": null
+},
+"TA-2041": {
+"name": "Арман",
+"frozen": false,
+"onboarding": false,
+"visits": "13/15",
+"percent": 87,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 5,
+"current": {
+"id": "W16",
+"ready": "3/3"
+},
+"next": null,
+"blocked": "MUS-02"
+},
+"TA-2042": {
+"name": "Айым",
+"frozen": false,
+"onboarding": false,
+"visits": "13/15",
+"percent": 87,
+"decemberAbsent": 1,
+"risk": false,
+"friends": 2,
+"current": null,
+"next": {
+"id": "W27",
+"ready": "3/3"
+},
+"blocked": null
+},
+"TA-2043": {
+"name": "Ерлан",
+"frozen": false,
+"onboarding": true,
+"visits": "6/6",
+"percent": 100,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 4,
+"current": null,
+"next": null,
+"blocked": null
+},
+"TA-2044": {
+"name": "Жанель",
+"frozen": false,
+"onboarding": true,
+"visits": "6/6",
+"percent": 100,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 3,
+"current": null,
+"next": null,
+"blocked": null
+},
+"TA-2045": {
+"name": "Руслан",
+"frozen": false,
+"onboarding": false,
+"visits": "13/14",
+"percent": 93,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 4,
+"current": {
+"id": "W20",
+"ready": "0/3"
+},
+"next": {
+"id": "W25",
+"ready": "3/3"
+},
+"blocked": null
+},
+"TA-2046": {
+"name": "Алина",
+"frozen": true,
+"onboarding": false,
+"visits": "10/15",
+"percent": 67,
+"decemberAbsent": 5,
+"risk": true,
+"friends": 5,
+"current": null,
+"next": null,
+"blocked": null
+},
+"TA-2047": {
+"name": "Ильяс",
+"frozen": false,
+"onboarding": false,
+"visits": "12/15",
+"percent": 80,
+"decemberAbsent": 1,
+"risk": false,
+"friends": 2,
+"current": null,
+"next": null,
+"blocked": null
+},
+"TA-2048": {
+"name": "Дана",
+"frozen": false,
+"onboarding": false,
+"visits": "12/13",
+"percent": 92,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 1,
+"current": {
+"id": "W13",
+"ready": "3/3"
+},
+"next": {
+"id": "W28",
+"ready": "3/3"
+},
+"blocked": null
+},
+"TA-2049": {
+"name": "Нурлан",
+"frozen": false,
+"onboarding": false,
+"visits": "13/15",
+"percent": 87,
+"decemberAbsent": 1,
+"risk": false,
+"friends": 7,
+"current": {
+"id": "W14",
+"ready": "0/3"
+},
+"next": null,
+"blocked": null
+},
+"TA-2050": {
+"name": "Зарина",
+"frozen": false,
+"onboarding": false,
+"visits": "14/14",
+"percent": 100,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 3,
+"current": {
+"id": "W15",
+"ready": "3/3"
+},
+"next": {
+"id": "W30",
+"ready": "3/3"
+},
+"blocked": null
+},
+"TA-2051": {
+"name": "Олжас",
+"frozen": false,
+"onboarding": false,
+"visits": "14/15",
+"percent": 93,
+"decemberAbsent": 1,
+"risk": false,
+"friends": 3,
+"current": {
+"id": "W21",
+"ready": "2/2"
+},
+"next": {
+"id": "W26",
+"ready": "3/3"
+},
+"blocked": null
+},
+"TA-2052": {
+"name": "Аделя",
+"frozen": false,
+"onboarding": false,
+"visits": "14/15",
+"percent": 93,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 3,
+"current": null,
+"next": {
+"id": "W32",
+"ready": "2/2"
+},
+"blocked": null
+},
+"TA-2053": {
+"name": "Елдос",
+"frozen": false,
+"onboarding": false,
+"visits": "10/14",
+"percent": 71,
+"decemberAbsent": 4,
+"risk": true,
+"friends": 4,
+"current": null,
+"next": null,
+"blocked": null
+},
+"TA-2054": {
+"name": "Мира",
+"frozen": false,
+"onboarding": false,
+"visits": "12/15",
+"percent": 80,
+"decemberAbsent": 2,
+"risk": false,
+"friends": 3,
+"current": {
+"id": "W19",
+"ready": "3/3"
+},
+"next": {
+"id": "W29",
+"ready": "1/3"
+},
+"blocked": null
+},
+"TA-2055": {
+"name": "Абылай",
+"frozen": false,
+"onboarding": false,
+"visits": "14/14",
+"percent": 100,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 0,
+"current": {
+"id": "W20",
+"ready": "0/3"
+},
+"next": {
+"id": "W30",
+"ready": "0/3"
+},
+"blocked": null
+},
+"TA-2056": {
+"name": "Лейла",
+"frozen": false,
+"onboarding": false,
+"visits": "14/15",
+"percent": 93,
+"decemberAbsent": 1,
+"risk": false,
+"friends": 3,
+"current": null,
+"next": {
+"id": "W26",
+"ready": "3/3"
+},
+"blocked": null
+},
+"TA-2057": {
+"name": "Батыр",
+"frozen": true,
+"onboarding": false,
+"visits": "10/15",
+"percent": 67,
+"decemberAbsent": 5,
+"risk": true,
+"friends": 3,
+"current": null,
+"next": null,
+"blocked": null
+},
+"TA-2058": {
+"name": "Аиша",
+"frozen": false,
+"onboarding": false,
+"visits": "12/13",
+"percent": 92,
+"decemberAbsent": 0,
+"risk": false,
+"friends": 5,
+"current": {
+"id": "W13",
+"ready": "3/3"
+},
+"next": null,
+"blocked": null
+},
+"TA-2059": {
+"name": "Марат",
+"frozen": false,
+"onboarding": false,
+"visits": "10/15",
+"percent": 67,
+"decemberAbsent": 5,
+"risk": true,
+"friends": 4,
+"current": null,
+"next": null,
+"blocked": null
+},
+"TA-2060": {
+"name": "Эльвира",
+"frozen": false,
+"onboarding": false,
+"visits": "11/14",
+"percent": 79,
+"decemberAbsent": 2,
+"risk": false,
+"friends": 2,
+"current": {
+"id": "W15",
+"ready": "3/3"
+},
+"next": null,
+"blocked": null
+}
+}

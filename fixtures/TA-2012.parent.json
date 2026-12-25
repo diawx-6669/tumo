@@ -1,0 +1,148 @@
+{
+ "childName": "Камила",
+ "asOf": "2026-12-22",
+ "sections": [
+  "progress",
+  "attendance",
+  "schedule",
+  "coach"
+ ],
+ "weeks": [
+  {
+   "from": "2026-12-21",
+   "to": "2026-12-27",
+   "visits": {
+    "attended": 0,
+    "counted": 1
+   },
+   "awards": []
+  },
+  {
+   "from": "2026-12-14",
+   "to": "2026-12-20",
+   "visits": {
+    "attended": 2,
+    "counted": 2
+   },
+   "awards": []
+  },
+  {
+   "from": "2026-12-07",
+   "to": "2026-12-13",
+   "visits": {
+    "attended": 2,
+    "counted": 2
+   },
+   "awards": [
+    "Movie Magic",
+    "Signs and Symbols"
+   ]
+  },
+  {
+   "from": "2026-11-30",
+   "to": "2026-12-06",
+   "visits": {
+    "attended": 1,
+    "counted": 1
+   },
+   "awards": [
+    "G Suite"
+   ]
+  }
+ ],
+ "progress": {
+  "stage": "onboarding",
+  "skills": [],
+  "completedCount": 0,
+  "completed": [],
+  "current": null,
+  "next": null,
+  "onboarding": {
+   "tried": 3,
+   "total": 11
+  }
+ },
+ "attendance": {
+  "status": "Active",
+  "atRisk": false,
+  "lastVisit": "2026-12-17",
+  "overall": {
+   "present": 5,
+   "late": 0,
+   "absent": 1,
+   "excused": 0,
+   "attended": 5,
+   "counted": 6,
+   "percent": 83
+  },
+  "months": [
+   {
+    "month": "2026-12",
+    "stats": {
+     "present": 5,
+     "late": 0,
+     "absent": 1,
+     "excused": 0,
+     "attended": 5,
+     "counted": 6,
+     "percent": 83
+    }
+   }
+  ]
+ },
+ "schedule": {
+  "pair": {
+   "days": [
+    1,
+    4
+   ],
+   "start": "16:30",
+   "end": "18:30"
+  },
+  "upcoming": [
+   {
+    "date": "2026-12-24",
+    "start": "16:30",
+    "end": "18:30",
+    "kind": "onboarding",
+    "confirmed": true,
+    "room": "SL",
+    "floor": 3,
+    "title": null
+   },
+   {
+    "date": "2026-12-28",
+    "start": "16:30",
+    "end": "18:30",
+    "kind": "regular",
+    "confirmed": false,
+    "room": null,
+    "floor": null,
+    "title": null
+   },
+   {
+    "date": "2026-12-31",
+    "start": "16:30",
+    "end": "18:30",
+    "kind": "regular",
+    "confirmed": false,
+    "room": null,
+    "floor": null,
+    "title": null
+   },
+   {
+    "date": "2027-01-04",
+    "start": "16:30",
+    "end": "18:30",
+    "kind": "regular",
+    "confirmed": false,
+    "room": null,
+    "floor": null,
+    "title": null
+   }
+  ]
+ },
+ "coach": {
+  "name": "Ален Жұмағали"
+ }
+}

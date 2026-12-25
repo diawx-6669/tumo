@@ -1,0 +1,2019 @@
+{
+ "asOf": "2026-12-22",
+ "learner": {
+  "id": "TA-2055",
+  "firstName": "Абылай",
+  "lastName": "Мусин",
+  "age": 16,
+  "stage": "self-learning",
+  "status": "Active",
+  "skills": [
+   {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   {
+    "id": "3d",
+    "ru": "3D-моделирование",
+    "kk": "3D модельдеу",
+    "en": "3D Modeling"
+   },
+   {
+    "id": "web",
+    "ru": "Веб-разработка",
+    "kk": "Веб-әзірлеу",
+    "en": "Web Development"
+   }
+  ],
+  "coach": "Алмас Мусалимов",
+  "pair": {
+   "days": [
+    2,
+    5
+   ],
+   "start": "10:30",
+   "end": "12:30"
+  },
+  "joinedDate": "2025-06-20",
+  "coachSince": "2025-06-20"
+ },
+ "nextAction": {
+  "code": "FIX",
+  "target": {
+   "screen": "path",
+   "activityId": "3D-07"
+  },
+  "activityId": "3D-07",
+  "activityTitle": "Digital Sculpting",
+  "feedback": "Модификатор Bevel не применён: углы остались острыми. Примени его и сделай рендер.",
+  "workshopTitle": "3D Modeling Level 2",
+  "forNext": true,
+  "done": 0,
+  "total": 3
+ },
+ "actions": [
+  {
+   "code": "FIX",
+   "target": {
+    "screen": "path",
+    "activityId": "3D-07"
+   },
+   "activityId": "3D-07",
+   "activityTitle": "Digital Sculpting",
+   "feedback": "Модификатор Bevel не применён: углы остались острыми. Примени его и сделай рендер.",
+   "workshopTitle": "3D Modeling Level 2",
+   "forNext": true,
+   "done": 0,
+   "total": 3
+  },
+  {
+   "code": "SUBMIT",
+   "target": {
+    "screen": "path",
+    "activityId": "3D-08"
+   },
+   "activityId": "3D-08",
+   "activityTitle": "Brushes and 3D Sculpting",
+   "feedback": null,
+   "workshopTitle": "3D Modeling Level 2",
+   "forNext": true,
+   "done": 0,
+   "total": 3
+  },
+  {
+   "code": "SUBMIT",
+   "target": {
+    "screen": "path",
+    "activityId": "3D-09"
+   },
+   "activityId": "3D-09",
+   "activityTitle": "Masking",
+   "feedback": null,
+   "workshopTitle": "3D Modeling Level 2",
+   "forNext": true,
+   "done": 0,
+   "total": 3
+  },
+  {
+   "code": "SUBMIT",
+   "target": {
+    "screen": "path",
+    "activityId": "MUS-08"
+   },
+   "activityId": "MUS-08",
+   "activityTitle": "Music Genres",
+   "feedback": null,
+   "workshopTitle": "Digital Music Level 2",
+   "forNext": false,
+   "done": 0,
+   "total": 3
+  },
+  {
+   "code": "SUBMIT",
+   "target": {
+    "screen": "path",
+    "activityId": "MUS-09"
+   },
+   "activityId": "MUS-09",
+   "activityTitle": "Consonance & Dissonance",
+   "feedback": null,
+   "workshopTitle": "Digital Music Level 2",
+   "forNext": false,
+   "done": 0,
+   "total": 3
+  },
+  {
+   "code": "SUBMIT",
+   "target": {
+    "screen": "path",
+    "activityId": "MUS-10"
+   },
+   "activityId": "MUS-10",
+   "activityTitle": "Notes, Scales, Chords",
+   "feedback": null,
+   "workshopTitle": "Digital Music Level 2",
+   "forNext": false,
+   "done": 0,
+   "total": 3
+  }
+ ],
+ "current": {
+  "id": "W20",
+  "title": "Digital Music Level 2",
+  "skill": {
+   "id": "music",
+   "ru": "Цифровая музыка",
+   "kk": "Цифрлық музыка",
+   "en": "Digital Music"
+  },
+  "level": 2,
+  "cycle": "Декабрь",
+  "leader": "Алина Петренко",
+  "room": "8",
+  "floor": 3,
+  "days": [
+   2,
+   5
+  ],
+  "start": "10:30",
+  "end": "12:30",
+  "startDate": "2026-11-30",
+  "endDate": "2026-12-26",
+  "firstSession": "2026-12-01",
+  "sessions": 8,
+  "status": "Ongoing",
+  "requirements": [
+   {
+    "id": "MUS-08",
+    "title": "Music Genres",
+    "skill": {
+     "id": "music",
+     "ru": "Цифровая музыка",
+     "kk": "Цифрлық музыка",
+     "en": "Digital Music"
+    },
+    "branch": "Level II",
+    "requiredForLevel": 2,
+    "state": "todo",
+    "attempts": [],
+    "rejects": 0,
+    "awardedOn": null
+   },
+   {
+    "id": "MUS-09",
+    "title": "Consonance & Dissonance",
+    "skill": {
+     "id": "music",
+     "ru": "Цифровая музыка",
+     "kk": "Цифрлық музыка",
+     "en": "Digital Music"
+    },
+    "branch": "Level II",
+    "requiredForLevel": 2,
+    "state": "todo",
+    "attempts": [],
+    "rejects": 0,
+    "awardedOn": null
+   },
+   {
+    "id": "MUS-10",
+    "title": "Notes, Scales, Chords",
+    "skill": {
+     "id": "music",
+     "ru": "Цифровая музыка",
+     "kk": "Цифрлық музыка",
+     "en": "Digital Music"
+    },
+    "branch": "Level II",
+    "requiredForLevel": 2,
+    "state": "todo",
+    "attempts": [],
+    "rejects": 0,
+    "awardedOn": null
+   }
+  ],
+  "doneCount": 0,
+  "totalCount": 3
+ },
+ "next": {
+  "id": "W30",
+  "title": "3D Modeling Level 2",
+  "skill": {
+   "id": "3d",
+   "ru": "3D-моделирование",
+   "kk": "3D модельдеу",
+   "en": "3D Modeling"
+  },
+  "level": 2,
+  "cycle": "Январь",
+  "leader": "Нурлан Абдрахманов",
+  "room": "5",
+  "floor": 3,
+  "days": [
+   2,
+   5
+  ],
+  "start": "10:30",
+  "end": "12:30",
+  "startDate": "2027-01-11",
+  "endDate": "2027-02-06",
+  "firstSession": "2027-01-12",
+  "sessions": 8,
+  "status": "Subscribed",
+  "requirements": [
+   {
+    "id": "3D-07",
+    "title": "Digital Sculpting",
+    "skill": {
+     "id": "3d",
+     "ru": "3D-моделирование",
+     "kk": "3D модельдеу",
+     "en": "3D Modeling"
+    },
+    "branch": "Level II",
+    "requiredForLevel": 2,
+    "state": "rework",
+    "attempts": [
+     {
+      "n": 1,
+      "date": "2026-12-10",
+      "status": "Reject",
+      "feedback": "Модификатор Bevel не применён: углы остались острыми. Примени его и сделай рендер."
+     }
+    ],
+    "rejects": 1,
+    "awardedOn": null
+   },
+   {
+    "id": "3D-08",
+    "title": "Brushes and 3D Sculpting",
+    "skill": {
+     "id": "3d",
+     "ru": "3D-моделирование",
+     "kk": "3D модельдеу",
+     "en": "3D Modeling"
+    },
+    "branch": "Level II",
+    "requiredForLevel": 2,
+    "state": "todo",
+    "attempts": [],
+    "rejects": 0,
+    "awardedOn": null
+   },
+   {
+    "id": "3D-09",
+    "title": "Masking",
+    "skill": {
+     "id": "3d",
+     "ru": "3D-моделирование",
+     "kk": "3D модельдеу",
+     "en": "3D Modeling"
+    },
+    "branch": "Level II",
+    "requiredForLevel": 2,
+    "state": "todo",
+    "attempts": [],
+    "rejects": 0,
+    "awardedOn": null
+   }
+  ],
+  "doneCount": 0,
+  "totalCount": 3
+ },
+ "options": [
+  {
+   "id": "W31",
+   "title": "Digital Music Level 1",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "level": 1,
+   "cycle": "Январь",
+   "leader": "Алина Петренко",
+   "room": "8",
+   "floor": 3,
+   "days": [
+    1,
+    4
+   ],
+   "start": "10:30",
+   "end": "12:30",
+   "startDate": "2027-01-11",
+   "endDate": "2027-02-06",
+   "firstSession": "2027-01-11",
+   "sessions": 8,
+   "missing": [],
+   "totalCount": 3,
+   "doneCount": 3,
+   "sameSlot": false
+  },
+  {
+   "id": "W32",
+   "title": "Web Development Level 1",
+   "skill": {
+    "id": "web",
+    "ru": "Веб-разработка",
+    "kk": "Веб-әзірлеу",
+    "en": "Web Development"
+   },
+   "level": 1,
+   "cycle": "Январь",
+   "leader": "Асель Нургалиева",
+   "room": "11",
+   "floor": 3,
+   "days": [
+    1,
+    4
+   ],
+   "start": "16:30",
+   "end": "18:30",
+   "startDate": "2027-01-11",
+   "endDate": "2027-02-06",
+   "firstSession": "2027-01-11",
+   "sessions": 8,
+   "missing": [
+    {
+     "id": "WEB-02",
+     "title": "HTML - The Foundation of the Web",
+     "state": "todo"
+    },
+    {
+     "id": "WEB-03",
+     "title": "CSS - Giving the Web Some Style",
+     "state": "todo"
+    }
+   ],
+   "totalCount": 2,
+   "doneCount": 0,
+   "sameSlot": false
+  },
+  {
+   "id": "W27",
+   "title": "Filmmaking Level 2",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "level": 2,
+   "cycle": "Январь",
+   "leader": "Ильяс Оспанов",
+   "room": "7",
+   "floor": 3,
+   "days": [
+    1,
+    4
+   ],
+   "start": "16:30",
+   "end": "18:30",
+   "startDate": "2027-01-11",
+   "endDate": "2027-02-06",
+   "firstSession": "2027-01-11",
+   "sessions": 8,
+   "missing": [
+    {
+     "id": "FILM-13",
+     "title": "Shots and Composition",
+     "state": "todo"
+    },
+    {
+     "id": "FILM-14",
+     "title": "Script to Screen",
+     "state": "todo"
+    },
+    {
+     "id": "FILM-15",
+     "title": "Color in Film",
+     "state": "todo"
+    }
+   ],
+   "totalCount": 3,
+   "doneCount": 0,
+   "sameSlot": false
+  }
+ ],
+ "history": [
+  {
+   "id": "W30",
+   "title": "3D Modeling Level 2",
+   "skill": {
+    "id": "3d",
+    "ru": "3D-моделирование",
+    "kk": "3D модельдеу",
+    "en": "3D Modeling"
+   },
+   "level": 2,
+   "cycle": "Январь",
+   "leader": "Нурлан Абдрахманов",
+   "room": "5",
+   "floor": 3,
+   "days": [
+    2,
+    5
+   ],
+   "start": "10:30",
+   "end": "12:30",
+   "startDate": "2027-01-11",
+   "endDate": "2027-02-06",
+   "firstSession": "2027-01-12",
+   "sessions": 8,
+   "status": "Subscribed"
+  },
+  {
+   "id": "W20",
+   "title": "Digital Music Level 2",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "level": 2,
+   "cycle": "Декабрь",
+   "leader": "Алина Петренко",
+   "room": "8",
+   "floor": 3,
+   "days": [
+    2,
+    5
+   ],
+   "start": "10:30",
+   "end": "12:30",
+   "startDate": "2026-11-30",
+   "endDate": "2026-12-26",
+   "firstSession": "2026-12-01",
+   "sessions": 8,
+   "status": "Ongoing"
+  },
+  {
+   "id": "W05",
+   "title": "Filmmaking Level 1",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "level": 1,
+   "cycle": "Ноябрь",
+   "leader": "Ильяс Оспанов",
+   "room": "7",
+   "floor": 3,
+   "days": [
+    2,
+    5
+   ],
+   "start": "10:30",
+   "end": "12:30",
+   "startDate": "2026-11-02",
+   "endDate": "2026-11-28",
+   "firstSession": "2026-11-03",
+   "sessions": 8,
+   "status": "Complete"
+  }
+ ],
+ "completedCount": 1,
+ "activities": [
+  {
+   "id": "FILM-01",
+   "title": "Movie Magic",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Orientation",
+   "requiredForLevel": null,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2025-07-04",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2025-07-04"
+  },
+  {
+   "id": "FILM-02",
+   "title": "Movie Genres",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-10-20",
+     "status": "Award",
+     "feedback": "Аккуратно и вовремя, так держать."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2026-10-20"
+  },
+  {
+   "id": "FILM-03",
+   "title": "Staging, Blocking, Camera",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-08-10",
+     "status": "Reject",
+     "feedback": "В ролике нет звука. Добавь фоновую музыку и выровняй громкость голоса."
+    },
+    {
+     "n": 2,
+     "date": "2026-08-17",
+     "status": "Award",
+     "feedback": "Хорошая работа, засчитано."
+    }
+   ],
+   "rejects": 1,
+   "awardedOn": "2026-08-17"
+  },
+  {
+   "id": "FILM-04",
+   "title": "Storytelling through Storyboards",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-09-08",
+     "status": "Award",
+     "feedback": "Хорошая работа, засчитано."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2026-09-08"
+  },
+  {
+   "id": "FILM-05",
+   "title": "Elements of Film",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-06",
+   "title": "Editing for Film",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-07",
+   "title": "One More Shot",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-08",
+   "title": "Think. Create.",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-09",
+   "title": "Sound & Music",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-10",
+   "title": "Mockumentary",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "After Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-11",
+   "title": "Responsible Reportage",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "After Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-12",
+   "title": "Climate Fiction",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "After Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-13",
+   "title": "Shots and Composition",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-14",
+   "title": "Script to Screen",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-15",
+   "title": "Color in Film",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-16",
+   "title": "Construct a Shot",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "3D-01",
+   "title": "The 3D World",
+   "skill": {
+    "id": "3d",
+    "ru": "3D-моделирование",
+    "kk": "3D модельдеу",
+    "en": "3D Modeling"
+   },
+   "branch": "Orientation",
+   "requiredForLevel": null,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2025-07-04",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2025-07-04"
+  },
+  {
+   "id": "3D-02",
+   "title": "3D Modeling Basics",
+   "skill": {
+    "id": "3d",
+    "ru": "3D-моделирование",
+    "kk": "3D модельдеу",
+    "en": "3D Modeling"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "3D-03",
+   "title": "3D Puzzle",
+   "skill": {
+    "id": "3d",
+    "ru": "3D-моделирование",
+    "kk": "3D модельдеу",
+    "en": "3D Modeling"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "3D-04",
+   "title": "Polygon: Behind the 3D Model",
+   "skill": {
+    "id": "3d",
+    "ru": "3D-моделирование",
+    "kk": "3D модельдеу",
+    "en": "3D Modeling"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "3D-05",
+   "title": "3D Primitives",
+   "skill": {
+    "id": "3d",
+    "ru": "3D-моделирование",
+    "kk": "3D модельдеу",
+    "en": "3D Modeling"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "3D-06",
+   "title": "3D Painting",
+   "skill": {
+    "id": "3d",
+    "ru": "3D-моделирование",
+    "kk": "3D модельдеу",
+    "en": "3D Modeling"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "3D-07",
+   "title": "Digital Sculpting",
+   "skill": {
+    "id": "3d",
+    "ru": "3D-моделирование",
+    "kk": "3D модельдеу",
+    "en": "3D Modeling"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "rework",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-12-10",
+     "status": "Reject",
+     "feedback": "Модификатор Bevel не применён: углы остались острыми. Примени его и сделай рендер."
+    }
+   ],
+   "rejects": 1,
+   "awardedOn": null
+  },
+  {
+   "id": "3D-08",
+   "title": "Brushes and 3D Sculpting",
+   "skill": {
+    "id": "3d",
+    "ru": "3D-моделирование",
+    "kk": "3D модельдеу",
+    "en": "3D Modeling"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "3D-09",
+   "title": "Masking",
+   "skill": {
+    "id": "3d",
+    "ru": "3D-моделирование",
+    "kk": "3D модельдеу",
+    "en": "3D Modeling"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "3D-10",
+   "title": "Organic Modeling",
+   "skill": {
+    "id": "3d",
+    "ru": "3D-моделирование",
+    "kk": "3D модельдеу",
+    "en": "3D Modeling"
+   },
+   "branch": "Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "3D-11",
+   "title": "Shapes and Sculpting",
+   "skill": {
+    "id": "3d",
+    "ru": "3D-моделирование",
+    "kk": "3D модельдеу",
+    "en": "3D Modeling"
+   },
+   "branch": "Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "3D-12",
+   "title": "Lighting 3D Models",
+   "skill": {
+    "id": "3d",
+    "ru": "3D-моделирование",
+    "kk": "3D модельдеу",
+    "en": "3D Modeling"
+   },
+   "branch": "After Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "3D-13",
+   "title": "Next Steps in 3D",
+   "skill": {
+    "id": "3d",
+    "ru": "3D-моделирование",
+    "kk": "3D модельдеу",
+    "en": "3D Modeling"
+   },
+   "branch": "After Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "3D-14",
+   "title": "Construct a Building",
+   "skill": {
+    "id": "3d",
+    "ru": "3D-моделирование",
+    "kk": "3D модельдеу",
+    "en": "3D Modeling"
+   },
+   "branch": "After Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-01",
+   "title": "Express Your Musicality",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Orientation",
+   "requiredForLevel": null,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2025-07-04",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2025-07-04"
+  },
+  {
+   "id": "MUS-02",
+   "title": "Elements of Music",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-08-11",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2026-08-11"
+  },
+  {
+   "id": "MUS-03",
+   "title": "Song Structure",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-08-23",
+     "status": "Award",
+     "feedback": "Аккуратно и вовремя, так держать."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2026-08-23"
+  },
+  {
+   "id": "MUS-04",
+   "title": "Time Signature",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-08-12",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2026-08-12"
+  },
+  {
+   "id": "MUS-05",
+   "title": "Make Mine Music",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-06",
+   "title": "Noise vs Music",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "After Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-07",
+   "title": "AI Music for Games",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "After Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-08",
+   "title": "Music Genres",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-09",
+   "title": "Consonance & Dissonance",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-10",
+   "title": "Notes, Scales, Chords",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-11",
+   "title": "Art of Sampling",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-12",
+   "title": "Mix Balance",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "After Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-13",
+   "title": "Secrets of Sound Engineers",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "After Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-14",
+   "title": "Lyrics of a Song",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "After Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-15",
+   "title": "Construct a Master",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "After Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "WEB-01",
+   "title": "What is HTML?",
+   "skill": {
+    "id": "web",
+    "ru": "Веб-разработка",
+    "kk": "Веб-әзірлеу",
+    "en": "Web Development"
+   },
+   "branch": "Orientation",
+   "requiredForLevel": null,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2025-07-04",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2025-07-04"
+  },
+  {
+   "id": "WEB-02",
+   "title": "HTML - The Foundation of the Web",
+   "skill": {
+    "id": "web",
+    "ru": "Веб-разработка",
+    "kk": "Веб-әзірлеу",
+    "en": "Web Development"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "WEB-03",
+   "title": "CSS - Giving the Web Some Style",
+   "skill": {
+    "id": "web",
+    "ru": "Веб-разработка",
+    "kk": "Веб-әзірлеу",
+    "en": "Web Development"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "WEB-04",
+   "title": "Working with HTML Elements: Part 1",
+   "skill": {
+    "id": "web",
+    "ru": "Веб-разработка",
+    "kk": "Веб-әзірлеу",
+    "en": "Web Development"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "WEB-05",
+   "title": "Working with HTML Elements: Part 2",
+   "skill": {
+    "id": "web",
+    "ru": "Веб-разработка",
+    "kk": "Веб-әзірлеу",
+    "en": "Web Development"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "WEB-06",
+   "title": "Responsive Web Design and Bootstrap",
+   "skill": {
+    "id": "web",
+    "ru": "Веб-разработка",
+    "kk": "Веб-әзірлеу",
+    "en": "Web Development"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  }
+ ],
+ "onboarding": null,
+ "attendance": {
+  "overall": {
+   "present": 14,
+   "late": 0,
+   "absent": 0,
+   "excused": 0,
+   "attended": 14,
+   "counted": 14,
+   "percent": 100
+  },
+  "months": [
+   {
+    "month": "2026-11",
+    "stats": {
+     "present": 8,
+     "late": 0,
+     "absent": 0,
+     "excused": 0,
+     "attended": 8,
+     "counted": 8,
+     "percent": 100
+    }
+   },
+   {
+    "month": "2026-12",
+    "stats": {
+     "present": 6,
+     "late": 0,
+     "absent": 0,
+     "excused": 0,
+     "attended": 6,
+     "counted": 6,
+     "percent": 100
+    }
+   }
+  ],
+  "records": [
+   {
+    "date": "2026-11-03",
+    "mode": "workshop",
+    "workshopTitle": "Filmmaking Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-06",
+    "mode": "workshop",
+    "workshopTitle": "Filmmaking Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-10",
+    "mode": "workshop",
+    "workshopTitle": "Filmmaking Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-13",
+    "mode": "workshop",
+    "workshopTitle": "Filmmaking Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-17",
+    "mode": "workshop",
+    "workshopTitle": "Filmmaking Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-20",
+    "mode": "workshop",
+    "workshopTitle": "Filmmaking Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-24",
+    "mode": "workshop",
+    "workshopTitle": "Filmmaking Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-27",
+    "mode": "workshop",
+    "workshopTitle": "Filmmaking Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-12-01",
+    "mode": "workshop",
+    "workshopTitle": "Digital Music Level 2",
+    "status": "present"
+   },
+   {
+    "date": "2026-12-04",
+    "mode": "workshop",
+    "workshopTitle": "Digital Music Level 2",
+    "status": "present"
+   },
+   {
+    "date": "2026-12-08",
+    "mode": "workshop",
+    "workshopTitle": "Digital Music Level 2",
+    "status": "present"
+   },
+   {
+    "date": "2026-12-11",
+    "mode": "workshop",
+    "workshopTitle": "Digital Music Level 2",
+    "status": "present"
+   },
+   {
+    "date": "2026-12-15",
+    "mode": "workshop",
+    "workshopTitle": "Digital Music Level 2",
+    "status": "present"
+   },
+   {
+    "date": "2026-12-18",
+    "mode": "workshop",
+    "workshopTitle": "Digital Music Level 2",
+    "status": "present"
+   }
+  ]
+ },
+ "freeze": {
+  "status": "Active",
+  "atRisk": false,
+  "reason": null,
+  "window": {
+   "from": "2026-12-08",
+   "to": "2026-12-21"
+  },
+  "windowRecords": [
+   {
+    "date": "2026-12-08",
+    "mode": "workshop",
+    "workshopTitle": "Digital Music Level 2",
+    "status": "present"
+   },
+   {
+    "date": "2026-12-11",
+    "mode": "workshop",
+    "workshopTitle": "Digital Music Level 2",
+    "status": "present"
+   },
+   {
+    "date": "2026-12-15",
+    "mode": "workshop",
+    "workshopTitle": "Digital Music Level 2",
+    "status": "present"
+   },
+   {
+    "date": "2026-12-18",
+    "mode": "workshop",
+    "workshopTitle": "Digital Music Level 2",
+    "status": "present"
+   }
+  ],
+  "visitsInWindow": 4,
+  "lastVisit": "2026-12-18",
+  "safeUntil": "2027-01-01"
+ },
+ "sessions": [
+  {
+   "date": "2026-11-03",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Filmmaking Level 1",
+   "leader": "Ильяс Оспанов",
+   "room": "7",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-06",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Filmmaking Level 1",
+   "leader": "Ильяс Оспанов",
+   "room": "7",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-10",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Filmmaking Level 1",
+   "leader": "Ильяс Оспанов",
+   "room": "7",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-13",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Filmmaking Level 1",
+   "leader": "Ильяс Оспанов",
+   "room": "7",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-17",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Filmmaking Level 1",
+   "leader": "Ильяс Оспанов",
+   "room": "7",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-20",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Filmmaking Level 1",
+   "leader": "Ильяс Оспанов",
+   "room": "7",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-24",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Filmmaking Level 1",
+   "leader": "Ильяс Оспанов",
+   "room": "7",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-27",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Filmmaking Level 1",
+   "leader": "Ильяс Оспанов",
+   "room": "7",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-12-01",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Digital Music Level 2",
+   "leader": "Алина Петренко",
+   "room": "8",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-12-04",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Digital Music Level 2",
+   "leader": "Алина Петренко",
+   "room": "8",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-12-08",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Digital Music Level 2",
+   "leader": "Алина Петренко",
+   "room": "8",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-12-11",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Digital Music Level 2",
+   "leader": "Алина Петренко",
+   "room": "8",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-12-15",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Digital Music Level 2",
+   "leader": "Алина Петренко",
+   "room": "8",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-12-18",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Digital Music Level 2",
+   "leader": "Алина Петренко",
+   "room": "8",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-12-22",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Digital Music Level 2",
+   "leader": "Алина Петренко",
+   "room": "8",
+   "floor": 3,
+   "mark": null
+  },
+  {
+   "date": "2026-12-25",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Digital Music Level 2",
+   "leader": "Алина Петренко",
+   "room": "8",
+   "floor": 3,
+   "mark": null
+  },
+  {
+   "date": "2026-12-29",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "regular",
+   "confirmed": false,
+   "room": null,
+   "floor": null
+  },
+  {
+   "date": "2027-01-01",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "regular",
+   "confirmed": false,
+   "room": null,
+   "floor": null
+  },
+  {
+   "date": "2027-01-05",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "regular",
+   "confirmed": false,
+   "room": null,
+   "floor": null
+  },
+  {
+   "date": "2027-01-08",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "regular",
+   "confirmed": false,
+   "room": null,
+   "floor": null
+  },
+  {
+   "date": "2027-01-12",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "3D Modeling Level 2",
+   "leader": "Нурлан Абдрахманов",
+   "room": "5",
+   "floor": 3,
+   "mark": null
+  },
+  {
+   "date": "2027-01-15",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "3D Modeling Level 2",
+   "leader": "Нурлан Абдрахманов",
+   "room": "5",
+   "floor": 3,
+   "mark": null
+  },
+  {
+   "date": "2027-01-19",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "3D Modeling Level 2",
+   "leader": "Нурлан Абдрахманов",
+   "room": "5",
+   "floor": 3,
+   "mark": null
+  },
+  {
+   "date": "2027-01-22",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "3D Modeling Level 2",
+   "leader": "Нурлан Абдрахманов",
+   "room": "5",
+   "floor": 3,
+   "mark": null
+  },
+  {
+   "date": "2027-01-26",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "3D Modeling Level 2",
+   "leader": "Нурлан Абдрахманов",
+   "room": "5",
+   "floor": 3,
+   "mark": null
+  },
+  {
+   "date": "2027-01-29",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "3D Modeling Level 2",
+   "leader": "Нурлан Абдрахманов",
+   "room": "5",
+   "floor": 3,
+   "mark": null
+  },
+  {
+   "date": "2027-02-02",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "3D Modeling Level 2",
+   "leader": "Нурлан Абдрахманов",
+   "room": "5",
+   "floor": 3,
+   "mark": null
+  },
+  {
+   "date": "2027-02-05",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "3D Modeling Level 2",
+   "leader": "Нурлан Абдрахманов",
+   "room": "5",
+   "floor": 3,
+   "mark": null
+  }
+ ],
+ "nextSession": {
+  "date": "2026-12-22",
+  "weekday": 2,
+  "start": "10:30",
+  "end": "12:30",
+  "kind": "workshop",
+  "confirmed": true,
+  "title": "Digital Music Level 2",
+  "leader": "Алина Петренко",
+  "room": "8",
+  "floor": 3,
+  "mark": null
+ },
+ "weeks": [
+  {
+   "from": "2026-12-21",
+   "to": "2026-12-27",
+   "attended": 0,
+   "counted": 0,
+   "awards": []
+  },
+  {
+   "from": "2026-12-14",
+   "to": "2026-12-20",
+   "attended": 2,
+   "counted": 2,
+   "awards": []
+  },
+  {
+   "from": "2026-12-07",
+   "to": "2026-12-13",
+   "attended": 2,
+   "counted": 2,
+   "awards": []
+  },
+  {
+   "from": "2026-11-30",
+   "to": "2026-12-06",
+   "attended": 2,
+   "counted": 2,
+   "awards": []
+  },
+  {
+   "from": "2026-11-23",
+   "to": "2026-11-29",
+   "attended": 2,
+   "counted": 2,
+   "awards": []
+  },
+  {
+   "from": "2026-11-16",
+   "to": "2026-11-22",
+   "attended": 2,
+   "counted": 2,
+   "awards": []
+  },
+  {
+   "from": "2026-11-09",
+   "to": "2026-11-15",
+   "attended": 2,
+   "counted": 2,
+   "awards": []
+  },
+  {
+   "from": "2026-11-02",
+   "to": "2026-11-08",
+   "attended": 2,
+   "counted": 2,
+   "awards": []
+  }
+ ],
+ "friends": [],
+ "requests": [
+  {
+   "ref": "f7f17dc42e2f",
+   "firstName": "Жасмин",
+   "lastName": "Утебаева",
+   "since": "2026-10-07",
+   "direction": "outgoing",
+   "hidden": false
+  }
+ ]
+}

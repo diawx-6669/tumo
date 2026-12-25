@@ -1,0 +1,246 @@
+{
+ "childName": "Жасмин",
+ "asOf": "2026-12-22",
+ "sections": [
+  "progress",
+  "attendance",
+  "schedule",
+  "coach"
+ ],
+ "weeks": [
+  {
+   "from": "2026-12-21",
+   "to": "2026-12-27",
+   "visits": {
+    "attended": 0,
+    "counted": 0
+   },
+   "awards": []
+  },
+  {
+   "from": "2026-12-14",
+   "to": "2026-12-20",
+   "visits": {
+    "attended": 2,
+    "counted": 2
+   },
+   "awards": []
+  },
+  {
+   "from": "2026-12-07",
+   "to": "2026-12-13",
+   "visits": {
+    "attended": 2,
+    "counted": 2
+   },
+   "awards": []
+  },
+  {
+   "from": "2026-11-30",
+   "to": "2026-12-06",
+   "visits": {
+    "attended": 2,
+    "counted": 2
+   },
+   "awards": []
+  },
+  {
+   "from": "2026-11-23",
+   "to": "2026-11-29",
+   "visits": {
+    "attended": 2,
+    "counted": 2
+   },
+   "awards": [
+    "Tell a Story in Motion Graphics"
+   ]
+  },
+  {
+   "from": "2026-11-16",
+   "to": "2026-11-22",
+   "visits": {
+    "attended": 2,
+    "counted": 2
+   },
+   "awards": [
+    "Transforming a Story"
+   ]
+  },
+  {
+   "from": "2026-11-09",
+   "to": "2026-11-15",
+   "visits": {
+    "attended": 2,
+    "counted": 2
+   },
+   "awards": [
+    "Easing in Motion Graphics"
+   ]
+  },
+  {
+   "from": "2026-11-02",
+   "to": "2026-11-08",
+   "visits": {
+    "attended": 2,
+    "counted": 2
+   },
+   "awards": []
+  }
+ ],
+ "progress": {
+  "stage": "self-learning",
+  "skills": [
+   {
+    "id": "3d",
+    "ru": "3D-моделирование",
+    "kk": "3D модельдеу",
+    "en": "3D Modeling"
+   },
+   {
+    "id": "anim",
+    "ru": "Анимация",
+    "kk": "Анимация",
+    "en": "Animation"
+   },
+   {
+    "id": "motion",
+    "ru": "Моушн-дизайн",
+    "kk": "Моушн-дизайн",
+    "en": "Motion Design"
+   },
+   {
+    "id": "design",
+    "ru": "Графический дизайн",
+    "kk": "Графикалық дизайн",
+    "en": "Graphic Design"
+   }
+  ],
+  "completedCount": 1,
+  "completed": [
+   {
+    "title": "3D Modeling Level 1",
+    "cycle": "Ноябрь"
+   }
+  ],
+  "current": {
+   "title": "Animation Level 1",
+   "endDate": "2026-12-26"
+  },
+  "next": {
+   "title": "Motion Design Level 1",
+   "firstSession": "2027-01-12",
+   "done": 3,
+   "total": 3,
+   "requirements": [
+    {
+     "title": "Transforming a Story",
+     "done": true
+    },
+    {
+     "title": "Easing in Motion Graphics",
+     "done": true
+    },
+    {
+     "title": "Tell a Story in Motion Graphics",
+     "done": true
+    }
+   ]
+  },
+  "onboarding": null
+ },
+ "attendance": {
+  "status": "Active",
+  "atRisk": false,
+  "lastVisit": "2026-12-18",
+  "overall": {
+   "present": 14,
+   "late": 0,
+   "absent": 0,
+   "excused": 0,
+   "attended": 14,
+   "counted": 14,
+   "percent": 100
+  },
+  "months": [
+   {
+    "month": "2026-11",
+    "stats": {
+     "present": 8,
+     "late": 0,
+     "absent": 0,
+     "excused": 0,
+     "attended": 8,
+     "counted": 8,
+     "percent": 100
+    }
+   },
+   {
+    "month": "2026-12",
+    "stats": {
+     "present": 6,
+     "late": 0,
+     "absent": 0,
+     "excused": 0,
+     "attended": 6,
+     "counted": 6,
+     "percent": 100
+    }
+   }
+  ]
+ },
+ "schedule": {
+  "pair": {
+   "days": [
+    2,
+    5
+   ],
+   "start": "14:30",
+   "end": "16:30"
+  },
+  "upcoming": [
+   {
+    "date": "2026-12-22",
+    "start": "14:30",
+    "end": "16:30",
+    "kind": "workshop",
+    "confirmed": true,
+    "room": "6",
+    "floor": 3,
+    "title": "Animation Level 1"
+   },
+   {
+    "date": "2026-12-25",
+    "start": "14:30",
+    "end": "16:30",
+    "kind": "workshop",
+    "confirmed": true,
+    "room": "6",
+    "floor": 3,
+    "title": "Animation Level 1"
+   },
+   {
+    "date": "2026-12-29",
+    "start": "14:30",
+    "end": "16:30",
+    "kind": "regular",
+    "confirmed": false,
+    "room": null,
+    "floor": null,
+    "title": null
+   },
+   {
+    "date": "2027-01-01",
+    "start": "14:30",
+    "end": "16:30",
+    "kind": "regular",
+    "confirmed": false,
+    "room": null,
+    "floor": null,
+    "title": null
+   }
+  ]
+ },
+ "coach": {
+  "name": "Нурай Ергазиева"
+ }
+}

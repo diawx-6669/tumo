@@ -1,0 +1,83 @@
+import { useMemo, useState } from 'react';
+import { useApp } from '../context';
+import { describeAction, fmtDate, fmtDay, fmtPair, plural } from '../i18n';
+import { buildStaircase } from '../steps';
+import { StairView } from '../StairView';
+import { Button, Chip, Icon } from '../ui';
+import { FreezeGuard, Readiness, SessionCard } from './parts';
+
+export function Today() {
+  const { me, t, lang, go } = useApp();
+  const d = me.dashboard;
+  const [why, setWhy] = useState(false);
+  const stair = useMemo(() => buildStaircase(d), [d]);
+  const action = describeAction(d.nextAction, lang);
+  const rest = d.actions.slice(1, 3).map((a) => ({ a, text: describeAction(a, lang) }));
+  const s = d.nextSession;
+  const all = d.attendance.overall;
+  const dec = d.attendance.months.find((m) => m.month === d.asOf.slice(0, 7))?.stats;
+  const missed = dec?.absent ?? 0;
+
+  return (
+    <div className="today">
+      <header className="hello">
+        <div>
+          <h1>{t('Привет', 'Сәлем')}, {d.learner.firstName}</h1>
+          <p className="muted">{fmtDay(d.asOf, lang)}. {t('Твой коуч', 'Коучың')}: {d.learner.coach}</p>
+          <p className="muted">{d.onboarding ? t(`Онбординг: пробуешь все ${d.onboarding.total} направлений`, `Онбординг: ${d.onboarding.total} бағытты байқап көресің`) : `${t('Направления', 'Бағыттар')}: ${d.learner.skills.map((s) => s[lang]).join(', ')}`}</p>
+        </div>
+        {d.learner.status === 'Freeze' ? <Chip tone="bad" icon="lock">Freeze</Chip> : <Chip tone="ok" icon="check">Active</Chip>}
+      </header>
+
+      <section className="hero card--core on-ink" aria-labelledby="next-step">
+        <div className="hero__text">
+          <h2 id="next-step">{action.title}</h2>
+          <p>{action.text}</p>
+          <div className="row">
+            <Button variant="lime" onClick={() => go(d.nextAction.target)}>{action.cta}</Button>
+            <Button variant="quiet" icon="down" className={why ? 'is-open' : ''} aria-expanded={why} aria-controls="why" onClick={() => setWhy(!why)}>{t('Почему?', 'Неге?')}</Button>
+          </div>
+          <ul id="why" className="hero__why" hidden={!why}>{action.why.map((w) => <li key={w}>{w}</li>)}</ul>
+        </div>
+        <button type="button" className="hero__stairs" onClick={() => go('path')} aria-label={t(`Открыть путь: ${stair.here + 1} ступеней пройдено`, `Жолды ашу: ${stair.here + 1} баспалдақ өтілді`)}>
+          <StairView steps={stair.steps} here={stair.here} door={stair.door} />
+        </button>
+      </section>
+
+      {rest.length > 0 && (
+        <ul className="rest">
+          {rest.map(({ a, text }) => <li key={`${a.code}${'activityId' in a ? a.activityId : ''}`}><button type="button" onClick={() => go(a.target)}><span><b>{text.title}</b><span className="muted small">{text.text}</span></span><Icon name="right" /></button></li>)}
+        </ul>
+      )}
+
+      {s && <SessionCard s={s} heading={s.date === d.asOf ? t('Сегодня', 'Бүгін') : fmtDay(s.date, lang)} />}
+
+      <section className="card today__att">
+        <div className="row row--between"><h2>{t('Посещаемость', 'Қатысу')}</h2><FreezeGuard f={d.freeze} asOf={d.asOf} brief /></div>
+        <p className="big"><b className="sign num">{all.percent === null ? t('Нет данных', 'Дерек жоқ') : `${all.percent}%`}</b><span className="muted">{t(`${all.attended} из ${all.counted} занятий`, `${all.counted} сабақтың ${all.attended}-іне қатыстың`)}</span></p>
+        <p>{missed === 0 ? t('В декабре пропусков нет.', 'Желтоқсанда қалдырған сабақ жоқ.') : t(`В декабре ${missed} ${plural(missed, 'пропуск', 'пропуска', 'пропусков')}.`, `Желтоқсанда ${missed} сабақ қалдырдың.`)}</p>
+        <Button onClick={() => go({ screen: 'attendance' })}>{t('Открыть журнал', 'Журналды ашу')}</Button>
+      </section>
+
+      <section className="card today__ws">
+        <h2>{t('Воркшопы', 'Воркшоптар')}</h2>
+        <ul className="stack">
+          {([[t('Сейчас', 'Қазір'), d.current], [t('Дальше', 'Келесі'), d.next]] as const).map(([label, w]) => (
+            <li key={label} className="wsline">
+              <span className="wsline__when">{label}</span>
+              {w ? <div><b className="sign">{w.title}</b><span className="muted small">{w.status === 'Ongoing' ? t(`Идёт до ${fmtDate(w.endDate, lang)}`, `${fmtDate(w.endDate, lang)} дейін`) : t(`Первый урок ${fmtDate(w.firstSession, lang)}`, `Алғашқы сабақ: ${fmtDate(w.firstSession, lang)}`)}, {fmtPair(w, lang)}</span><Readiness w={w} /></div>
+                : <div><b>{label === t('Сейчас', 'Қазір') ? t('Текущего воркшопа нет', 'Қазіргі воркшоп жоқ') : t('Записи пока нет', 'Әзірге жазылу жоқ')}</b></div>}
+            </li>
+          ))}
+        </ul>
+        <Button onClick={() => go({ screen: 'path' })}>{t('Открыть путь', 'Жолды ашу')}</Button>
+      </section>
+
+      <section className="card today__ask">
+        <h2>{t('Спроси быстро', 'Жылдам сұра')}</h2>
+        <p className="muted">{t('Куда идти, что сдать, сколько пропусков. На русском или казахском.', 'Қайда бару, не тапсыру, қанша сабақ қалдырдың. Қазақша немесе орысша.')}</p>
+        <Button icon="chat" onClick={() => go('assistant')}>{t('Открыть быстрые ответы', 'Жылдам жауаптарды ашу')}</Button>
+      </section>
+    </div>
+  );
+}

@@ -1,3 +1,9 @@
+node_modules/
+dist/
+.data/
+.runtime/
+*.log
 .DS_Store
 Thumbs.db
-.env
+.env*
+demo.mp4

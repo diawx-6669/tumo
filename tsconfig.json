@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "ESNext", "moduleResolution": "bundler", "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "jsx": "react-jsx", "strict": true, "noEmit": true, "skipLibCheck": true, "isolatedModules": true, "verbatimModuleSyntax": true,
+    "paths": { "@shared/*": ["./shared/*"] }, "types": ["node", "vite/client"], "noFallthroughCasesInSwitch": true
+  },
+  "include": ["shared", "server", "client", "tests", "scripts", "vite.config.ts"]
+}
