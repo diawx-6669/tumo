@@ -3,6 +3,7 @@ import { useState } from 'react';
 import type { Dashboard, Language, NavTarget } from '@shared/contracts';
 import { makeT } from '../i18n';
 import { Button, Chip, Icon, Note, type IconName, type Tone } from '../ui';
+import { AbsenceButton } from './CoachMessage';
 import { buildPlan, markKey, type PlanItem } from './plan';
 import './life.css';
 
@@ -56,6 +57,7 @@ export function PairPlan({ dashboard: d, language, onNavigate }: { dashboard: Da
           <p className="small muted" role="status">{allDone && <b>{t('Все пункты отмечены. ', 'Барлық тармақ белгіленді. ')}</b>}{t('Это твоя отметка, в TUMO она не уходит. Хранится только в этом браузере.', 'Бұл өзіңнің белгің, TUMO-ға жіберілмейді. Тек осы браузерде сақталады.')}</p>
         </>
       )}
+      <div><AbsenceButton dashboard={d} language={language} /></div>
     </section>
   );
 }

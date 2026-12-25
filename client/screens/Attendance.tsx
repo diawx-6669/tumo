@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useApp } from '../context';
 import { fmtDay, fmtMonth, sessionTitle } from '../i18n';
+import { CoachMessage } from '../life';
 import { AttendanceChip } from '../ui';
 import { Details, FreezeGuard, MarkLegend, MarkStrip } from './parts';
 
@@ -42,6 +43,7 @@ export function AttendanceScreen({ focus }: { focus: string | null }) {
         </Details>
         <p className="small muted">{t(`Журнал заполнен по 21 декабря. Если цифра не совпадает с тем, что говорит коуч, покажи ему этот список.`, `Журнал 21 желтоқсанға дейін толтырылған. Сан коучтың айтқанымен сәйкес келмесе, осы тізімді көрсет.`)}</p>
       </section>
+      <CoachMessage dashboard={me.dashboard} language={lang} />
     </div>
   );
 }
