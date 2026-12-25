@@ -11,7 +11,13 @@ import './telegram.css';
 
 /** Экран бота. Только название раздела: чей он, бот знает из привязки */
 export type Target = 'home' | 'schedule' | 'attendance' | 'risk' | 'workshops' | 'step' | `map_${string}` | `task_${string}`;
-const goUrl = (bot: string, target: Target) => `https://t.me/${bot}?start=${target === 'home' ? '' : `go_${target}`}`.replace(/\?start=$/, '');
+/** На телефоне открываем приложение, на компьютере — Telegram в браузере: программа установлена не у всех */
+const onPhone = () => matchMedia('(pointer: coarse)').matches;
+const goUrl = (bot: string, target: Target) => {
+  const start = target === 'home' ? '' : `go_${target}`;
+  if (onPhone()) return `https://t.me/${bot}${start && `?start=${start}`}`;
+  return start ? `https://web.telegram.org/k/#?tgaddr=${encodeURIComponent(`tg://resolve?domain=${bot}&start=${start}`)}` : `https://web.telegram.org/k/#@${bot}`;
+};
 const External = ({ href, main, children }: { href: string; main?: boolean; children: React.ReactNode }) => (
   <a className={`btn ${main ? 'btn--main' : ''}`} href={href} target="_blank" rel="noopener noreferrer"><Icon name="send" />{children}</a>
 );
@@ -36,7 +42,7 @@ function OpenBot({ main }: { main?: boolean }) {
     if (!s?.online || s.linkedAt) return;
     e.preventDefault();
     const tab = window.open('', '_blank'); // вкладку открываем сразу: после ответа сервера браузер её заблокирует
-    const url = await api.telegram.link('home').then((l) => l.url, () => null) ?? goUrl(BOT, 'home');
+    const url = await api.telegram.link('home').then((l) => (onPhone() ? l.url : l.webUrl), () => null) ?? goUrl(BOT, 'home');
     if (tab) tab.location.href = url; else location.href = url;
   };
   return <a className={`btn ${main ? 'btn--main' : ''}`} href={goUrl(s?.bot ?? BOT, 'home')} target="_blank" rel="noopener noreferrer" onClick={open}><Icon name="send" />{label}</a>;
