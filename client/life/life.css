@@ -1,0 +1,50 @@
+/* Модуль «На каждую неделю». Все классы начинаются с life-, цвета только из tokens.css */
+.life-items { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); align-items: stretch; }
+.life-item { display: grid; align-content: start; justify-items: start; gap: var(--s2); min-width: 0; padding: var(--s3) var(--s4) var(--s1); border: 1px solid var(--line); border-radius: var(--r-room); }
+.life-item.is-done { background: var(--mist); }
+.life-open { display: grid; grid-template-columns: minmax(0, 1fr) 20px; align-items: center; gap: var(--s3); width: 100%; min-height: 48px; padding: 0; border: 0; background: none; text-align: left; }
+.life-open > span { display: grid; }
+.life-open:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.life-quote { width: 100%; padding-left: var(--s3); border-left: 3px solid var(--bad); }
+.life-quote > span { display: block; }
+.life-check { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: var(--s3); width: 100%; min-height: 48px; margin-top: auto; cursor: pointer; }
+.life-check input { width: 24px; height: 24px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+/* на компьютере план занимает всю строку под занятием, а посещаемость остаётся справа от занятия */
+@media (min-width: 760px) {
+  .today > .life-plan { grid-column: 1 / -1; }
+  .today > .life-plan, .today > .life-plan ~ :not(.today__att) { order: 1; }
+}
+
+/* сообщение коучу */
+.life-set { display: grid; justify-items: start; min-width: 0; margin: 0; padding: 0; border: 0; }
+.life-set legend { padding: 0; font-weight: 700; }
+.life-set .life-check { padding: var(--s1) 0; }
+.input.life-draft { min-height: 230px; }
+
+/* вопросы для разговора дома */
+.life-topics { display: grid; gap: var(--s3); max-width: 640px; }
+.life-topics li { padding-left: var(--s3); border-left: 3px solid var(--green); }
+
+/* крупный текст: кнопка */
+.life-size { flex: none; min-width: 44px; min-height: 50px; margin-left: 6px; padding: 0 var(--s2); border: 0; border-radius: 11px; background: var(--ink-soft); color: var(--white); font-size: 17px; font-weight: 700; }
+.life-size[aria-pressed='true'] { background: var(--white); color: var(--ink); }
+.top > .brand, .login__top > .brand { gap: 6px; margin-right: auto; }
+.top > .brand svg, .login__top > .brand svg, .life-large .brand svg { flex: none; }
+@media (max-width: 400px) { .top > .brand, .login__top > .brand { font-size: 15px; } }
+.life-size--wide { order: -1; width: 100%; margin-left: 0; font-size: 15px; }
+.side__foot:has(.life-size) { flex-wrap: wrap; }
+.life-size--page[aria-pressed='true'] { background: var(--ink); color: var(--white); }
+
+/* крупный текст: на четверть больше, а там, где строка была подогнана под пиксели, она переносится */
+html.life-large { --life-text: 1.25; }
+html.life-large body { font-size: 20px; }
+.life-large .chip { white-space: normal; }
+.life-large .side .brand { white-space: normal; }
+.life-large .tabbar { grid-template-columns: repeat(5, auto); }
+.life-large .day--today b { height: auto; }
+.life-large .tabs { flex-wrap: wrap; }
+.life-large .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.life-large .session, .life-large .hist { grid-template-columns: minmax(0, 1fr); }
+.life-large .big--xl b { font-size: clamp(52px, 15vw, 76px); }
+/* кадр фильма и кольца симулятора подогнаны под свой размер текста */
+.life-large .fam-film__stage, .life-large .fam-sim__dial p { --life-text: 1; font-size: 16px; }

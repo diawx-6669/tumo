@@ -6,6 +6,7 @@ import { AppContext, type AppState } from './context';
 import { FamilyScreen, ParentApp } from './family';
 import { LangContext, makeT } from './i18n';
 import { buildReminder } from './reminder';
+import { LargeText } from './life';
 import { useRoute } from './nav';
 import { AttendanceScreen } from './screens/Attendance';
 import { Friends } from './screens/Friends';
@@ -39,6 +40,7 @@ export function App() {
           {token && <WeeklyReminder token={token} lang={lang} />}
         </main>
       ) : <Student lang={lang} setLang={setLang} />}
+      <LargeText />
       <Toasts />
     </LangContext.Provider>
   );

@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from 'react';
 import type { Language, ParentSummary } from '@shared/contracts';
 import { fmtDate, fmtDay, fmtMonth, fmtRange, makeT, placeLabel, sessionTitle } from '../i18n';
+import { ParentLife } from '../life';
 import { Button, Chip, Icon, Note } from '../ui';
 import { cycleName, defaultWeek, joinDays, visitsText } from './text';
 
@@ -24,6 +25,7 @@ export function ParentView({ summary: s, language, preview = false }: { summary:
       </header>
       {s.attendance && <Risk data={s.attendance} asOf={s.asOf} language={language} />}
       {s.weeks.length > 0 && block(t('Сводка за неделю', 'Апталық қорытынды'), <Week summary={s} language={language} />)}
+      <ParentLife summary={s} language={language} preview={preview} />
       <div className="fam-view__cols">
         {s.progress && block(t('Успехи', 'Жетістіктер'), <Progress data={s.progress} language={language} />)}
         {s.attendance && block(t('Посещаемость', 'Сабаққа қатысу'), <Attendance data={s.attendance} language={language} />)}
