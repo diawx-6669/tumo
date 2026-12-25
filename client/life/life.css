@@ -46,3 +46,5 @@ html.life-large body { font-size: 20px; }
 .life-large .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .life-large .session, .life-large .hist { grid-template-columns: minmax(0, 1fr); }
 .life-large .big--xl b { font-size: clamp(52px, 15vw, 76px); }
+/* кадр фильма и кольца симулятора подогнаны под свой размер текста */
+.life-large .fam-film__stage, .life-large .fam-sim__dial p { --life-text: 1; font-size: 16px; }
