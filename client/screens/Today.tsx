@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { useApp } from '../context';
 import { describeAction, fmtDate, fmtDay, fmtPair, keep, plural } from '../i18n';
+import { PairPlan } from '../life';
 import { buildStaircase } from '../steps';
 import { StairView } from '../StairView';
 import { Button, Chip, Icon } from '../ui';
@@ -51,6 +52,7 @@ export function Today() {
       )}
 
       {s && <SessionCard s={s} heading={s.date === d.asOf ? t('Сегодня', 'Бүгін') : fmtDay(s.date, lang)} />}
+      <PairPlan dashboard={d} language={lang} onNavigate={go} />
 
       <section className="card today__att">
         <div className="row row--between"><h2>{t('Посещаемость', 'Қатысу')}</h2><FreezeGuard f={d.freeze} asOf={d.asOf} brief /></div>

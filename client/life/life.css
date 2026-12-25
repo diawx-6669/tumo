@@ -1,0 +1,16 @@
+/* Модуль «На каждую неделю». Все классы начинаются с life-, цвета только из tokens.css */
+.life-items { display: grid; gap: var(--s3); grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); align-items: stretch; }
+.life-item { display: grid; align-content: start; justify-items: start; gap: var(--s2); min-width: 0; padding: var(--s3) var(--s4) var(--s1); border: 1px solid var(--line); border-radius: var(--r-room); }
+.life-item.is-done { background: var(--mist); }
+.life-open { display: grid; grid-template-columns: minmax(0, 1fr) 20px; align-items: center; gap: var(--s3); width: 100%; min-height: 48px; padding: 0; border: 0; background: none; text-align: left; }
+.life-open > span { display: grid; }
+.life-open:hover b { text-decoration: underline; text-underline-offset: 3px; }
+.life-quote { width: 100%; padding-left: var(--s3); border-left: 3px solid var(--bad); }
+.life-quote > span { display: block; }
+.life-check { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: var(--s3); width: 100%; min-height: 48px; margin-top: auto; cursor: pointer; }
+.life-check input { width: 24px; height: 24px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+/* на компьютере план занимает всю строку под занятием, а посещаемость остаётся справа от занятия */
+@media (min-width: 760px) {
+  .today > .life-plan { grid-column: 1 / -1; }
+  .today > .life-plan, .today > .life-plan ~ :not(.today__att) { order: 1; }
+}
