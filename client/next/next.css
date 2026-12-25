@@ -38,6 +38,12 @@
 .next-tools button { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: var(--s3); width: 100%; min-height: 56px; padding: var(--s2) var(--s3); border: 2px solid var(--ink); border-radius: var(--r-room); background: var(--white); font-weight: 700; text-align: left; }
 .next-tools button:hover { background: var(--mist); }
 
+/* экскурсия */
+.next-tour { position: fixed; left: 50%; bottom: calc(76px + env(safe-area-inset-bottom)); z-index: 30; display: grid; gap: var(--s3); width: min(560px, calc(100vw - 24px)); max-height: 60dvh; padding: var(--s4); border: 2px solid var(--accent); border-radius: var(--r-core); background: var(--ink); color: var(--white); overflow: auto; transform: translateX(-50%); }
+.next-tour > div:first-child { display: grid; gap: var(--s1); }
+.next-tour__nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1); }
+.next-tour .btn--quiet[disabled] { color: var(--line); }
+@media (min-width: 960px) { .next-tour { bottom: 24px; } }
 
 
 

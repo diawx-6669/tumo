@@ -7,6 +7,7 @@ import { Button, Chip, Icon, Note, toast } from '../ui';
 import { MORE } from '../Shell';
 import { LOOKS } from '../family/story/look';
 import { pour } from '../show/motion';
+import { NextProfile } from '../next';
 import { paint, readColor, saveColor, TUMO } from '../theme';
 import { SkillIcon, SkillTag } from './parts';
 
@@ -34,6 +35,7 @@ export function Profile() {
         </section>
         <Security />
       </div>
+      <NextProfile />
       <Button icon="logout" onClick={logout}>{t('Выйти из аккаунта', 'Аккаунттан шығу')}</Button>
     </div>
   );
