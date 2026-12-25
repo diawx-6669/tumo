@@ -1,5 +1,5 @@
 /* Чистые функции модуля «Семья»: без DOM и без запросов, поэтому проверяются тестами напрямую */
-import type { Dashboard, ErrorCode, IsoDate, Language, ParentSummary, ShareCreate, ShareInfo, ShareSection, ShareSections } from '@shared/contracts';
+import type { ErrorCode, IsoDate, Language, ParentSummary, ShareCreate, ShareInfo, ShareSection, ShareSections } from '@shared/contracts';
 import { dayLong, errorText, fmtMonth, makeT, plural, type T } from '../i18n';
 import type { IconName, Tone } from '../ui';
 
@@ -98,21 +98,6 @@ export const closedView = (code: ClosedCode, t: T): { icon: IconName; title: str
   },
 })[code];
 
-/** Карточка для школы. Берём только имя, пройденные воркшопы и принятые активности, остального кабинета здесь нет */
-export type Achievement = { name: string; asOf: IsoDate; kind: 'workshops' | 'activities' | 'empty'; count: number; items: { title: string; cycle: string | null }[] };
-export function achievementOf(d: Dashboard): Achievement {
-  const base = { name: `${d.learner.firstName} ${d.learner.lastName}`, asOf: d.asOf };
-  const done = d.history.filter((h) => h.status === 'Complete');
-  if (done.length) return { ...base, kind: 'workshops', count: d.completedCount, items: done.map((h) => ({ title: h.title, cycle: h.cycle })) };
-  const accepted = d.activities.filter((a) => a.state === 'done');
-  return { ...base, kind: accepted.length ? 'activities' : 'empty', count: accepted.length, items: accepted.map((a) => ({ title: a.title, cycle: null })) };
-}
-export const achievementHeading = (a: Achievement, lang: Language) => {
-  const t = makeT(lang);
-  return a.kind === 'workshops'
-    ? t(`${plural(a.count, 'Пройден', 'Пройдено', 'Пройдено')} ${a.count} ${plural(a.count, 'воркшоп', 'воркшопа', 'воркшопов')}`, `${a.count} воркшоп аяқталды`)
-    : t(`${plural(a.count, 'Принята', 'Принято', 'Принято')} ${a.count} ${plural(a.count, 'активность', 'активности', 'активностей')} самообучения`, `Өздік оқудың ${a.count} тапсырмасы қабылданды`);
-};
 /** Перенос по словам для canvas. measure возвращает ширину строки */
 export function wrapText(text: string, max: number, measure: (s: string) => number): string[] {
   const lines: string[] = [];
