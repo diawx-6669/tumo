@@ -54,9 +54,8 @@
 .fam-preview__bar { display: flex; align-items: center; gap: 8px; padding: 12px 16px; background: var(--mist); }
 .fam-preview__body { padding: var(--s4); transition: opacity .12s; }
 .fam-preview[aria-busy='true'] .fam-preview__body { opacity: .5; }
-.fam-card-img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
 
-/* печать. Карточка для школы печатается одна, без кабинета вокруг */
+/* печать. Паспорт печатается один, без кабинета вокруг */
 .fam-print { display: none; }
 @media print {
   .fam-page { max-width: none; gap: 12px; }
@@ -67,5 +66,4 @@
   .fam-week { display: block; text-align: left; }
   html.fam-print-card body > :not(.fam-print) { display: none !important; }
   html.fam-print-card .fam-print { display: grid; gap: 16px; }
-  .fam-print ul { display: grid; gap: 8px; padding-left: 20px; list-style: disc; }
 }

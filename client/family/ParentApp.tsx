@@ -5,6 +5,7 @@ import { api, ApiFail } from '../api';
 import { fmtMoment, LangContext, makeT } from '../i18n';
 import { Button, Dialog, Icon, Note, toast } from '../ui';
 import { ParentView } from './ParentView';
+import { hasStory, ParentStory } from './story/StoryHub';
 import { closedView, extractToken, isClosed, parentError, PIN, type ClosedCode } from './text';
 
 export type ParentAppProps = { token: string | null; language: Language; onLanguage: (l: Language) => void };
@@ -28,6 +29,7 @@ export function ParentApp({ token, language, onLanguage }: ParentAppProps) {
   const [notice, setNotice] = useState<ClosedCode | null>(null);
   const [offline, setOffline] = useState(false);
   const [adding, setAdding] = useState(false);
+  const [tab, setTab] = useState<'summary' | 'story'>('summary');
   const [busy, setBusy] = useState(false);
   /** Номер последнего действия: ответ, начатый раньше него, уже не применяется */
   const turn = useRef(0);
@@ -173,11 +175,17 @@ export function ParentApp({ token, language, onLanguage }: ParentAppProps) {
             </div>
             {child.ok ? (
               <>
-                <ParentView key={child.ref} summary={child.summary} language={language} />
+                {hasStory(child.summary) && (
+                  <div className="tabs fam-tabs no-print" role="group" aria-label={t('Раздел', 'Бөлім')}>
+                    <button type="button" aria-pressed={tab === 'summary'} onClick={() => setTab('summary')}>{t('Сводка', 'Қорытынды')}</button>
+                    <button type="button" aria-pressed={tab === 'story'} onClick={() => setTab('story')}>{t('История обучения', 'Оқу жолы')}</button>
+                  </div>
+                )}
+                {tab === 'story' && hasStory(child.summary) ? <ParentStory key={child.ref} summary={child.summary} language={language} /> : <ParentView key={child.ref} summary={child.summary} language={language} />}
                 <footer className="stack stack--s fam-foot no-print">
                   <p className="small muted">{t(`Доступ открыт до ${fmtMoment(child.expiresAt, language)}. Ребёнок может изменить его или закрыть раньше.`, `Қолжетімділік мерзімі: ${fmtMoment(child.expiresAt, language)}. Бала оны өзгерте алады немесе ертерек жаба алады.`)}</p>
                   <div className="row">
-                    <Button icon="print" onClick={() => window.print()}>{t('Распечатать или сохранить в PDF', 'Басып шығару немесе PDF сақтау')}</Button>
+                    {tab === 'summary' && <Button icon="print" onClick={() => window.print()}>{t('Распечатать или сохранить в PDF', 'Басып шығару немесе PDF сақтау')}</Button>}
                     <Button variant="quiet" icon="logout" busy={busy} onClick={() => forget(child.ref)}>{t('Убрать с этого устройства', 'Бұл құрылғыдан алып тастау')}</Button>
                   </div>
                 </footer>
