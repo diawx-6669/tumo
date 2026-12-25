@@ -7,6 +7,7 @@ dist/
 .DS_Store
 Thumbs.db
 .env*
+!.env.example
 demo.mp4
 # логины и пароли из архива организаторов: в публичный репозиторий не кладём
 data/accounts.csv

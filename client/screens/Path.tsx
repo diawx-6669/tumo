@@ -7,6 +7,7 @@ import { useApp } from '../context';
 import { activityLabel, fmtDate, fmtPair, plural, subscriptionHint, subscriptionLabel } from '../i18n';
 import { buildStaircase, type Step } from '../steps';
 import { Fallback, StairView } from '../StairView';
+import { TelegramGo } from '../telegram';
 import { ActivityChip, Button, Chip, Dialog, Icon, Note } from '../ui';
 import { ActivityRow, Details, Readiness, WorkshopFacts } from './parts';
 
@@ -212,6 +213,7 @@ function ActivityDialog({ a, onClose }: { a: Activity; onClose: () => void }) {
         <div className="row"><ActivityChip state={a.state} /><span className="muted small">{a.skill[lang]}, {a.branch}</span></div>
         {need ? <p>{t(`Обязательна для ${need.title}.`, `${need.title} үшін міндетті.`)}</p> : a.requiredForLevel ? <p className="muted">{t(`Нужна для воркшопа уровня ${a.requiredForLevel} по этому направлению.`, `Осы бағыттағы ${a.requiredForLevel}-деңгей воркшобы үшін керек.`)}</p> : <p className="muted">{t('Для записи на воркшоп не обязательна.', 'Воркшопқа жазылу үшін міндетті емес.')}</p>}
         {a.state === 'todo' ? <Note title={t('Попыток ещё нет', 'Әрекет әлі жоқ')}>{t('Открой активность в TUMO и отправь первую работу. Здесь появится ответ workshop leader.', 'Тапсырманы TUMO-да ашып, алғашқы жұмысыңды жібер. Workshop leader жауабы осында шығады.')}</Note> : <Fallback fallback={a.attempts.map((x) => x.feedback && <p key={x.n}>{x.feedback}</p>)}><RejectHelp dashboard={d} activity={a} language={lang} /></Fallback>}
+        <div className="row"><TelegramGo target={`task_${a.id}`}>{a.state === 'rework' || a.state === 'blocked' ? t('Разобрать с Qadam в Telegram', 'Telegram-да Qadam-мен талдау') : t('Открыть в Telegram', 'Telegram-да ашу')}</TelegramGo></div>
       </div>
     </Dialog>
   );

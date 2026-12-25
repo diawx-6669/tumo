@@ -3,6 +3,7 @@ import type { Center, Language, RoomId } from '@shared/contracts';
 import { useApp } from '../context';
 import { floorLabel, fmtDay, keep, roomLabel } from '../i18n';
 import { canRender3d, Fallback } from '../StairView';
+import { TelegramGo } from '../telegram';
 import { Button, Note } from '../ui';
 import { howTo, routeTo, smooth } from './map/routes';
 import { RoomPlate } from './parts';
@@ -79,6 +80,7 @@ export function MapScreen({ roomId }: { roomId: string | null }) {
             </div>
           </section>
         ) : <Note icon="map" title={t('Выбери кабинет', 'Кабинетті таңда')}>{t('Нажми на комнату на схеме или в списке: покажем путь от винтовой лестницы.', 'Сызбадан немесе тізімнен бөлмені бас: бұрандалы баспалдақтан жолды көрсетеміз.')}</Note>}
+        {room && /^[A-Za-z0-9]{1,8}$/.test(room.id) && <div className="row"><TelegramGo target={`map_${room.id}`}>{t('Открыть маршрут в Telegram', 'Жолды Telegram-да ашу')}</TelegramGo></div>}
         {here.length > 0 && <section className="card stack stack--s"><h2>{t('Твои занятия здесь', 'Осындағы сабақтарың')}</h2><ul className="stack stack--s">{here.map((s) => <li key={s.date}><b className="num">{s.start}</b> {fmtDay(s.date, lang)}</li>)}</ul></section>}
         <section className="card stack stack--s">
           <h2>{t('Все кабинеты', 'Барлық кабинеттер')}</h2>

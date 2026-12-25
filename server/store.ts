@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { ShareSections } from '../shared/contracts';
+import type { ShareSections, TelegramCategory } from '../shared/contracts';
 import type { PasswordHash } from './security';
 
 export type StoredShare = {
@@ -9,7 +9,14 @@ export type StoredShare = {
   createdAt: number; expiresAt: number; revokedAt: number | null; openCount: number; lastOpenedAt: number | null;
 };
 export type Prefs = { showPairToFriends: boolean; hiddenRequests: string[] };
-type State = { version: 1; passwords: Record<string, PasswordHash>; shares: StoredShare[]; prefs: Record<string, Prefs> };
+/** Привязки Telegram. Коды, ссылки и идентификаторы лежат только хешами */
+export type TelegramState = {
+  bot: { username: string; seenAt: number } | null;
+  links: { learnerId: string; subjectHash: string; userHash: string; createdAt: number; notify: TelegramCategory[] }[];
+  codes: { learnerId: string; hashes: string[]; expiresAt: number; target: string | null }[];
+  outbox: { id: string; subjectHash: string; state: 'queued' | 'sent' | 'failed'; createdAt: number }[];
+};
+type State = { version: 1; passwords: Record<string, PasswordHash>; shares: StoredShare[]; prefs: Record<string, Prefs>; telegram?: TelegramState };
 
 /** Состояние приложения одним JSON-файлом: ставится без установки БД на любом iMac */
 export class Store {

@@ -367,6 +367,16 @@ export type Me = {
 
 export type SessionInfo = { ref: string; current: boolean; device: string; createdAt: IsoDateTime; lastSeenAt: IsoDateTime };
 
+/* ───────────── Telegram ───────────── */
+
+export type TelegramCategory = 'today' | 'hour' | 'freeze' | 'feedback' | 'award' | 'prerequisites' | 'weekly';
+/** bot — имя бота, null: бота ещё ни разу не запускали. online — он сейчас на связи с сайтом */
+export type TelegramStatus = { bot: string | null; online: boolean; linkedAt: IsoDateTime | null; notify: TelegramCategory[] };
+/** Одноразовая привязка на 5 минут: ссылка, та же ссылка для Telegram Web и запасной код */
+export type TelegramLink = { code: string; expiresAt: IsoDateTime; url: string | null; webUrl: string | null };
+/** sent — только после ответа Telegram */
+export type TelegramTake = { id: string | null; state: 'queued' | 'sent' | 'failed' | 'offline' | 'unlinked' };
+
 export type FloorMap = { floor: 2 | 3; svg: string };
 export type Center = { rooms: Room[]; floors: FloorMap[] };
 
@@ -393,6 +403,12 @@ export type ApiError = { error: { code: ErrorCode; retryAfterSec?: number; attem
  *   PATCH  /api/requests/:ref    { hidden }                    → { ok: true }
  *   GET    /api/center                                         → Center
  *   GET    /api/schedule.ics                                   → файл календаря
+ *   GET    /api/telegram                                       → TelegramStatus
+ *   POST   /api/telegram/link    { target? }                   → TelegramLink   прежние ссылка и код сразу перестают работать
+ *   PATCH  /api/telegram         { [TelegramCategory]: boolean } → TelegramStatus  те же настройки видны в боте
+ *   DELETE /api/telegram                                       → TelegramStatus  бот теряет доступ при следующем действии
+ *   POST   /api/telegram/take                                  → TelegramTake   «Взять с собой»: карточка ближайшего занятия
+ *   GET    /api/telegram/take/:id                              → TelegramTake
  *   GET    /api/shares                                         → ShareInfo[]
  *   POST   /api/shares/preview   { sections }                  → ParentSummary
  *   POST   /api/shares           ShareCreate                   → ShareCreated

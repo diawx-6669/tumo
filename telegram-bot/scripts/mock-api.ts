@@ -1,5 +1,5 @@
 import { createServer, type Server } from "node:http";
-import { randomBytes, timingSafeEqual } from "node:crypto";
+import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { pathToFileURL } from "node:url";
 import { LocalDataProvider } from "../src/providers/local.js";
 import { API_PREFIX } from "../src/providers/api.js";
@@ -10,11 +10,13 @@ import { DATA_DIR } from "../src/utils/paths.js";
  * Эталон контракта из INTEGRATION.md: отдаёт те же маршруты, которые должен создать сайт.
  * Только для разработки. Слушает localhost.
  */
-export interface MockApi { server: Server; issue(learnerId: string): string; revoke(learnerId: string): void }
+export interface MockApi { server: Server; issue(learnerId: string, target?: string): string; take(learnerId: string): string; taken(id: string): boolean | undefined; revoke(learnerId: string): void }
 
 export function createMockApi(serviceKey: string, today = "2026-12-22"): MockApi {
   const p = new LocalDataProvider(DATA_DIR, today);
-  const codes = new Map<string, { learnerId: string; expires: number }>();
+  const codes = new Map<string, { learnerId: string; expires: number; target: string | null }>();
+  const prefs = new Map<string, Set<string>>();
+  const outbox = new Map<string, { learnerId: string; ok?: boolean }>();
   const subjects = new Map<string, string>(); // случайный subject → ученик
   const authorized = (header: string | undefined) => {
     const a = Buffer.from(header ?? ""), b = Buffer.from(`Bearer ${serviceKey}`);
@@ -30,23 +32,44 @@ export function createMockApi(serviceKey: string, today = "2026-12-22"): MockApi
       const url = new URL(req.url ?? "/", "http://localhost");
       if (!url.pathname.startsWith(API_PREFIX)) return send(404, { error: "not_found" });
       const path = url.pathname.slice(API_PREFIX.length);
-      if (req.method === "POST" && path === "/links/consume") {
-        let raw = "";
-        for await (const chunk of req) { raw += String(chunk); if (raw.length > 2000) return send(413, { error: "too_large" }); }
-        const { code } = JSON.parse(raw) as { code?: string };
-        const found = codes.get(code ?? "");
-        codes.delete(code ?? "");
+      let raw = "";
+      for await (const chunk of req) { raw += String(chunk); if (raw.length > 2000) return send(413, { error: "too_large" }); }
+      const body = (raw ? JSON.parse(raw) : {}) as Record<string, unknown>;
+      if (req.method === "PUT" && path === "/bot") return send(204);
+      if (req.method === "POST" && (path === "/links/consume" || path === "/links/peek")) {
+        const code = String(body.code ?? "");
+        const found = codes.get(code);
         if (!found || found.expires < Date.now()) return send(404, { error: "invalid_code" });
+        if (path === "/links/peek") {
+          const who = await p.getProfile(found.learnerId);
+          return send(200, { name: `${who.firstName} ${who.lastName}`, replaces: [...subjects.values()].includes(found.learnerId) });
+        }
+        codes.delete(code);
         for (const [s, id] of subjects) if (id === found.learnerId) subjects.delete(s);
         const subject = randomBytes(24).toString("base64url");
         subjects.set(subject, found.learnerId);
-        return send(200, { subject });
+        return send(200, { subject, target: found.target });
+      }
+      if (req.method === "GET" && path === "/outbox") {
+        return send(200, [...outbox].filter(([, o]) => o.ok === undefined).flatMap(([id, o]) =>
+          [...subjects].filter(([, who]) => who === o.learnerId).map(([s]) => ({ id, subjectHash: createHash("sha256").update(s).digest("hex") }))));
+      }
+      if (req.method === "POST" && path.startsWith("/outbox/")) {
+        const item = outbox.get(path.slice(8));
+        if (item) item.ok = body.ok === true;
+        return send(item ? 204 : 404);
       }
       if (path === "/rooms") return send(200, await p.getRooms());
       const subject = String(req.headers["x-qadam-subject"] ?? "");
       const id = subjects.get(subject);
       if (!id) return send(410, { error: "link_revoked" });
       if (req.method === "DELETE" && path === "/links/current") { subjects.delete(subject); return send(204); }
+      if (path === "/me/notifications") {
+        const on = prefs.get(id) ?? new Set<string>();
+        if (req.method === "PUT") for (const [c, v] of Object.entries(body)) if (v) on.add(c); else on.delete(c);
+        prefs.set(id, on);
+        return send(200, [...on]);
+      }
       const q = url.searchParams;
       const routes: Record<string, () => Promise<unknown>> = {
         "/me/profile": () => p.getProfile(id), "/me/attendance": () => p.getAttendance(id), "/me/freeze-risk": () => p.getFreezeRisk(id),
@@ -65,11 +88,13 @@ export function createMockApi(serviceKey: string, today = "2026-12-22"): MockApi
   });
   return {
     server,
-    issue(learnerId) {
+    issue(learnerId, target) {
       const code = Array.from(randomBytes(8), (b) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b % 32]).join("").replace(/^(.{4})/, "$1-");
-      codes.set(code, { learnerId, expires: Date.now() + 5 * 60_000 });
+      codes.set(code, { learnerId, expires: Date.now() + 5 * 60_000, target: target ?? null });
       return code;
     },
+    take(learnerId) { const id = randomBytes(9).toString("base64url"); outbox.set(id, { learnerId }); return id; },
+    taken: (id) => outbox.get(id)?.ok,
     revoke(learnerId) { for (const [s, id] of subjects) if (id === learnerId) subjects.delete(s); },
   };
 }

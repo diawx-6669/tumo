@@ -4,6 +4,8 @@ import { createBot, publishBotCard } from "./bot/create.js";
 import { ConfigError, loadConfig, TOKEN_PATTERN } from "./config/env.js";
 import { announceBot, createProvider } from "./providers/index.js";
 import { LinkService } from "./services/linking.js";
+import { Outbox } from "./services/outbox.js";
+import { ApiPrefs } from "./services/prefs.js";
 import { Storage } from "./services/storage.js";
 import { log } from "./utils/log.js";
 
@@ -15,13 +17,18 @@ async function main(): Promise<void> {
       : "Не найден токен бота. Запустите: npm run setup — и вставьте токен от @BotFather");
   }
   const storage = new Storage();
-  const { provider, gateway } = createProvider(cfg, storage);
-  const { bot, scheduler } = createBot({
+  const { provider, gateway, client } = createProvider(cfg, storage);
+  const { bot, scheduler, sendDay } = createBot({
     token: cfg.token, provider, storage, links: new LinkService(storage, gateway),
+    siteUrl: cfg.siteUrl, ...(client ? { prefs: new ApiPrefs(client) } : {}),
     autoNotifications: cfg.autoNotifications, staticData: process.env.ACADEMIC_DATA !== "live",
   });
 
-  const stop = () => { scheduler.stop(); void bot.stop().finally(() => { storage.close(); process.exit(0); }); };
+  // Удалённый сайт спрашиваем реже: там каждый запрос стоит обращения к хранилищу.
+  const remote = !/^http:\/\/(127\.0\.0\.1|localhost)[:/]?/.test(cfg.apiBaseUrl);
+  const outbox = client && new Outbox(client, storage, sendDay);
+
+  const stop = () => { scheduler.stop(); outbox?.stop(); void bot.stop().finally(() => { storage.close(); process.exit(0); }); };
   process.once("SIGINT", stop);
   process.once("SIGTERM", stop);
 
@@ -30,7 +37,7 @@ async function main(): Promise<void> {
   await bot.init().finally(() => clearTimeout(slow));
   const username = bot.botInfo.username ?? "";
   storage.setMeta("bot_username", username);
-  if (cfg.dataProvider === "api") announceBot(cfg, username);
+  if (client) { announceBot(client, username, remote ? 15 * 60_000 : 45_000); outbox?.start(remote ? 10_000 : 2_000); }
   await publishBotCard(bot).catch((e: unknown) => log.warn(`Меню команд не обновилось: ${String(e)}`));
 
   await bot.start({

@@ -4,6 +4,7 @@ import { describeAction, fmtDate, fmtDay, fmtPair, keep, plural } from '../i18n'
 import { PairPlan } from '../life';
 import { buildStaircase } from '../steps';
 import { StairView } from '../StairView';
+import { TelegramStrip } from '../telegram';
 import { Button, Chip, Icon } from '../ui';
 import { FreezeGuard, Readiness, SessionCard } from './parts';
 
@@ -52,6 +53,7 @@ export function Today() {
       )}
 
       {s && <SessionCard s={s} heading={s.date === d.asOf ? t('Сегодня', 'Бүгін') : fmtDay(s.date, lang)} />}
+      <TelegramStrip />
       <PairPlan dashboard={d} language={lang} onNavigate={go} />
 
       <section className="card today__att">

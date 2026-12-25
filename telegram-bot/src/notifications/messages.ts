@@ -19,7 +19,7 @@ export const hourMessage = (v: View, s: Session, minutes: number): Notification 
 });
 export const attemptMessage = (v: View, a: Activity, x: Attempt): Notification => x.status === "Award"
   ? { text: lines(v.t.notify.award(esc(a.title)), `${icon(a.skill)} ${esc(v.t.skill(a.skill))} · ${v.t.dateShort(x.date)}`, x.feedback && quote(esc(x.feedback))), button: btn(v.t.step.actions.open, `t:o:${a.id}:d0`) }
-  : { text: lines(v.t.notify.feedback(esc(a.title)), `${icon(a.skill)} ${esc(v.t.skill(a.skill))} · ${v.t.dateShort(x.date)}`, quote(esc(x.feedback))), button: btn(v.t.tasks.fix, `t:f:${a.id}:r0`, "primary") };
+  : { text: lines(v.t.notify.feedback(esc(a.title)), `${icon(a.skill)} ${esc(v.t.skill(a.skill))} · ${v.t.dateShort(x.date)}`, quote(esc(x.feedback))), button: btn(v.t.site.fix, `t:f:${a.id}:r0`, "primary") };
 
 export async function freezeMessage(v: View): Promise<Notification | null> {
   const f = await v.p.getFreezeRisk(v.s);

@@ -5,6 +5,7 @@ import { NotificationScheduler, rememberExistingAttempts } from "../src/notifica
 import { CATEGORIES } from "../src/notifications/messages.js";
 import { dictionaries } from "../src/locales/index.js";
 import type { Activity, DataProvider } from "../src/providers/types.js";
+import { LocalPrefs } from "../src/services/prefs.js";
 import { Storage } from "../src/services/storage.js";
 import { harness, images, provider } from "./helpers.js";
 
@@ -16,7 +17,7 @@ async function setup(learner: string, time: string, p: DataProvider = provider, 
   const sent: string[] = [];
   const state = { time };
   const scheduler = new NotificationScheduler({
-    storage, viewFor: (_i, s, lang) => ({ p, s, lang, t: dictionaries[lang], images }),
+    storage, prefs: new LocalPrefs(storage, CATEGORIES), viewFor: (_i, s, lang) => ({ p, s, lang, t: dictionaries[lang], images }),
     send: async (_id, n) => { sent.push(n.text); }, clock: () => DateTime.fromISO(state.time, { zone: "Asia/Almaty" }),
   });
   return { storage, sent, scheduler, state };

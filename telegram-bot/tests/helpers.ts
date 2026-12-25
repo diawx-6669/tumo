@@ -10,7 +10,7 @@ import { DATA_DIR } from "../src/utils/paths.js";
 
 export const provider = new LocalDataProvider(DATA_DIR, "2026-12-22");
 export const images = new ImageService();
-export interface Button { text: string; callback_data?: string; copy_text?: { text: string } }
+export interface Button { text: string; callback_data?: string; copy_text?: { text: string }; url?: string }
 export interface Call { method: string; payload: Record<string, unknown> }
 export interface Shown { text: string; buttons: Button[]; photo: boolean }
 
@@ -21,9 +21,10 @@ export function harness(o: Partial<BotDeps> & { gateway?: LinkGateway; now?: () 
   const gateway = o.gateway ?? new LocalLinkGateway(storage, now);
   const calls: Call[] = [];
   const fail = new Map<string, { error_code: number; description: string }>();
-  const { bot, scheduler } = createBot({
+  const { bot, scheduler, sendDay } = createBot({
     token: "1:test", provider: o.provider ?? provider, storage, links: new LinkService(storage, gateway, now),
-    autoNotifications: true, staticData: true, images, limiter: o.limiter ?? new RateLimiter(1e9),
+    autoNotifications: true, staticData: true, images,
+    ...(o.prefs ? { prefs: o.prefs } : {}), ...(o.siteUrl ? { siteUrl: o.siteUrl } : {}), limiter: o.limiter ?? new RateLimiter(1e9),
     botInfo: { id: 1, is_bot: true, first_name: "Qadam", username: "qadam_test_bot" } as never,
   });
   let id = 100;
@@ -52,5 +53,5 @@ export function harness(o: Partial<BotDeps> & { gateway?: LinkGateway; now?: () 
   };
   const toast = () => (calls.find((c) => c.method === "answerCallbackQuery")?.payload.text as string | undefined);
   const link = (uid: number, learner: string) => storage.link(uid, learner, 1);
-  return { bot, scheduler, storage, gateway, calls, fail, text, press, screen, toast, link };
+  return { bot, scheduler, sendDay, storage, gateway, calls, fail, text, press, screen, toast, link };
 }

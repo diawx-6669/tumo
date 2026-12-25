@@ -5,6 +5,7 @@ import { useApp } from '../context';
 import { errorText, fmtDate, fmtMoment, fmtPair } from '../i18n';
 import { Button, Chip, Icon, Note, toast } from '../ui';
 import { MORE } from '../Shell';
+import { TelegramCard } from '../telegram';
 
 const years = (d: string, asOf: string) => `${d.slice(0, 4)}` !== asOf.slice(0, 4) ? ` ${d.slice(0, 4)}` : '';
 
@@ -29,6 +30,7 @@ export function Profile() {
         </section>
         <Security />
       </div>
+      <TelegramCard />
       <Button icon="logout" onClick={logout}>{t('Выйти из аккаунта', 'Аккаунттан шығу')}</Button>
     </div>
   );

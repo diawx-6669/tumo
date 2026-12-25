@@ -11,6 +11,8 @@ export interface AppConfig {
   autoNotifications: boolean;
   apiBaseUrl: string;
   apiServiceKey: string;
+  /** Адрес сайта для кнопок «Открыть на сайте». Пусто — кнопок нет. */
+  siteUrl: string;
 }
 
 /** Ошибка настройки: показываем человеку текст без стека. */
@@ -33,6 +35,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env, readFile = true
     autoNotifications: (env.AUTO_NOTIFICATIONS || "on").trim() !== "off",
     apiBaseUrl: (env.API_BASE_URL || "").trim().replace(/\/+$/, ""),
     apiServiceKey: (env.API_SERVICE_KEY || "").trim(),
+    siteUrl: dataProvider === "api" ? (env.SITE_URL || env.API_BASE_URL || "").trim().replace(/\/+$/, "") : "",
   };
   if (dataProvider === "api") {
     if (!cfg.apiBaseUrl || !cfg.apiServiceKey) {

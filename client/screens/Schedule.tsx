@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { IsoDate, Weekday } from '@shared/contracts';
 import { useApp } from '../context';
 import { dayLong, dayShort, fmtDay, fmtPair, fmtRange, keep, weekdayOf } from '../i18n';
+import { TelegramGo } from '../telegram';
 import { Button, Icon } from '../ui';
 import { SessionCard } from './parts';
 
@@ -23,6 +24,7 @@ export function Schedule({ date }: { date: string | null }) {
       <header className="row row--between">
         <div><h1>{t('Расписание', 'Кесте')}</h1><p className="muted">{t('Твоя пара', 'Сабақ күндерің')}: {d.learner.pair.days.map((x) => dayLong(x, lang)).join(t(' и ', ' және '))}, {d.learner.pair.start}–{d.learner.pair.end}</p></div>
         <a className="btn" href="/api/schedule.ics" download="tumo-qadam.ics"><Icon name="download" />{t('В календарь телефона', 'Телефон күнтізбесіне')}</a>
+        <TelegramGo target="schedule">{t('Открыть в Telegram', 'Telegram-да ашу')}</TelegramGo>
       </header>
       <div className="week card">
         <div className="week__nav">

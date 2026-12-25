@@ -4,6 +4,7 @@ import { TIME_ZONE } from "../config/env.js";
 import { daysBetween, mondayOf, weekday } from "../calculations/dates.js";
 import type { DataProvider } from "../providers/types.js";
 import { AccessRevokedError } from "../providers/types.js";
+import type { NotifyPrefs } from "../services/prefs.js";
 import type { Lang, Storage } from "../services/storage.js";
 import { log } from "../utils/log.js";
 import {
@@ -70,6 +71,7 @@ export async function rememberExistingAttempts(p: DataProvider, storage: Storage
 
 export interface SchedulerDeps {
   storage: Storage;
+  prefs: NotifyPrefs;
   viewFor(telegramId: number, subject: string, lang: Lang): View;
   send(telegramId: number, n: Notification, v: View): Promise<void>;
   clock?: () => DateTime;
@@ -93,9 +95,14 @@ export class NotificationScheduler {
     let sent = 0;
     try {
       const clock = (this.d.clock ?? (() => DateTime.now()))();
-      for (const { telegramId, subject } of this.d.storage.listLinks()) {
+      const { storage } = this.d;
+      for (const { telegramId, subject } of storage.listLinks()) {
         try { sent += await this.processUser(telegramId, subject, clock); }
-        catch (e) { if (!(e instanceof AccessRevokedError)) log.error("Уведомления: пользователь пропущен", e); }
+        catch (e) {
+          // Отключили на сайте: больше ничего не присылаем и забываем привязку.
+          if (e instanceof AccessRevokedError) storage.unlink(telegramId);
+          else log.error("Уведомления: пользователь пропущен", e);
+        }
       }
     } finally { this.running = false; }
     return sent;
@@ -104,7 +111,8 @@ export class NotificationScheduler {
   private async processUser(telegramId: number, subject: string, clock: DateTime): Promise<number> {
     const { storage } = this.d;
     const v = this.d.viewFor(telegramId, subject, storage.getLang(telegramId) ?? "ru");
-    const enabled = (c: Category) => storage.getNotifyPref(telegramId, c) === true;
+    const chosen = await this.d.prefs.get(telegramId, subject);
+    const enabled = (c: Category) => chosen.has(c);
     let sent = 0;
     for (const n of await collectDue(v, clock, enabled)) {
       // Привязка могла измениться, пока готовились сообщения.
