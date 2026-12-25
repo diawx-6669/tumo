@@ -11,7 +11,7 @@ import { planOf } from './plan';
 import './city.css';
 
 const City = lazy(() => import('./City'));
-class Guard extends Component<{ onFail: () => void; children: ReactNode }, { bad: boolean }> {
+export class Guard extends Component<{ onFail: () => void; children: ReactNode }, { bad: boolean }> {
   state = { bad: false };
   static getDerivedStateFromError() { return { bad: true }; }
   componentDidCatch() { this.props.onFail(); }

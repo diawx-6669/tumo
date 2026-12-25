@@ -121,7 +121,7 @@ export class City {
         plate.castShadow = false;
         this.emblem = new MeshBasicMaterial({ map: this.paint(1024, (g, s) => drawEmblem(g, s / 2, s / 2, s * 0.47, emblem, { line: 1.35, base: C.lime })), transparent: true, depthWrite: false });
         const mark = this.add(this.scene, new PlaneGeometry(size * 0.82, size * 0.82), this.emblem, c.x, 0.36, c.z, false); mark.rotation.x = -Math.PI / 2; mark.rotation.z = Math.PI / 4;
-        this.light(C.lime, size * 1.7, c.x, 0.8, c.z, 0.42);
+        this.light(C.lime, size * 1.7, c.x, 0.8, c.z, 0.3).material.depthTest = false;
       }
       // разметка и фонари на улицах, которые есть с обеих сторон
       for (const [ix, iz] of [[1, 0], [0, 1]] as const) if (has(c.x + ix * step, c.z + iz * step)) for (let q = -3; q <= 3; q++) { const along = (q / 3.5) * (size / 2); dashes.push([c.x + (ix ? step / 2 : along), c.z + (iz ? step / 2 : along), !!ix]); }

@@ -19,8 +19,8 @@ export type Plan = { name: string; seed: number; village: boolean; size: number;
 export const BUILD = 20, DUSK = 5, GROW = 1.1;
 const PITCH = 2.15, STREET = 1.7;
 
-type Raw = Pick<Lot, 'kind' | 'skill' | 'title' | 'date' | 'waiting' | 'joined'>;
-function rawLots(d: Dashboard): Raw[] {
+export type Raw = Pick<Lot, 'kind' | 'skill' | 'title' | 'date' | 'waiting' | 'joined'>;
+export function rawLots(d: Dashboard): Raw[] {
   const out: Raw[] = [];
   for (const a of d.activities) {
     const last = a.attempts.at(-1);
