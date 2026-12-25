@@ -76,7 +76,7 @@ export function TelegramCard() {
   };
   if (!s) return null;
   return (
-    <section className="card stack tg-card">
+    <section className="open stack tg-card">
       <div className="row row--between"><h2 className="tg-title"><Icon name="send" />{t('Telegram-ассистент', 'Telegram-көмекші')}</h2>{s.linkedAt ? <Chip tone="ok" icon="check">{t('Подключён', 'Қосылған')}</Chip> : <Chip icon="circle">{t('Не подключён', 'Қосылмаған')}</Chip>}</div>
       <p className="muted">{t('Занятие, кабинет на карте и следующий шаг прямо в Telegram. Данные те же, что здесь.', 'Сабақ, картадағы кабинет және келесі қадам тікелей Telegram-да. Деректер осындағымен бірдей.')}</p>
       {!s.online && <Note>{t('Бот сейчас не на связи. Кабинет работает и без него.', 'Бот қазір байланыста емес. Кабинет онсыз да жұмыс істейді.')}</Note>}
