@@ -74,7 +74,8 @@ export function TelegramCard() {
     setBusy(true); setFail('');
     try { setStatus(await job()); if (done) toast(done); } catch (e) { setFail(errorText(e as ApiFail, lang)); } finally { setBusy(false); }
   };
-  if (!s) return null;
+  // бота ни разу не запускали: не показываем кнопку, которая ничего не сделает
+  if (!s || (!s.bot && !s.linkedAt)) return null;
   return (
     <section className="open stack tg-card">
       <div className="row row--between"><h2 className="tg-title"><Icon name="send" />{t('Telegram-ассистент', 'Telegram-көмекші')}</h2>{s.linkedAt ? <Chip tone="ok" icon="check">{t('Подключён', 'Қосылған')}</Chip> : <Chip icon="circle">{t('Не подключён', 'Қосылмаған')}</Chip>}</div>

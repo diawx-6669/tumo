@@ -1,8 +1,8 @@
 # Подключение бота к сайту TUMO Qadam
 
-Бот работает через интерфейс `DataProvider` (`src/providers/types.ts`). Сейчас данные даёт `LocalDataProvider`, позже — `ApiDataProvider`. Экраны и обработчики менять не нужно.
+Бот работает через интерфейс `DataProvider` (`src/providers/types.ts`). `LocalDataProvider` читает CSV и работает без сайта, `ApiDataProvider` берёт всё с сайта. Экраны в обоих режимах одинаковы.
 
-> Маршруты ниже — **предложение**, на сайте их ещё нет. Клиент для них уже написан в `src/providers/api.ts`. Работающий образец сервера — `scripts/mock-api.ts`.
+> Маршруты ниже работают на сайте: `server/bot/`. Проще всего запускать вместе: `npm run dev:all` в корне проекта сам передаёт боту адрес и ключ. Образец сервера для тестов бота: `scripts/mock-api.ts`.
 
 ## Переключение
 
@@ -19,8 +19,8 @@ API_SERVICE_KEY=длинный-случайный-ключ
 ## Как связываются аккаунты
 
 1. Ученик входит на сайт и нажимает «Подключить Telegram».
-2. Сайт создаёт код `ABCD-EFGH` для ученика **из текущей сессии** и показывает его вместе со ссылкой `https://t.me/<бот>?start=ABCDEFGH` (без дефиса).
-3. Бот отправляет код на сайт: `POST /links/consume`.
+2. Сайт создаёт код `ABCD-EFGH` для ученика **из текущей сессии** и показывает его и отдельную ссылку `https://t.me/<бот>?start=<токен из 43 символов>`. Код и ссылка гасятся вместе.
+3. Бот спрашивает сайт, чей это профиль (`POST /links/peek`), показывает имя и ждёт «Да, это мой профиль». Только потом отправляет `POST /links/consume`.
 4. Сайт гасит код и возвращает случайный `subject`. Бот хранит его вместо ID ученика и передаёт в каждом запросе.
 5. Ученик отключает бота на сайте или в Telegram. После отзыва сайт отвечает `410`, и бот сразу закрывает доступ.
 
@@ -38,7 +38,11 @@ X-Qadam-Subject: <subject>        только для /me/* и /links/current
 | Метод и путь | Ответ | Метод DataProvider |
 |---|---|---|
 | `PUT /bot` `{username}`, необязательно | 204, бот раз в минуту сообщает своё имя для ссылки | — |
-| `POST /links/consume` `{code, telegramUserId}` | `{subject}` | — |
+| `POST /links/peek` `{code, telegramUserId}` | `{name, replaces}`, код не гасится | — |
+| `POST /links/consume` `{code, telegramUserId}` | `{subject, target}`; `target` — раздел, с которого пришёл ученик, или `null` | — |
+| `GET /me/notifications`, `PUT /me/notifications` `{категория: true\|false}` | включённые категории | — |
+| `GET /outbox` | `[{id, subjectHash}]`, карточки «Взять с собой»; `subjectHash` = sha256(subject) | — |
+| `POST /outbox/:id` `{ok}` | 204, только после ответа Telegram | — |
 | `DELETE /links/current` | 204 | — |
 | `GET /me/profile` | `Profile` | `getProfile`, `getAcademicToday` |
 | `GET /me/coach` | `Coach` или 204 | `getCoach` |
