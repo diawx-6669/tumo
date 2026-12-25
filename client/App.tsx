@@ -8,6 +8,7 @@ import { LangContext, makeT } from './i18n';
 import { buildReminder } from './reminder';
 import { LargeText } from './life';
 import { useRoute } from './nav';
+import { NextLayer } from './next';
 import { AttendanceScreen } from './screens/Attendance';
 import { Friends } from './screens/Friends';
 import { Login } from './screens/Login';
@@ -111,5 +112,5 @@ function Student({ lang, setLang }: { lang: Language; setLang: (l: Language) => 
     family: () => <><h1 className="page__title">{t('Семья', 'Отбасы')}</h1><FamilyScreen dashboard={d} language={lang} onNavigate={go} /></>,
     assistant: () => <><h1 className="vh">{t('Быстрые ответы', 'Жылдам жауаптар')}</h1><AssistantPanel dashboard={d} language={lang} onNavigate={go} /></>,
   }[screen]();
-  return <AppContext.Provider value={app}><Shell screen={screen}>{body}</Shell></AppContext.Provider>;
+  return <AppContext.Provider value={app}><Shell screen={screen}>{body}</Shell><NextLayer /></AppContext.Provider>;
 }

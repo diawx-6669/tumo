@@ -2,6 +2,7 @@ import { useMemo, useState } from 'react';
 import { useApp } from '../context';
 import { describeAction, fmtDate, fmtDay, fmtPair, keep, plural } from '../i18n';
 import { PairPlan } from '../life';
+import { NextToday } from '../next';
 import { buildStaircase } from '../steps';
 import { StartHere } from '../show/StartHere';
 import { StairView } from '../StairView';
@@ -57,6 +58,7 @@ export function Today() {
       )}
 
       <PairPlan dashboard={d} language={lang} onNavigate={go} />
+      <NextToday />
 
       <section className="open today__att">
         <div className="row row--between"><h2>{t('Посещаемость', 'Қатысу')}</h2><FreezeGuard f={d.freeze} asOf={d.asOf} brief /></div>
