@@ -42,6 +42,9 @@ export function mountWhatsApp(api: Router, { store, now, active, family }: Hooks
   if (modeSetting === 'off') return;
   const config = modeSetting;
   const mode = config === 'demo' ? 'demo' : 'live';
+  // Public project contact only. A chat link never contains a family's number or access token.
+  const projectNumber = config === 'demo' ? (process.env.WA_PUBLIC_NUMBER ?? '77073881220').trim() : config.number;
+  const chatNumber = /^[1-9]\d{6,14}$/.test(projectNumber) ? projectNumber : undefined;
   const limit = new Limiter(8, 60, now);
   const data = () => {
     const db = channel(store).whatsapp ?? blank();
@@ -66,6 +69,7 @@ export function mountWhatsApp(api: Router, { store, now, active, family }: Hooks
       const sub = current();
       return res.json({
         mode,
+        chatNumber,
         subscription: sub
           ? { day: sub.day, hour: sub.hour, lang: sub.lang, until: Math.min(s.expiresAt, sub.until) }
           : null,
