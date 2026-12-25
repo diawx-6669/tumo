@@ -7,6 +7,6 @@ export default defineConfig({
   plugins: [react()],
   resolve: { alias: { '@shared': resolve(import.meta.dirname, 'shared') } },
   build: { outDir: '../dist/public', emptyOutDir: true, target: 'es2022', chunkSizeWarningLimit: 900, assetsInlineLimit: 0 },
-  server: { host: '127.0.0.1', port: 5173, strictPort: true, proxy: { '/api': 'http://127.0.0.1:4173' } },
+  server: { host: '127.0.0.1', port: 5173, strictPort: true, proxy: { '^/api/': { target: 'http://127.0.0.1:4173', changeOrigin: false } } },
   test: { root: '.', include: ['tests/**/*.test.{ts,tsx}'], testTimeout: 20000 },
 });

@@ -30,7 +30,7 @@ export const fmtDate = (d: IsoDate, lang: Language) => { const p = parts(d); ret
 export const fmtDay = (d: IsoDate, lang: Language) => `${DAYS[lang][weekdayOf(d) - 1]}, ${fmtDate(d, lang)}`;
 /** «14–20 декабря», «30 ноября – 6 декабря» */
 export const fmtRange = (a: IsoDate, b: IsoDate, lang: Language) =>
-  a.slice(0, 7) === b.slice(0, 7) ? `${parts(a).day}–${fmtDate(b, lang)}` : `${fmtDate(a, lang)} – ${fmtDate(b, lang)}`;
+  a.slice(0, 7) === b.slice(0, 7) ? `${parts(a).day}–\u2060${fmtDate(b, lang)}` : `${fmtDate(a, lang)} – ${fmtDate(b, lang)}`;
 /** 'YYYY-MM' → «Декабрь» */
 export const fmtMonth = (month: string, lang: Language) => MONTHS[lang][Number(month.slice(5, 7)) - 1]!;
 export const dayShort = (w: Weekday, lang: Language) => DAYS_SHORT[lang][w - 1]!;
@@ -54,7 +54,7 @@ export const roomLabel = (room: RoomId | null, lang: Language): string => {
   if (room === 'Кафе') return 'Кафе';
   return `Workshop room ${room}`;
 };
-export const floorLabel = (floor: number, lang: Language) => (lang === 'kk' ? `${floor}-қабат` : `${floor} этаж`);
+export const floorLabel = (floor: number, lang: Language) => (lang === 'kk' ? `${floor}-\u2060қабат` : `${floor} этаж`);
 export const placeLabel = (room: RoomId | null, floor: number | null, lang: Language) => (room && floor ? `${roomLabel(room, lang)}, ${floorLabel(floor, lang)}` : roomLabel(room, lang));
 
 export const sessionTitle = (s: Pick<SessionItem, 'kind' | 'title'>, lang: Language): string => {
@@ -66,7 +66,7 @@ export const sessionTitle = (s: Pick<SessionItem, 'kind' | 'title'>, lang: Langu
 type Pair = [ru: string, kk: string];
 const L = (p: Pair, lang: Language) => p[lang === 'kk' ? 1 : 0];
 
-const ATTENDANCE: Record<AttendanceStatus, Pair> = { present: ['Был на занятии', 'Сабақта болды'], late: ['Опоздал', 'Кешікті'], absent: ['Пропуск', 'Келмеді'], excused: ['Уважительная причина', 'Себепті'] };
+const ATTENDANCE: Record<AttendanceStatus, Pair> = { present: ['Посещение', 'Сабақта болды'], late: ['Опоздание', 'Кешікті'], absent: ['Пропуск', 'Келмеді'], excused: ['Уважительная причина', 'Себепті'] };
 export const attendanceLabel = (s: AttendanceStatus, lang: Language) => L(ATTENDANCE[s], lang);
 
 const ACTIVITY: Record<ActivityState, Pair> = {
@@ -77,7 +77,7 @@ export const activityLabel = (s: ActivityState, lang: Language) => L(ACTIVITY[s]
 
 const SUBSCRIPTION: Record<SubscriptionStatus, { name: Pair; hint: Pair }> = {
   Complete: { name: ['Пройден', 'Аяқталды'], hint: ['Воркшоп засчитан как пройденный.', 'Воркшоп аяқталған болып есептеледі.'] },
-  Participated: { name: ['Участие', 'Қатысу'], hint: ['Ты был на воркшопе, но пройденным он не считается и в счёт завершённых не входит.', 'Воркшопқа қатыстың, бірақ ол аяқталған болып есептелмейді.'] },
+  Participated: { name: ['Участие', 'Қатысу'], hint: ['Это не плохо, но и не «пройден»: участие есть, а в счёт завершённых воркшоп не входит.', 'Жаман емес, бірақ «аяқталды» дегенді білдірмейді: қатысқансың, ал аяқталған воркшоптар санына кірмейді.'] },
   Incomplete: { name: ['Не завершён', 'Аяқталмаған'], hint: ['Воркшоп начат, но не закончен.', 'Воркшоп басталған, бірақ аяқталмаған.'] },
   Withdrawn: { name: ['Прекращён', 'Тоқтатылған'], hint: ['Участие прекращено до конца цикла.', 'Қатысу цикл біткенге дейін тоқтатылды.'] },
   Ongoing: { name: ['Идёт сейчас', 'Қазір жүріп жатыр'], hint: ['Твой текущий воркшоп.', 'Қазіргі воркшопың.'] },

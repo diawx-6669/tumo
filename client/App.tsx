@@ -1,53 +1,78 @@
-/* Временная оболочка стартера: вход и два подключаемых модуля. Настоящие экраны делает Claude №1. */
-import { useEffect, useState, type FormEvent } from 'react';
-import type { Language, Me, NavTarget } from '@shared/contracts';
-import { api, ApiFail } from './api';
-import { AssistantPanel, RejectHelp } from './assistant';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import type { Center, Language, Me } from '@shared/contracts';
+import { api, onSessionLost } from './api';
+import { AssistantPanel } from './assistant';
+import { AppContext, type AppState } from './context';
 import { FamilyScreen, ParentApp } from './family';
-import { describeAction, errorText, LangContext, makeT } from './i18n';
-import { Button, Note, Toasts, toast } from './ui';
+import { LangContext, makeT } from './i18n';
+import { useRoute } from './nav';
+import { AttendanceScreen } from './screens/Attendance';
+import { Friends } from './screens/Friends';
+import { Login } from './screens/Login';
+import { MapScreen } from './screens/Map';
+import { Path } from './screens/Path';
+import { More, Profile } from './screens/Profile';
+import { Schedule } from './screens/Schedule';
+import { Today } from './screens/Today';
+import { Shell } from './Shell';
+import { Toasts } from './ui';
+
+const readLang = (): Language => {
+  try { const v = localStorage.getItem('qadam-lang'); if (v === 'ru' || v === 'kk') return v; } catch { /* приватный режим */ }
+  return navigator.language?.startsWith('kk') ? 'kk' : 'ru';
+};
 
 export function App() {
-  const [lang, setLang] = useState<Language>('ru');
-  const t = makeT(lang);
-  const [me, setMe] = useState<Me | null>(null);
-  const [tab, setTab] = useState<'family' | 'assistant' | 'reject'>('family');
-  const [error, setError] = useState('');
+  const [lang, setLangState] = useState<Language>(readLang);
+  const setLang = useCallback((l: Language) => { setLangState(l); try { localStorage.setItem('qadam-lang', l); } catch { /* приватный режим */ } }, []);
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
-  useEffect(() => { if (location.pathname !== '/family') api.me().then(setMe, () => {}); }, []);
-  const onNavigate = (target: NavTarget) => toast(`onNavigate ${JSON.stringify(target)}`);
+  const parent = location.pathname === '/family';
+  const [token, setToken] = useState(() => location.hash.slice(1) || null);
+  useEffect(() => { const on = () => setToken(location.hash.slice(1) || null); if (parent) addEventListener('hashchange', on); return () => removeEventListener('hashchange', on); }, [parent]);
+  return (
+    <LangContext.Provider value={lang}>
+      {parent ? <ParentApp key={token} token={token} language={lang} onLanguage={setLang} /> : <Student lang={lang} setLang={setLang} />}
+      <Toasts />
+    </LangContext.Provider>
+  );
+}
 
-  let view;
-  if (location.pathname === '/family') view = <ParentApp token={location.hash.slice(1) || null} language={lang} onLanguage={setLang} />;
-  else if (!me) {
-    const submit = async (e: FormEvent<HTMLFormElement>) => {
-      e.preventDefault();
-      const f = new FormData(e.currentTarget);
-      try { setMe(await api.login(String(f.get('u')), String(f.get('p')))); } catch (x) { setError(errorText(x as ApiFail, lang)); }
-    };
-    view = (
-      <form className="card stack" onSubmit={submit}>
-        <h1>TUMO Qadam</h1>
-        <label className="field"><span>{t('Логин', 'Логин')}</span><input className="input" name="u" autoComplete="username" /></label>
-        <label className="field"><span>{t('Пароль', 'Құпиясөз')}</span><input className="input" name="p" type="password" autoComplete="current-password" /></label>
-        {error && <Note tone="bad" role="alert">{error}</Note>}
-        <Button type="submit" variant="main" wide>{t('Войти', 'Кіру')}</Button>
-      </form>
-    );
-  } else {
-    const d = me.dashboard;
-    const rejected = d.activities.find((a) => a.state === 'blocked' || a.state === 'rework');
-    view = (
-      <div className="stack">
-        <div className="row row--between"><b>{d.learner.firstName} {d.learner.lastName}</b>
-          <span className="row"><Button onClick={() => setLang(lang === 'ru' ? 'kk' : 'ru')}>{lang === 'ru' ? 'Қаз' : 'Рус'}</Button><Button icon="logout" onClick={() => api.logout().then(() => setMe(null))}>{t('Выйти', 'Шығу')}</Button></span></div>
-        <p className="muted">{describeAction(d.nextAction, lang).title}</p>
-        <div className="tabs">{(['family', 'assistant', 'reject'] as const).map((x) => <button key={x} aria-pressed={tab === x} onClick={() => setTab(x)}>{x}</button>)}</div>
-        {tab === 'family' && <FamilyScreen dashboard={d} language={lang} onNavigate={onNavigate} />}
-        {tab === 'assistant' && <AssistantPanel dashboard={d} language={lang} onNavigate={onNavigate} />}
-        {tab === 'reject' && (rejected ? <RejectHelp dashboard={d} activity={rejected} language={lang} /> : <p>Нет Reject. Войди как arman (TA-2041).</p>)}
-      </div>
-    );
-  }
-  return <LangContext.Provider value={lang}><main style={{ maxWidth: 860, margin: '0 auto', padding: 16 }}>{view}</main><Toasts /></LangContext.Provider>;
+function Student({ lang, setLang }: { lang: Language; setLang: (l: Language) => void }) {
+  const [me, setMe] = useState<Me | null>(null);
+  const [ready, setReady] = useState(false);
+  const [center, setCenter] = useState<Center | null>(null);
+  const [notice, setNotice] = useState('');
+  const { route, go } = useRoute();
+  const t = useMemo(() => makeT(lang), [lang]);
+
+  useEffect(() => { api.me().then(setMe, () => {}).finally(() => setReady(true)); }, []);
+  const learnerId = me?.dashboard.learner.id;
+  useEffect(() => { if (learnerId) api.center().then(setCenter, () => {}); else setCenter(null); }, [learnerId]);
+  // сессию закрыли на другом устройстве или она истекла: личные данные сразу убираем с экрана
+  useEffect(() => {
+    onSessionLost.handler = () => { setMe(null); setNotice(t('Сессия закончилась. Войди ещё раз.', 'Сессия аяқталды. Қайта кір.')); };
+    const check = () => { if (document.visibilityState === 'visible' && learnerId) api.sessions().catch(() => {}); };
+    document.addEventListener('visibilitychange', check);
+    return () => { onSessionLost.handler = null; document.removeEventListener('visibilitychange', check); };
+  }, [t, learnerId]);
+
+  const screen = route.screen;
+  const seen = useRef(screen);
+  useEffect(() => { if (seen.current !== screen) { seen.current = screen; scrollTo(0, 0); document.getElementById('main')?.focus({ preventScroll: true }); } }, [screen]);
+
+  if (!ready) return <div className="boot" role="status"><span className="vh">{t('Загружаем…', 'Жүктелуде…')}</span></div>;
+  if (!me) return <Login lang={lang} setLang={setLang} notice={notice} onLogin={(m) => { setNotice(''); setMe(m); go('today', true); }} />;
+
+  const app: AppState = {
+    me, center, lang, t, go, setLang,
+    reload: async () => setMe(await api.me()),
+    logout: async () => { await api.logout().catch(() => {}); setMe(null); setNotice(''); history.replaceState(null, '', '/'); },
+  };
+  const d = me.dashboard;
+  const body = {
+    today: () => <Today />, path: () => <Path activityId={route.extra} />, schedule: () => <Schedule date={route.extra} />, map: () => <MapScreen roomId={route.extra} />,
+    attendance: () => <AttendanceScreen focus={route.extra} />, friends: () => <Friends />, profile: () => <Profile />, more: () => <More />,
+    family: () => <FamilyScreen dashboard={d} language={lang} onNavigate={go} />, assistant: () => <AssistantPanel dashboard={d} language={lang} onNavigate={go} />,
+  }[screen]();
+  return <AppContext.Provider value={app}><Shell screen={screen}>{body}</Shell></AppContext.Provider>;
 }
