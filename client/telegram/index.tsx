@@ -1,6 +1,6 @@
 /* Модуль Telegram. На экраны сайта подключается одной строкой: TelegramStrip, TelegramCard, TelegramGo */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { TelegramCategory, TelegramLink } from '@shared/contracts';
+import type { TelegramCategory, TelegramLink, TelegramStatus } from '@shared/contracts';
 import { api, type ApiFail } from '../api';
 import { useApp } from '../context';
 import { qrMatrix, qrPath } from '../next/qr';
@@ -42,12 +42,11 @@ function OpenBot({ main }: { main?: boolean }) {
   return <a className={`btn ${main ? 'btn--main' : ''}`} href={goUrl(s?.bot ?? BOT, 'home')} target="_blank" rel="noopener noreferrer" onClick={open}><Icon name="send" />{label}</a>;
 }
 
-/** Личный код для бота. Окно живёт отдельно от кнопки: после привязки кнопка исчезает, а «Готово» должно остаться */
+/** Личный код для бота. Кнопка видна всегда: и без связи с ботом, и после привязки, чтобы подключить другой телефон */
 function GetCode() {
   const { t } = useApp();
-  const s = useTelegram();
   const [open, setOpen] = useState(false);
-  return <>{s && !s.linkedAt && <Button icon="key" onClick={() => setOpen(true)}>{t('Получить код', 'Код алу')}</Button>}{open && <Connect target="home" onClose={() => setOpen(false)} />}</>;
+  return <><Button icon="key" onClick={() => setOpen(true)}>{t('Получить код', 'Код алу')}</Button>{open && <Connect target="home" onClose={() => setOpen(false)} />}</>;
 }
 
 /** Полоса у ближайшего занятия на главной */
@@ -123,7 +122,7 @@ export function TelegramCard() {
 /** Окно подключения: личный код, кнопка в Telegram и QR на компьютере */
 function Connect({ target, onClose }: { target: Target; onClose: () => void }) {
   const { t, lang } = useApp();
-  const online = useTelegram()?.online;
+  const [was, setWas] = useState<TelegramStatus | null>(null); // статус до привязки: по нему видно, что подключился именно новый код
   const [link, setLink] = useState<TelegramLink | null>(null);
   const [left, setLeft] = useState(0);
   const [done, setDone] = useState(false);
@@ -131,15 +130,15 @@ function Connect({ target, onClose }: { target: Target; onClose: () => void }) {
   const asked = useRef(false);
   const make = useCallback(async () => {
     setFail(''); setLink(null);
-    try { const l = await api.telegram.link(target); setLink(l); setLeft(Math.ceil((Date.parse(l.expiresAt) - Date.now()) / 1000)); } catch (e) { setFail(errorText(e as ApiFail, lang)); }
+    try { const before = await api.telegram.status(), l = await api.telegram.link(target); setWas(before); setLink(l); setLeft(Math.ceil((Date.parse(l.expiresAt) - Date.now()) / 1000)); } catch (e) { setFail(errorText(e as ApiFail, lang)); }
   }, [target, lang]);
   useEffect(() => { if (!asked.current) { asked.current = true; void make(); } }, [make]);
   useEffect(() => {
     if (!link || done) return;
     const clock = setInterval(() => setLeft(Math.max(0, Math.ceil((Date.parse(link.expiresAt) - Date.now()) / 1000))), 1000);
-    const poll = setInterval(() => { if (Date.parse(link.expiresAt) > Date.now()) api.telegram.status().then((s) => { if (s.linkedAt) { setDone(true); toast(t('Telegram подключён', 'Telegram қосылды')); } }, () => {}); }, 2500);
+    const poll = setInterval(() => { if (Date.parse(link.expiresAt) > Date.now()) api.telegram.status().then((s) => { if (s.linkedAt && s.linkedAt !== was?.linkedAt) { setDone(true); toast(t('Telegram подключён', 'Telegram қосылды')); } }, () => {}); }, 2500);
     return () => { clearInterval(clock); clearInterval(poll); };
-  }, [link, done, t]);
+  }, [link, was, done, t]);
   // общее состояние меняем при закрытии: иначе кнопка, открывшая окно, исчезла бы вместе с ним
   const close = () => { onClose(); refresh().catch(() => {}); };
   const over = !!link && left <= 0;
@@ -157,7 +156,8 @@ function Connect({ target, onClose }: { target: Target; onClose: () => void }) {
           {over && <><Note tone="wait" title={t('Код истёк', 'Кодтың мерзімі өтті')}>{t('Он действует 5 минут, чтобы им не воспользовался кто-то другой.', 'Басқа біреу пайдаланып кетпеуі үшін ол 5 минут жарамды.')}</Note><Button variant="main" icon="redo" onClick={make}>{t('Получить новый код', 'Жаңа код алу')}</Button></>}
           {link && !over && (
             <>
-              {!online && <Note tone="wait" title={t('Бот сейчас не на связи', 'Бот қазір байланыста емес')}>{t('Код сработает, только когда бот снова включится.', 'Код бот қайта қосылғанда ғана жұмыс істейді.')}</Note>}
+              {was?.linkedAt && <Note title={t('Telegram уже подключён', 'Telegram қосылып тұр')}>{t('С новым кодом бот перейдёт в другой Telegram, а в прежнем отключится.', 'Жаңа кодпен бот басқа Telegram-ға ауысады, бұрынғысында ажыратылады.')}</Note>}
+              {!was?.online && <Note tone="wait" title={t('Бот сейчас не на связи', 'Бот қазір байланыста емес')}>{t('Код сработает, только когда бот снова включится.', 'Код бот қайта қосылғанда ғана жұмыс істейді.')}</Note>}
               <div className="row"><b className="sign num tg-code">{link.code}</b><Button icon="copy" onClick={async () => toast(await copyText(link.code) ? t('Код скопирован', 'Код көшірілді') : t('Скопируй код вручную', 'Кодты қолмен көшір'))}>{t('Скопировать', 'Көшіру')}</Button></div>
               <p className="small muted">{t('Это твой личный код, никому его не показывай. Действует ещё', 'Бұл сенің жеке кодың, оны ешкімге көрсетпе. Қалған уақыты:')} <span className="num">{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</span></p>
               <ol className="tg-steps">
