@@ -194,6 +194,22 @@ describe('WhatsApp · family privacy and local demo', () => {
     expect((await coachOnly.run()).status).toBe(403);
     expect((await coachOnly.run(start)).status).toBe(403);
   });
+  it('returns only a public project number for direct chat, keeping subscriptions separate', async () => {
+    vi.stubEnv('WA_PUBLIC_NUMBER', '77000000003');
+    const h = await setup(), s = await h.share();
+    expect((await s.run()).json).toEqual({ mode: 'demo', chatNumber: '77000000003', subscription: null });
+    expect(h.graph).not.toHaveBeenCalled();
+  });
+  it('hides malformed public contacts', async () => {
+    vi.stubEnv('WA_PUBLIC_NUMBER', '77000000003?text=bad');
+    const h = await setup(), s = await h.share();
+    expect((await s.run()).json.chatNumber).toBeUndefined();
+  });
+  it('uses the configured Cloud API number for a live chat', async () => {
+    vi.stubEnv('WA_PUBLIC_NUMBER', '77000000003');
+    const h = await setup('live'), s = await h.share();
+    expect((await s.run()).json.chatNumber).toBe(env.WA_NUMBER);
+  });
   it('requires valid input and allows no external calls in the demo, including after STOP', async () => {
     const h = await setup(),
       s = await h.share();
