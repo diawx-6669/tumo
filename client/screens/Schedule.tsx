@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import type { IsoDate, Weekday } from '@shared/contracts';
 import { useApp } from '../context';
 import { dayLong, dayShort, fmtDay, fmtPair, fmtRange, keep, weekdayOf } from '../i18n';
+import { WeekPrint } from '../show/WeekSheet';
 import { Button, Icon } from '../ui';
 import { SessionCard } from './parts';
 
@@ -22,9 +23,9 @@ export function Schedule({ date }: { date: string | null }) {
     <div className="stack">
       <header className="row row--between">
         <div><h1>{t('Расписание', 'Кесте')}</h1><p className="muted">{t('Твоя пара', 'Сабақ күндерің')}: {d.learner.pair.days.map((x) => dayLong(x, lang)).join(t(' и ', ' және '))}, {d.learner.pair.start}–{d.learner.pair.end}</p></div>
-        <a className="btn" href="/api/schedule.ics" download="tumo-qadam.ics"><Icon name="download" />{t('В календарь телефона', 'Телефон күнтізбесіне')}</a>
+        <div className="row"><WeekPrint d={d} days={days} language={lang} /><a className="btn" href="/api/schedule.ics" download="tumo-qadam.ics"><Icon name="download" />{t('В календарь телефона', 'Телефон күнтізбесіне')}</a></div>
       </header>
-      <div className="week card">
+      <div className="week">
         <div className="week__nav">
           <Button variant="quiet" icon="left" disabled={from <= first} onClick={() => setFrom(add(from, -7))}><span className="vh">{t('Прошлая неделя', 'Алдыңғы апта')}</span></Button>
           <div className="week__name" aria-live="polite"><b>{keep(fmtRange(from, days[6]!, lang))}</b>{from === current ? <span className="muted small">{t('Эта неделя', 'Осы апта')}</span> : <button type="button" className="linkish small" onClick={() => setFrom(current)}>{t('Вернуться к этой неделе', 'Осы аптаға оралу')}</button>}</div>
@@ -39,8 +40,8 @@ export function Schedule({ date }: { date: string | null }) {
         </ol>
         <ul className="legend small"><li><span className="key key--room" />{t('Воркшоп', 'Воркшоп')}</li><li><span className="key key--sl" />{d.onboarding ? t('Онбординг', 'Онбординг') : t('Самообучение', 'Өздік оқу')}</li><li><span className="key key--maybe" />{t('Не подтверждено', 'Расталмаған')}</li></ul>
       </div>
-      <div className="two">
-        {list.map((s) => <SessionCard key={s.date} s={s} heading={s.date === d.asOf ? t(`Сегодня, ${dayLong(s.weekday, lang)}`, `Бүгін, ${dayLong(s.weekday, lang)}`) : fmtDay(s.date, lang)} />)}
+      <div className="two sessions">
+        {list.map((s) => <SessionCard key={s.date} s={s} look={s.date === d.nextSession?.date ? 'next' : 'quiet'} heading={s.date === d.asOf ? t(`Сегодня, ${dayLong(s.weekday, lang)}`, `Бүгін, ${dayLong(s.weekday, lang)}`) : fmtDay(s.date, lang)} />)}
         {!list.length && <p className="muted">{t('На этой неделе занятий нет.', 'Бұл аптада сабақ жоқ.')}</p>}
       </div>
       {d.onboarding && <p className="small muted">{t('Отдельный кабинет для онбординга в данных не указан, поэтому показываем зону SL.', 'Онбординг үшін бөлек кабинет деректерде көрсетілмеген, сондықтан SL аймағын көрсетеміз.')}</p>}

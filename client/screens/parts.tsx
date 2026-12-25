@@ -1,7 +1,8 @@
 import { useId, useState, type ReactNode } from 'react';
-import type { Activity, Attendance, FreezeReport, IsoDate, SessionItem, Workshop, WorkshopInfo } from '@shared/contracts';
+import type { Activity, Attendance, FreezeReport, IsoDate, SessionItem, Skill, SkillId, Workshop, WorkshopInfo } from '@shared/contracts';
 import { useApp } from '../context';
 import { attendanceLabel, dayShort, floorLabel, fmtDate, fmtDay, fmtMonth, fmtPair, fmtRange, keep, plural, roomLabel, sessionTitle } from '../i18n';
+import { LOOKS } from '../family/story/look';
 import { ActivityChip, AttendanceChip, Button, Chip, Icon } from '../ui';
 
 const DAY_MS = 86_400_000;
@@ -22,14 +23,19 @@ export function RoomPlate({ room, size = 92 }: { room: string | null; size?: num
   );
 }
 
-export function SessionCard({ s, heading, compact }: { s: SessionItem; heading?: ReactNode; compact?: boolean }) {
+export const SkillIcon = ({ id }: { id: SkillId }) => <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={LOOKS[id].icon} /></svg>;
+/** Направление всегда одинаково: свой цвет, своя иконка и название */
+export const SkillTag = ({ s }: { s: Skill }) => { const { lang } = useApp(); return <span className="skill" style={{ background: LOOKS[s.id].color }}><SkillIcon id={s.id} />{s[lang]}</span>; };
+
+/** look: now — цветной блок на «Сегодня», next — чёрный блок в расписании, quiet — остальные занятия */
+export function SessionCard({ s, heading, compact, look = 'quiet' }: { s: SessionItem; heading?: ReactNode; compact?: boolean; look?: 'now' | 'next' | 'quiet' }) {
   const { lang, t, go } = useApp();
-  const shape = s.kind === 'workshop' ? 'card--room' : s.kind === 'regular' ? '' : 'card--sl';
+  const shape = look === 'now' ? 'flood' : look === 'next' ? 'card--core on-ink' : s.kind === 'workshop' ? 'card--room' : s.kind === 'regular' ? '' : 'card--sl';
   return (
-    <article className={`card session ${shape}`}>
+    <article className={`card session session--${look} ${shape}`}>
       <div className="session__main">
         {heading && <h2 className="session__heading">{heading}</h2>}
-        <p className="session__time sign num">{s.start}–{s.end}</p>
+        <p className="session__time sign num">{s.start}<span>–{s.end}</span></p>
         <p className={s.title ? 'session__title sign' : 'session__title'}>{sessionTitle(s, lang)}</p>
         {s.leader && !compact && <p className="muted small">Workshop leader: {s.leader}</p>}
         {!s.confirmed && <p className="small session__doubt"><Icon name="info" />{s.room ? t('Аккаунт в Freeze: уточни занятие у коуча', 'Аккаунт Freeze күйінде: сабақты коучтан нақтыла') : t('Перерыв между циклами. Формат уточни у коуча', 'Циклдер арасындағы үзіліс. Форматын коучтан нақтыла')}</p>}
