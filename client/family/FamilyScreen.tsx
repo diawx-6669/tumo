@@ -4,6 +4,7 @@ import type { Dashboard, Language, NavTarget, ParentSummary, ShareCreated, Share
 import { api, ApiFail } from '../api';
 import { fmtMoment, LangContext, makeT, plural } from '../i18n';
 import { Button, Chip, copyText, Dialog, Icon, Note, Switch, toast } from '../ui';
+import { ParentQr } from '../next';
 import { ParentView } from './ParentView';
 import { StudentStory, type Feature } from './story/StoryHub';
 import { draftProblems, draftToCreate, sectionHint, sectionName, SECTIONS, shareStateView, studentError, termName, TERMS, type ShareDraft } from './text';
@@ -246,6 +247,7 @@ export function FreshLink({ created, pin, replaced, language, onDone }: { create
       <h2 ref={title} tabIndex={-1}>{replaced ? t('Новый адрес готов', 'Жаңа мекенжай дайын') : t('Ссылка готова', 'Сілтеме дайын')}</h2>
       <p>{t(`Для кого: ${created.share.label}. Действует до ${fmtMoment(created.share.expiresAt, language)}.`, `Кімге: ${created.share.label}. Мерзімі: ${fmtMoment(created.share.expiresAt, language)}.`)}{replaced && t(' Старый адрес уже не открывается.', ' Ескі мекенжай енді ашылмайды.')}</p>
       <div className="field"><label htmlFor={id}>{t('Адрес', 'Мекенжай')}</label><input id={id} className="input" readOnly value={created.url} onFocus={(e) => e.target.select()} /></div>
+      <ParentQr url={created.url} language={language} />
       <div className="row"><Button variant="lime" icon="copy" onClick={copy}>{t('Скопировать адрес', 'Мекенжайды көшіру')}</Button>{canShare && <Button icon="send" onClick={share}>{t('Поделиться', 'Бөлісу')}</Button>}</div>
       {pin && <p>{t('Код: ', 'Код: ')}<b className="num">{pin}</b>. {t('Скажи его отдельно от ссылки.', 'Оны сілтемеден бөлек айт.')}</p>}
       {!pin && created.share.hasPin && <p>{t('Код остался прежним.', 'Код бұрынғыдай қалды.')}</p>}

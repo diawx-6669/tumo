@@ -1,0 +1,43 @@
+/* Модуль «Каждый день». Классы начинаются с next-, цвета только из tokens.css */
+.next-block { display: block; }
+.next-quote { padding-left: var(--s3); border-left: 3px solid var(--bad); }
+.next-item { padding-bottom: var(--s4); border-bottom: 1px solid var(--line); }
+.next-check { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: var(--s3); min-height: 48px; padding: var(--s2) 0; cursor: pointer; }
+.next-check input { width: 24px; height: 24px; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.next-ok { display: flex; align-items: center; gap: var(--s2); color: var(--ok); font-weight: 700; }
+
+/* QR: тёмное на белом с полями, иначе камера не читает */
+.next-qr { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); align-items: center; gap: var(--s5); }
+.next-qr > svg { display: block; width: 100%; background: var(--white); border: 2px solid var(--ink); border-radius: var(--r-room); }
+.next-qr path { fill: var(--ink); }
+.next-qr figcaption { display: grid; gap: var(--s3); }
+@media (max-width: 640px) { .next-qr { grid-template-columns: minmax(0, 1fr); } .next-qr > svg { max-width: 340px; margin: 0 auto; } }
+
+/* поиск и таймер поверх экрана */
+.next-float { position: fixed; right: 16px; bottom: calc(78px + env(safe-area-inset-bottom)); z-index: 15; display: grid; justify-items: end; gap: var(--s2); }
+.next-find, .next-pill { display: inline-flex; align-items: center; gap: var(--s2); min-height: 48px; padding: 0 16px; border: 2px solid var(--white); border-radius: 24px; background: var(--ink); color: var(--white); font-weight: 700; }
+.next-find:hover, .next-pill:hover { background: var(--ink-soft); }
+.next-pill { background: var(--accent); color: var(--ink); }
+.next-pill:hover { background: var(--white); }
+.next-find kbd { display: none; font: 600 14px var(--text); }
+@media (max-width: 959px) { .next-find { justify-content: center; width: 52px; min-height: 52px; padding: 0; border-radius: 26px; } .next-find span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
+@media (min-width: 960px) { .next-float { right: 24px; bottom: 24px; } .next-find kbd { display: inline; } }
+/* последняя кнопка страницы не прячется под поиском */
+.shell:has(+ .next-float) .page { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
+.next-search ul { display: grid; max-height: 52dvh; overflow-y: auto; border-top: 1px solid var(--line); }
+.next-search li { display: grid; grid-template-columns: 22px minmax(0, 1fr); align-items: center; gap: var(--s3); min-height: 56px; padding: var(--s2) var(--s3); border-radius: var(--r-room); cursor: pointer; }
+.next-search li > span { display: grid; }
+.next-search li[aria-selected='true'] { background: var(--mist); box-shadow: inset 4px 0 0 var(--ink); }
+
+/* цель */
+/* на компьютере оба блока занимают всю строку, как план на пару */
+@media (min-width: 760px) { .today > .next-goal, .today > .next-tools { grid-column: 1 / -1; order: 1; } }
+.next-goal .menu { border-radius: var(--r-room); }
+
+
+
+
+
+
+
+
