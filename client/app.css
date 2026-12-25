@@ -113,7 +113,7 @@
 .rest button > span { display: grid; }
 .today__att, .today__ws, .today__ask { display: grid; gap: 12px; align-content: start; justify-items: start; }
 .today__att > .row, .today__ws > ul { width: 100%; }
-.wsline { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 4px 12px; }
+.wsline { display: grid; grid-template-columns: calc(74px * var(--life-text, 1)) minmax(0, 1fr); gap: 4px 12px; }
 .wsline > div { display: grid; gap: 6px; }
 .wsline__when { color: var(--muted); }
 @media (min-width: 760px) {

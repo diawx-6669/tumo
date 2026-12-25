@@ -7,8 +7,9 @@
 | Claude №1 | main | всё, кроме папок ниже |
 | Claude №2 | feat/family | client/family/, tests/family/ |
 | Claude №3 | feat/assistant | client/assistant/, tests/assistant/, docs/qa/ |
+| Claude №4 | feat/life | client/life/, tests/life/ |
 
-Ветки feat/family и feat/assistant слиты в `main` 25.12. Дальше: `git fetch && git merge origin/main`, работа по-прежнему в своей папке и ветке.
+Ветки feat/family, feat/assistant, feat/wow-effects и feat/life слиты в `main` 25.12. Дальше: `git fetch && git merge origin/main`, работа по-прежнему в своей папке и ветке.
 
 Взять проект: `git clone -b main https://github.com/diawx-6669/tumo.git`. В репозитории нет `data/accounts.csv` и `data/tumo_demo_data.json`: там логины и пароли, а репозиторий публичный. Скопируйте оба файла в `data/` из архива организаторов, без них сервер не запустится. В Git их не добавлять.
 

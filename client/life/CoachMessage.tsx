@@ -91,7 +91,7 @@ export function AbsenceButton({ dashboard: d, language }: Student) {
 export function CoachMessage({ dashboard: d, language }: Student) {
   const t = makeT(language);
   const [open, setOpen] = useState(false);
-  const title = t('Не согласен с отметкой', 'Белгімен келіспеймін');
+  const title = t('Отметка неверная', 'Белгімен келіспеймін');
   return (
     <section className="card stack">
       <div>
