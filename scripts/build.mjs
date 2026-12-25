@@ -1,0 +1,9 @@
+// dist/server.mjs — сервер одним файлом без node_modules, dist/public — клиент
+import { build as bundle } from 'esbuild';
+import { build } from 'vite';
+await build();
+await bundle({
+  entryPoints: ['server/index.ts'], outfile: 'dist/server.mjs', bundle: true, platform: 'node', format: 'esm', target: 'node18', minify: false, legalComments: 'none',
+  banner: { js: "import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);" },
+});
+console.log('Готово: node dist/server.mjs');

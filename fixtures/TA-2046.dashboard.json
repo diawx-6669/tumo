@@ -1,0 +1,1826 @@
+{
+ "asOf": "2026-12-22",
+ "learner": {
+  "id": "TA-2046",
+  "firstName": "Алина",
+  "lastName": "Тлеубаева",
+  "age": 13,
+  "stage": "self-learning",
+  "status": "Freeze",
+  "skills": [
+   {
+    "id": "motion",
+    "ru": "Моушн-дизайн",
+    "kk": "Моушн-дизайн",
+    "en": "Motion Design"
+   },
+   {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   {
+    "id": "anim",
+    "ru": "Анимация",
+    "kk": "Анимация",
+    "en": "Animation"
+   }
+  ],
+  "coach": "Эльмира Шайнурова",
+  "pair": {
+   "days": [
+    1,
+    4
+   ],
+   "start": "10:30",
+   "end": "12:30"
+  },
+  "joinedDate": "2025-07-27",
+  "coachSince": "2025-07-27"
+ },
+ "nextAction": {
+  "code": "FROZEN",
+  "target": {
+   "screen": "attendance",
+   "focus": "risk"
+  },
+  "coach": "Эльмира Шайнурова"
+ },
+ "actions": [
+  {
+   "code": "FROZEN",
+   "target": {
+    "screen": "attendance",
+    "focus": "risk"
+   },
+   "coach": "Эльмира Шайнурова"
+  },
+  {
+   "code": "CHOOSE",
+   "target": {
+    "screen": "path"
+   },
+   "options": 4,
+   "coach": "Эльмира Шайнурова"
+  }
+ ],
+ "current": null,
+ "next": null,
+ "options": [
+  {
+   "id": "W31",
+   "title": "Digital Music Level 1",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "level": 1,
+   "cycle": "Январь",
+   "leader": "Алина Петренко",
+   "room": "8",
+   "floor": 3,
+   "days": [
+    1,
+    4
+   ],
+   "start": "10:30",
+   "end": "12:30",
+   "startDate": "2027-01-11",
+   "endDate": "2027-02-06",
+   "firstSession": "2027-01-11",
+   "sessions": 8,
+   "missing": [
+    {
+     "id": "MUS-02",
+     "title": "Elements of Music",
+     "state": "todo"
+    },
+    {
+     "id": "MUS-03",
+     "title": "Song Structure",
+     "state": "todo"
+    },
+    {
+     "id": "MUS-04",
+     "title": "Time Signature",
+     "state": "todo"
+    }
+   ],
+   "totalCount": 3,
+   "doneCount": 0,
+   "sameSlot": true
+  },
+  {
+   "id": "W33",
+   "title": "Motion Design Level 1",
+   "skill": {
+    "id": "motion",
+    "ru": "Моушн-дизайн",
+    "kk": "Моушн-дизайн",
+    "en": "Motion Design"
+   },
+   "level": 1,
+   "cycle": "Январь",
+   "leader": "Ерлан Касымов",
+   "room": "12",
+   "floor": 3,
+   "days": [
+    2,
+    5
+   ],
+   "start": "14:30",
+   "end": "16:30",
+   "startDate": "2027-01-11",
+   "endDate": "2027-02-06",
+   "firstSession": "2027-01-12",
+   "sessions": 8,
+   "missing": [],
+   "totalCount": 3,
+   "doneCount": 3,
+   "sameSlot": false
+  },
+  {
+   "id": "W27",
+   "title": "Filmmaking Level 2",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "level": 2,
+   "cycle": "Январь",
+   "leader": "Ильяс Оспанов",
+   "room": "7",
+   "floor": 3,
+   "days": [
+    1,
+    4
+   ],
+   "start": "16:30",
+   "end": "18:30",
+   "startDate": "2027-01-11",
+   "endDate": "2027-02-06",
+   "firstSession": "2027-01-11",
+   "sessions": 8,
+   "missing": [
+    {
+     "id": "FILM-13",
+     "title": "Shots and Composition",
+     "state": "todo"
+    },
+    {
+     "id": "FILM-14",
+     "title": "Script to Screen",
+     "state": "todo"
+    },
+    {
+     "id": "FILM-15",
+     "title": "Color in Film",
+     "state": "todo"
+    }
+   ],
+   "totalCount": 3,
+   "doneCount": 0,
+   "sameSlot": false
+  },
+  {
+   "id": "W29",
+   "title": "Animation Level 1",
+   "skill": {
+    "id": "anim",
+    "ru": "Анимация",
+    "kk": "Анимация",
+    "en": "Animation"
+   },
+   "level": 1,
+   "cycle": "Январь",
+   "leader": "Диана Ким",
+   "room": "6",
+   "floor": 3,
+   "days": [
+    1,
+    4
+   ],
+   "start": "14:30",
+   "end": "16:30",
+   "startDate": "2027-01-11",
+   "endDate": "2027-02-06",
+   "firstSession": "2027-01-11",
+   "sessions": 8,
+   "missing": [
+    {
+     "id": "ANI-02",
+     "title": "2D Animation: The Creative Process",
+     "state": "todo"
+    },
+    {
+     "id": "ANI-03",
+     "title": "The Principles of Animation",
+     "state": "todo"
+    },
+    {
+     "id": "ANI-04",
+     "title": "Timing and Spacing",
+     "state": "todo"
+    }
+   ],
+   "totalCount": 3,
+   "doneCount": 0,
+   "sameSlot": false
+  }
+ ],
+ "history": [
+  {
+   "id": "W11",
+   "title": "Motion Design Level 1",
+   "skill": {
+    "id": "motion",
+    "ru": "Моушн-дизайн",
+    "kk": "Моушн-дизайн",
+    "en": "Motion Design"
+   },
+   "level": 1,
+   "cycle": "Ноябрь",
+   "leader": "Ерлан Касымов",
+   "room": "12",
+   "floor": 3,
+   "days": [
+    1,
+    4
+   ],
+   "start": "10:30",
+   "end": "12:30",
+   "startDate": "2026-11-02",
+   "endDate": "2026-11-28",
+   "firstSession": "2026-11-02",
+   "sessions": 8,
+   "status": "Participated"
+  }
+ ],
+ "completedCount": 0,
+ "activities": [
+  {
+   "id": "FILM-01",
+   "title": "Movie Magic",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Orientation",
+   "requiredForLevel": null,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2025-08-10",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2025-08-10"
+  },
+  {
+   "id": "FILM-02",
+   "title": "Movie Genres",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-09-15",
+     "status": "Award",
+     "feedback": "Аккуратно и вовремя, так держать."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2026-09-15"
+  },
+  {
+   "id": "FILM-03",
+   "title": "Staging, Blocking, Camera",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-08-08",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2026-08-08"
+  },
+  {
+   "id": "FILM-04",
+   "title": "Storytelling through Storyboards",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-10-05",
+     "status": "Reject",
+     "feedback": "Цвет в кадрах разный: один тёплый, другой холодный. Выровняй баланс белого во всех сценах."
+    },
+    {
+     "n": 2,
+     "date": "2026-10-12",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 1,
+   "awardedOn": "2026-10-12"
+  },
+  {
+   "id": "FILM-05",
+   "title": "Elements of Film",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-06",
+   "title": "Editing for Film",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-07",
+   "title": "One More Shot",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-08",
+   "title": "Think. Create.",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-09",
+   "title": "Sound & Music",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-10",
+   "title": "Mockumentary",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "After Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-11",
+   "title": "Responsible Reportage",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "After Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-12",
+   "title": "Climate Fiction",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "After Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-13",
+   "title": "Shots and Composition",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-14",
+   "title": "Script to Screen",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-15",
+   "title": "Color in Film",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-16",
+   "title": "Construct a Shot",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "ANI-01",
+   "title": "Flipbooks",
+   "skill": {
+    "id": "anim",
+    "ru": "Анимация",
+    "kk": "Анимация",
+    "en": "Animation"
+   },
+   "branch": "Orientation",
+   "requiredForLevel": null,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2025-08-10",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2025-08-10"
+  },
+  {
+   "id": "ANI-02",
+   "title": "2D Animation: The Creative Process",
+   "skill": {
+    "id": "anim",
+    "ru": "Анимация",
+    "kk": "Анимация",
+    "en": "Animation"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "ANI-03",
+   "title": "The Principles of Animation",
+   "skill": {
+    "id": "anim",
+    "ru": "Анимация",
+    "kk": "Анимация",
+    "en": "Animation"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "ANI-04",
+   "title": "Timing and Spacing",
+   "skill": {
+    "id": "anim",
+    "ru": "Анимация",
+    "kk": "Анимация",
+    "en": "Animation"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "ANI-05",
+   "title": "Imagination Animation",
+   "skill": {
+    "id": "anim",
+    "ru": "Анимация",
+    "kk": "Анимация",
+    "en": "Animation"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "ANI-06",
+   "title": "Construct a Pixilation",
+   "skill": {
+    "id": "anim",
+    "ru": "Анимация",
+    "kk": "Анимация",
+    "en": "Animation"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "ANI-07",
+   "title": "Overshoot and Settle",
+   "skill": {
+    "id": "anim",
+    "ru": "Анимация",
+    "kk": "Анимация",
+    "en": "Animation"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "ANI-08",
+   "title": "Anticipation",
+   "skill": {
+    "id": "anim",
+    "ru": "Анимация",
+    "kk": "Анимация",
+    "en": "Animation"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "ANI-09",
+   "title": "Stop Motion for Awareness",
+   "skill": {
+    "id": "anim",
+    "ru": "Анимация",
+    "kk": "Анимация",
+    "en": "Animation"
+   },
+   "branch": "After Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "ANI-10",
+   "title": "Junk-Motion Animation",
+   "skill": {
+    "id": "anim",
+    "ru": "Анимация",
+    "kk": "Анимация",
+    "en": "Animation"
+   },
+   "branch": "After Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "ANI-11",
+   "title": "Create a Strong Pose",
+   "skill": {
+    "id": "anim",
+    "ru": "Анимация",
+    "kk": "Анимация",
+    "en": "Animation"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "ANI-12",
+   "title": "Exaggeration",
+   "skill": {
+    "id": "anim",
+    "ru": "Анимация",
+    "kk": "Анимация",
+    "en": "Animation"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "ANI-13",
+   "title": "Appeal",
+   "skill": {
+    "id": "anim",
+    "ru": "Анимация",
+    "kk": "Анимация",
+    "en": "Animation"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "ANI-14",
+   "title": "Let's Animate",
+   "skill": {
+    "id": "anim",
+    "ru": "Анимация",
+    "kk": "Анимация",
+    "en": "Animation"
+   },
+   "branch": "Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "ANI-15",
+   "title": "Staging Animation",
+   "skill": {
+    "id": "anim",
+    "ru": "Анимация",
+    "kk": "Анимация",
+    "en": "Animation"
+   },
+   "branch": "Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "ANI-16",
+   "title": "Acting in Animation",
+   "skill": {
+    "id": "anim",
+    "ru": "Анимация",
+    "kk": "Анимация",
+    "en": "Animation"
+   },
+   "branch": "After Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-01",
+   "title": "Express Your Musicality",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Orientation",
+   "requiredForLevel": null,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2025-08-10",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2025-08-10"
+  },
+  {
+   "id": "MUS-02",
+   "title": "Elements of Music",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-03",
+   "title": "Song Structure",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-04",
+   "title": "Time Signature",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-05",
+   "title": "Make Mine Music",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-06",
+   "title": "Noise vs Music",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "After Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-07",
+   "title": "AI Music for Games",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "After Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-08",
+   "title": "Music Genres",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-09",
+   "title": "Consonance & Dissonance",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-10",
+   "title": "Notes, Scales, Chords",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-11",
+   "title": "Art of Sampling",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-12",
+   "title": "Mix Balance",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "After Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-13",
+   "title": "Secrets of Sound Engineers",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "After Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-14",
+   "title": "Lyrics of a Song",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "After Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-15",
+   "title": "Construct a Master",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "After Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MOT-01",
+   "title": "Design in Motion",
+   "skill": {
+    "id": "motion",
+    "ru": "Моушн-дизайн",
+    "kk": "Моушн-дизайн",
+    "en": "Motion Design"
+   },
+   "branch": "Orientation",
+   "requiredForLevel": null,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2025-08-10",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2025-08-10"
+  },
+  {
+   "id": "MOT-02",
+   "title": "Transforming a Story",
+   "skill": {
+    "id": "motion",
+    "ru": "Моушн-дизайн",
+    "kk": "Моушн-дизайн",
+    "en": "Motion Design"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-08-10",
+     "status": "Reject",
+     "feedback": "Текст появляется слишком быстро, его не успеть прочитать. Держи каждую надпись минимум 2 секунды."
+    },
+    {
+     "n": 2,
+     "date": "2026-08-17",
+     "status": "Award",
+     "feedback": "Аккуратно и вовремя, так держать."
+    }
+   ],
+   "rejects": 1,
+   "awardedOn": "2026-08-17"
+  },
+  {
+   "id": "MOT-03",
+   "title": "Easing in Motion Graphics",
+   "skill": {
+    "id": "motion",
+    "ru": "Моушн-дизайн",
+    "kk": "Моушн-дизайн",
+    "en": "Motion Design"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-09-25",
+     "status": "Reject",
+     "feedback": "Нет связи с музыкой: переходы не попадают в бит. Выровняй ключевые кадры по долям."
+    },
+    {
+     "n": 2,
+     "date": "2026-10-02",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 1,
+   "awardedOn": "2026-10-02"
+  },
+  {
+   "id": "MOT-04",
+   "title": "Tell a Story in Motion Graphics",
+   "skill": {
+    "id": "motion",
+    "ru": "Моушн-дизайн",
+    "kk": "Моушн-дизайн",
+    "en": "Motion Design"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-09-02",
+     "status": "Reject",
+     "feedback": "Логотип искажается при анимации масштаба. Масштабируй пропорционально."
+    },
+    {
+     "n": 2,
+     "date": "2026-09-09",
+     "status": "Award",
+     "feedback": "Аккуратно и вовремя, так держать."
+    }
+   ],
+   "rejects": 1,
+   "awardedOn": "2026-09-09"
+  }
+ ],
+ "onboarding": null,
+ "attendance": {
+  "overall": {
+   "present": 9,
+   "late": 1,
+   "absent": 5,
+   "excused": 0,
+   "attended": 10,
+   "counted": 15,
+   "percent": 67
+  },
+  "months": [
+   {
+    "month": "2026-11",
+    "stats": {
+     "present": 9,
+     "late": 0,
+     "absent": 0,
+     "excused": 0,
+     "attended": 9,
+     "counted": 9,
+     "percent": 100
+    }
+   },
+   {
+    "month": "2026-12",
+    "stats": {
+     "present": 0,
+     "late": 1,
+     "absent": 5,
+     "excused": 0,
+     "attended": 1,
+     "counted": 6,
+     "percent": 17
+    }
+   }
+  ],
+  "records": [
+   {
+    "date": "2026-11-02",
+    "mode": "workshop",
+    "workshopTitle": "Motion Design Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-05",
+    "mode": "workshop",
+    "workshopTitle": "Motion Design Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-09",
+    "mode": "workshop",
+    "workshopTitle": "Motion Design Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-12",
+    "mode": "workshop",
+    "workshopTitle": "Motion Design Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-16",
+    "mode": "workshop",
+    "workshopTitle": "Motion Design Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-19",
+    "mode": "workshop",
+    "workshopTitle": "Motion Design Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-23",
+    "mode": "workshop",
+    "workshopTitle": "Motion Design Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-26",
+    "mode": "workshop",
+    "workshopTitle": "Motion Design Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-30",
+    "mode": "self-learning",
+    "workshopTitle": null,
+    "status": "present"
+   },
+   {
+    "date": "2026-12-03",
+    "mode": "self-learning",
+    "workshopTitle": null,
+    "status": "late"
+   },
+   {
+    "date": "2026-12-07",
+    "mode": "self-learning",
+    "workshopTitle": null,
+    "status": "absent"
+   },
+   {
+    "date": "2026-12-10",
+    "mode": "self-learning",
+    "workshopTitle": null,
+    "status": "absent"
+   },
+   {
+    "date": "2026-12-14",
+    "mode": "self-learning",
+    "workshopTitle": null,
+    "status": "absent"
+   },
+   {
+    "date": "2026-12-17",
+    "mode": "self-learning",
+    "workshopTitle": null,
+    "status": "absent"
+   },
+   {
+    "date": "2026-12-21",
+    "mode": "self-learning",
+    "workshopTitle": null,
+    "status": "absent"
+   }
+  ]
+ },
+ "freeze": {
+  "status": "Freeze",
+  "atRisk": true,
+  "reason": "account-frozen",
+  "window": {
+   "from": "2026-12-08",
+   "to": "2026-12-21"
+  },
+  "windowRecords": [
+   {
+    "date": "2026-12-10",
+    "mode": "self-learning",
+    "workshopTitle": null,
+    "status": "absent"
+   },
+   {
+    "date": "2026-12-14",
+    "mode": "self-learning",
+    "workshopTitle": null,
+    "status": "absent"
+   },
+   {
+    "date": "2026-12-17",
+    "mode": "self-learning",
+    "workshopTitle": null,
+    "status": "absent"
+   },
+   {
+    "date": "2026-12-21",
+    "mode": "self-learning",
+    "workshopTitle": null,
+    "status": "absent"
+   }
+  ],
+  "visitsInWindow": 0,
+  "lastVisit": "2026-12-03",
+  "safeUntil": null
+ },
+ "sessions": [
+  {
+   "date": "2026-11-02",
+   "weekday": 1,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Motion Design Level 1",
+   "leader": "Ерлан Касымов",
+   "room": "12",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-05",
+   "weekday": 4,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Motion Design Level 1",
+   "leader": "Ерлан Касымов",
+   "room": "12",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-09",
+   "weekday": 1,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Motion Design Level 1",
+   "leader": "Ерлан Касымов",
+   "room": "12",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-12",
+   "weekday": 4,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Motion Design Level 1",
+   "leader": "Ерлан Касымов",
+   "room": "12",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-16",
+   "weekday": 1,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Motion Design Level 1",
+   "leader": "Ерлан Касымов",
+   "room": "12",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-19",
+   "weekday": 4,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Motion Design Level 1",
+   "leader": "Ерлан Касымов",
+   "room": "12",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-23",
+   "weekday": 1,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Motion Design Level 1",
+   "leader": "Ерлан Касымов",
+   "room": "12",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-26",
+   "weekday": 4,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Motion Design Level 1",
+   "leader": "Ерлан Касымов",
+   "room": "12",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-30",
+   "weekday": 1,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "self-learning",
+   "confirmed": true,
+   "title": null,
+   "leader": null,
+   "room": "SL",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-12-03",
+   "weekday": 4,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "self-learning",
+   "confirmed": true,
+   "title": null,
+   "leader": null,
+   "room": "SL",
+   "floor": 3,
+   "mark": "late"
+  },
+  {
+   "date": "2026-12-07",
+   "weekday": 1,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "self-learning",
+   "confirmed": true,
+   "title": null,
+   "leader": null,
+   "room": "SL",
+   "floor": 3,
+   "mark": "absent"
+  },
+  {
+   "date": "2026-12-10",
+   "weekday": 4,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "self-learning",
+   "confirmed": true,
+   "title": null,
+   "leader": null,
+   "room": "SL",
+   "floor": 3,
+   "mark": "absent"
+  },
+  {
+   "date": "2026-12-14",
+   "weekday": 1,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "self-learning",
+   "confirmed": true,
+   "title": null,
+   "leader": null,
+   "room": "SL",
+   "floor": 3,
+   "mark": "absent"
+  },
+  {
+   "date": "2026-12-17",
+   "weekday": 4,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "self-learning",
+   "confirmed": true,
+   "title": null,
+   "leader": null,
+   "room": "SL",
+   "floor": 3,
+   "mark": "absent"
+  },
+  {
+   "date": "2026-12-21",
+   "weekday": 1,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "self-learning",
+   "confirmed": true,
+   "title": null,
+   "leader": null,
+   "room": "SL",
+   "floor": 3,
+   "mark": "absent"
+  },
+  {
+   "date": "2026-12-24",
+   "weekday": 4,
+   "start": "10:30",
+   "end": "12:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "self-learning",
+   "confirmed": false,
+   "room": "SL",
+   "floor": 3
+  },
+  {
+   "date": "2026-12-28",
+   "weekday": 1,
+   "start": "10:30",
+   "end": "12:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "regular",
+   "confirmed": false,
+   "room": null,
+   "floor": null
+  },
+  {
+   "date": "2026-12-31",
+   "weekday": 4,
+   "start": "10:30",
+   "end": "12:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "regular",
+   "confirmed": false,
+   "room": null,
+   "floor": null
+  },
+  {
+   "date": "2027-01-04",
+   "weekday": 1,
+   "start": "10:30",
+   "end": "12:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "regular",
+   "confirmed": false,
+   "room": null,
+   "floor": null
+  },
+  {
+   "date": "2027-01-07",
+   "weekday": 4,
+   "start": "10:30",
+   "end": "12:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "regular",
+   "confirmed": false,
+   "room": null,
+   "floor": null
+  },
+  {
+   "date": "2027-01-11",
+   "weekday": 1,
+   "start": "10:30",
+   "end": "12:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "self-learning",
+   "confirmed": false,
+   "room": "SL",
+   "floor": 3
+  },
+  {
+   "date": "2027-01-14",
+   "weekday": 4,
+   "start": "10:30",
+   "end": "12:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "self-learning",
+   "confirmed": false,
+   "room": "SL",
+   "floor": 3
+  },
+  {
+   "date": "2027-01-18",
+   "weekday": 1,
+   "start": "10:30",
+   "end": "12:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "self-learning",
+   "confirmed": false,
+   "room": "SL",
+   "floor": 3
+  },
+  {
+   "date": "2027-01-21",
+   "weekday": 4,
+   "start": "10:30",
+   "end": "12:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "self-learning",
+   "confirmed": false,
+   "room": "SL",
+   "floor": 3
+  },
+  {
+   "date": "2027-01-25",
+   "weekday": 1,
+   "start": "10:30",
+   "end": "12:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "self-learning",
+   "confirmed": false,
+   "room": "SL",
+   "floor": 3
+  },
+  {
+   "date": "2027-01-28",
+   "weekday": 4,
+   "start": "10:30",
+   "end": "12:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "self-learning",
+   "confirmed": false,
+   "room": "SL",
+   "floor": 3
+  },
+  {
+   "date": "2027-02-01",
+   "weekday": 1,
+   "start": "10:30",
+   "end": "12:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "self-learning",
+   "confirmed": false,
+   "room": "SL",
+   "floor": 3
+  },
+  {
+   "date": "2027-02-04",
+   "weekday": 4,
+   "start": "10:30",
+   "end": "12:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "self-learning",
+   "confirmed": false,
+   "room": "SL",
+   "floor": 3
+  }
+ ],
+ "nextSession": {
+  "date": "2026-12-24",
+  "weekday": 4,
+  "start": "10:30",
+  "end": "12:30",
+  "title": null,
+  "leader": null,
+  "mark": null,
+  "kind": "self-learning",
+  "confirmed": false,
+  "room": "SL",
+  "floor": 3
+ },
+ "weeks": [
+  {
+   "from": "2026-12-21",
+   "to": "2026-12-27",
+   "attended": 0,
+   "counted": 1,
+   "awards": []
+  },
+  {
+   "from": "2026-12-14",
+   "to": "2026-12-20",
+   "attended": 0,
+   "counted": 2,
+   "awards": []
+  },
+  {
+   "from": "2026-12-07",
+   "to": "2026-12-13",
+   "attended": 0,
+   "counted": 2,
+   "awards": []
+  },
+  {
+   "from": "2026-11-30",
+   "to": "2026-12-06",
+   "attended": 2,
+   "counted": 2,
+   "awards": []
+  },
+  {
+   "from": "2026-11-23",
+   "to": "2026-11-29",
+   "attended": 2,
+   "counted": 2,
+   "awards": []
+  },
+  {
+   "from": "2026-11-16",
+   "to": "2026-11-22",
+   "attended": 2,
+   "counted": 2,
+   "awards": []
+  },
+  {
+   "from": "2026-11-09",
+   "to": "2026-11-15",
+   "attended": 2,
+   "counted": 2,
+   "awards": []
+  },
+  {
+   "from": "2026-11-02",
+   "to": "2026-11-08",
+   "attended": 2,
+   "counted": 2,
+   "awards": []
+  }
+ ],
+ "friends": [
+  {
+   "ref": "9faa599f70bd",
+   "firstName": "Милана",
+   "lastName": "Рахимова",
+   "since": "2026-11-16",
+   "meet": null
+  },
+  {
+   "ref": "9909aa180cf7",
+   "firstName": "Мира",
+   "lastName": "Кенжебаева",
+   "since": "2026-11-20",
+   "meet": null
+  },
+  {
+   "ref": "879828c62774",
+   "firstName": "Рамазан",
+   "lastName": "Сериков",
+   "since": "2026-10-09",
+   "meet": null
+  },
+  {
+   "ref": "feecaac37ae8",
+   "firstName": "Темирлан",
+   "lastName": "Сериков",
+   "since": "2026-09-02",
+   "meet": null
+  },
+  {
+   "ref": "29fa62889b79",
+   "firstName": "Томирис",
+   "lastName": "Рахимова",
+   "since": "2026-11-07",
+   "meet": null
+  }
+ ],
+ "requests": []
+}

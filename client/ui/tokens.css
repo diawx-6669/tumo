@@ -1,0 +1,31 @@
+/* Цвета и формы взяты из схем организаторов: map_floor2.svg, map_floor3.svg */
+:root {
+  --ink: #0D2226;          /* стены, лифты, основной текст */
+  --ink-soft: #1B3539;     /* поверхность поверх --ink */
+  --muted: #4E6165;        /* второстепенный текст, 6.5:1 на белом */
+  --paper: #F7FAF5;        /* фон страницы */
+  --white: #FFFFFF;        /* карточки */
+  --mist: #E3EAE6;         /* неактивное, заливка служебных зон */
+  --line: #B9C6C1;         /* спокойная граница */
+  --lime: #B7FF96;         /* одно главное действие и «ты здесь» */
+  --green: #43D977;        /* пунктир зоны SL */
+  --sl: #EEF9E6;           /* заливка зоны SL */
+
+  /* статусы: всегда вместе с иконкой и подписью */
+  --ok: #12734A;     --ok-bg: #E2F6E9;
+  --wait: #8A5A00;   --wait-bg: #FDF1D3;
+  --bad: #B3342A;    --bad-bg: #FCE8E5;
+  --none-bg: #EDF1EE;
+
+  --r-room: 12px;    /* воркшоп: сплошной контур, как комната на схеме */
+  --r-core: 18px;    /* тёмный блок, как лифтовая зона */
+  --r-sl: 22px;      /* самообучение: зелёный пунктир, как зона SL */
+
+  /* --text: весь интерфейс, RU и KK. --sign: только латиница и цифры (номера комнат, «Programming Level 1», проценты),
+     потому что в Unbounded и Manrope нет казахских ә ғ қ ң ұ */
+  --text: 'Geologica Variable', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --sign: 'Unbounded Variable', 'Geologica Variable', Arial, sans-serif;
+
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px; --s7: 48px;
+  --ease: cubic-bezier(.2, .8, .2, 1);
+}

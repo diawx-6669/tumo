@@ -1,0 +1,1841 @@
+{
+ "asOf": "2026-12-22",
+ "learner": {
+  "id": "TA-2023",
+  "firstName": "Нуржан",
+  "lastName": "Каримов",
+  "age": 13,
+  "stage": "self-learning",
+  "status": "Active",
+  "skills": [
+   {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   {
+    "id": "prog",
+    "ru": "Программирование",
+    "kk": "Бағдарламалау",
+    "en": "Programming"
+   },
+   {
+    "id": "genai",
+    "ru": "Генеративный ИИ",
+    "kk": "Генеративті ЖИ",
+    "en": "Generative AI"
+   },
+   {
+    "id": "web",
+    "ru": "Веб-разработка",
+    "kk": "Веб-әзірлеу",
+    "en": "Web Development"
+   }
+  ],
+  "coach": "Аружан Төребек",
+  "pair": {
+   "days": [
+    2,
+    5
+   ],
+   "start": "14:30",
+   "end": "16:30"
+  },
+  "joinedDate": "2025-03-06",
+  "coachSince": "2025-03-06"
+ },
+ "nextAction": {
+  "code": "FIX",
+  "target": {
+   "screen": "path",
+   "activityId": "GENAI-04"
+  },
+  "activityId": "GENAI-04",
+  "activityTitle": "AI Ethics and Copyright",
+  "feedback": "Использованы чужие фото людей без разрешения. Замени их на свои или сгенерированные материалы.",
+  "workshopTitle": "Generative AI Level 1",
+  "forNext": true,
+  "done": 2,
+  "total": 3
+ },
+ "actions": [
+  {
+   "code": "FIX",
+   "target": {
+    "screen": "path",
+    "activityId": "GENAI-04"
+   },
+   "activityId": "GENAI-04",
+   "activityTitle": "AI Ethics and Copyright",
+   "feedback": "Использованы чужие фото людей без разрешения. Замени их на свои или сгенерированные материалы.",
+   "workshopTitle": "Generative AI Level 1",
+   "forNext": true,
+   "done": 2,
+   "total": 3
+  }
+ ],
+ "current": {
+  "id": "W13",
+  "title": "Programming Level 1",
+  "skill": {
+   "id": "prog",
+   "ru": "Программирование",
+   "kk": "Бағдарламалау",
+   "en": "Programming"
+  },
+  "level": 1,
+  "cycle": "Декабрь",
+  "leader": "Арман Жунусов",
+  "room": "9",
+  "floor": 3,
+  "days": [
+   2,
+   5
+  ],
+  "start": "14:30",
+  "end": "16:30",
+  "startDate": "2026-11-30",
+  "endDate": "2026-12-26",
+  "firstSession": "2026-12-01",
+  "sessions": 8,
+  "status": "Ongoing",
+  "requirements": [
+   {
+    "id": "PRG-03",
+    "title": "Programming Basics with JavaScript",
+    "skill": {
+     "id": "prog",
+     "ru": "Программирование",
+     "kk": "Бағдарламалау",
+     "en": "Programming"
+    },
+    "branch": "Level I",
+    "requiredForLevel": 1,
+    "state": "done",
+    "attempts": [
+     {
+      "n": 1,
+      "date": "2026-10-14",
+      "status": "Award",
+      "feedback": "Аккуратно и вовремя, так держать."
+     }
+    ],
+    "rejects": 0,
+    "awardedOn": "2026-10-14"
+   },
+   {
+    "id": "PRG-04",
+    "title": "JavaScript: Control Flow",
+    "skill": {
+     "id": "prog",
+     "ru": "Программирование",
+     "kk": "Бағдарламалау",
+     "en": "Programming"
+    },
+    "branch": "Level I",
+    "requiredForLevel": 1,
+    "state": "done",
+    "attempts": [
+     {
+      "n": 1,
+      "date": "2026-09-23",
+      "status": "Award",
+      "feedback": "Отлично, всё по заданию."
+     }
+    ],
+    "rejects": 0,
+    "awardedOn": "2026-09-23"
+   },
+   {
+    "id": "PRG-05",
+    "title": "Javascript Math is Weird",
+    "skill": {
+     "id": "prog",
+     "ru": "Программирование",
+     "kk": "Бағдарламалау",
+     "en": "Programming"
+    },
+    "branch": "Level I",
+    "requiredForLevel": 1,
+    "state": "done",
+    "attempts": [
+     {
+      "n": 1,
+      "date": "2026-09-15",
+      "status": "Award",
+      "feedback": "Аккуратно и вовремя, так держать."
+     }
+    ],
+    "rejects": 0,
+    "awardedOn": "2026-09-15"
+   }
+  ],
+  "doneCount": 3,
+  "totalCount": 3
+ },
+ "next": {
+  "id": "W23",
+  "title": "Generative AI Level 1",
+  "skill": {
+   "id": "genai",
+   "ru": "Генеративный ИИ",
+   "kk": "Генеративті ЖИ",
+   "en": "Generative AI"
+  },
+  "level": 1,
+  "cycle": "Январь",
+  "leader": "Тимур Сагиев",
+  "room": "10",
+  "floor": 3,
+  "days": [
+   2,
+   5
+  ],
+  "start": "14:30",
+  "end": "16:30",
+  "startDate": "2027-01-11",
+  "endDate": "2027-02-06",
+  "firstSession": "2027-01-12",
+  "sessions": 8,
+  "status": "Subscribed",
+  "requirements": [
+   {
+    "id": "GENAI-02",
+    "title": "Prompting Basics",
+    "skill": {
+     "id": "genai",
+     "ru": "Генеративный ИИ",
+     "kk": "Генеративті ЖИ",
+     "en": "Generative AI"
+    },
+    "branch": "Level I",
+    "requiredForLevel": 1,
+    "state": "done",
+    "attempts": [
+     {
+      "n": 1,
+      "date": "2026-11-23",
+      "status": "Award",
+      "feedback": "Аккуратно и вовремя, так держать."
+     }
+    ],
+    "rejects": 0,
+    "awardedOn": "2026-11-23"
+   },
+   {
+    "id": "GENAI-03",
+    "title": "Image Generation",
+    "skill": {
+     "id": "genai",
+     "ru": "Генеративный ИИ",
+     "kk": "Генеративті ЖИ",
+     "en": "Generative AI"
+    },
+    "branch": "Level I",
+    "requiredForLevel": 1,
+    "state": "done",
+    "attempts": [
+     {
+      "n": 1,
+      "date": "2026-11-19",
+      "status": "Award",
+      "feedback": "Хорошая работа, засчитано."
+     }
+    ],
+    "rejects": 0,
+    "awardedOn": "2026-11-19"
+   },
+   {
+    "id": "GENAI-04",
+    "title": "AI Ethics and Copyright",
+    "skill": {
+     "id": "genai",
+     "ru": "Генеративный ИИ",
+     "kk": "Генеративті ЖИ",
+     "en": "Generative AI"
+    },
+    "branch": "Level I",
+    "requiredForLevel": 1,
+    "state": "rework",
+    "attempts": [
+     {
+      "n": 1,
+      "date": "2026-12-14",
+      "status": "Reject",
+      "feedback": "Использованы чужие фото людей без разрешения. Замени их на свои или сгенерированные материалы."
+     }
+    ],
+    "rejects": 1,
+    "awardedOn": null
+   }
+  ],
+  "doneCount": 2,
+  "totalCount": 3
+ },
+ "options": [
+  {
+   "id": "W32",
+   "title": "Web Development Level 1",
+   "skill": {
+    "id": "web",
+    "ru": "Веб-разработка",
+    "kk": "Веб-әзірлеу",
+    "en": "Web Development"
+   },
+   "level": 1,
+   "cycle": "Январь",
+   "leader": "Асель Нургалиева",
+   "room": "11",
+   "floor": 3,
+   "days": [
+    1,
+    4
+   ],
+   "start": "16:30",
+   "end": "18:30",
+   "startDate": "2027-01-11",
+   "endDate": "2027-02-06",
+   "firstSession": "2027-01-11",
+   "sessions": 8,
+   "missing": [
+    {
+     "id": "WEB-02",
+     "title": "HTML - The Foundation of the Web",
+     "state": "todo"
+    },
+    {
+     "id": "WEB-03",
+     "title": "CSS - Giving the Web Some Style",
+     "state": "todo"
+    }
+   ],
+   "totalCount": 2,
+   "doneCount": 0,
+   "sameSlot": false
+  },
+  {
+   "id": "W24",
+   "title": "Programming Level 2",
+   "skill": {
+    "id": "prog",
+    "ru": "Программирование",
+    "kk": "Бағдарламалау",
+    "en": "Programming"
+   },
+   "level": 2,
+   "cycle": "Январь",
+   "leader": "Арман Жунусов",
+   "room": "9",
+   "floor": 3,
+   "days": [
+    1,
+    4
+   ],
+   "start": "14:30",
+   "end": "16:30",
+   "startDate": "2027-01-11",
+   "endDate": "2027-02-06",
+   "firstSession": "2027-01-11",
+   "sessions": 8,
+   "missing": [
+    {
+     "id": "PRG-07",
+     "title": "p5.js Library",
+     "state": "todo"
+    },
+    {
+     "id": "PRG-08",
+     "title": "Matrix.js",
+     "state": "todo"
+    },
+    {
+     "id": "PRG-09",
+     "title": "Basics of HTML & CSS",
+     "state": "todo"
+    }
+   ],
+   "totalCount": 3,
+   "doneCount": 0,
+   "sameSlot": false
+  }
+ ],
+ "history": [
+  {
+   "id": "W23",
+   "title": "Generative AI Level 1",
+   "skill": {
+    "id": "genai",
+    "ru": "Генеративный ИИ",
+    "kk": "Генеративті ЖИ",
+    "en": "Generative AI"
+   },
+   "level": 1,
+   "cycle": "Январь",
+   "leader": "Тимур Сагиев",
+   "room": "10",
+   "floor": 3,
+   "days": [
+    2,
+    5
+   ],
+   "start": "14:30",
+   "end": "16:30",
+   "startDate": "2027-01-11",
+   "endDate": "2027-02-06",
+   "firstSession": "2027-01-12",
+   "sessions": 8,
+   "status": "Subscribed"
+  },
+  {
+   "id": "W13",
+   "title": "Programming Level 1",
+   "skill": {
+    "id": "prog",
+    "ru": "Программирование",
+    "kk": "Бағдарламалау",
+    "en": "Programming"
+   },
+   "level": 1,
+   "cycle": "Декабрь",
+   "leader": "Арман Жунусов",
+   "room": "9",
+   "floor": 3,
+   "days": [
+    2,
+    5
+   ],
+   "start": "14:30",
+   "end": "16:30",
+   "startDate": "2026-11-30",
+   "endDate": "2026-12-26",
+   "firstSession": "2026-12-01",
+   "sessions": 8,
+   "status": "Ongoing"
+  },
+  {
+   "id": "W03",
+   "title": "Game Development Level 1",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "level": 1,
+   "cycle": "Ноябрь",
+   "leader": "Камила Исаева",
+   "room": "4",
+   "floor": 3,
+   "days": [
+    2,
+    5
+   ],
+   "start": "14:30",
+   "end": "16:30",
+   "startDate": "2026-11-02",
+   "endDate": "2026-11-28",
+   "firstSession": "2026-11-03",
+   "sessions": 8,
+   "status": "Complete"
+  }
+ ],
+ "completedCount": 1,
+ "activities": [
+  {
+   "id": "GENAI-01",
+   "title": "What is Generative AI?",
+   "skill": {
+    "id": "genai",
+    "ru": "Генеративный ИИ",
+    "kk": "Генеративті ЖИ",
+    "en": "Generative AI"
+   },
+   "branch": "Orientation",
+   "requiredForLevel": null,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2025-03-20",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2025-03-20"
+  },
+  {
+   "id": "GENAI-02",
+   "title": "Prompting Basics",
+   "skill": {
+    "id": "genai",
+    "ru": "Генеративный ИИ",
+    "kk": "Генеративті ЖИ",
+    "en": "Generative AI"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-11-23",
+     "status": "Award",
+     "feedback": "Аккуратно и вовремя, так держать."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2026-11-23"
+  },
+  {
+   "id": "GENAI-03",
+   "title": "Image Generation",
+   "skill": {
+    "id": "genai",
+    "ru": "Генеративный ИИ",
+    "kk": "Генеративті ЖИ",
+    "en": "Generative AI"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-11-19",
+     "status": "Award",
+     "feedback": "Хорошая работа, засчитано."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2026-11-19"
+  },
+  {
+   "id": "GENAI-04",
+   "title": "AI Ethics and Copyright",
+   "skill": {
+    "id": "genai",
+    "ru": "Генеративный ИИ",
+    "kk": "Генеративті ЖИ",
+    "en": "Generative AI"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "rework",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-12-14",
+     "status": "Reject",
+     "feedback": "Использованы чужие фото людей без разрешения. Замени их на свои или сгенерированные материалы."
+    }
+   ],
+   "rejects": 1,
+   "awardedOn": null
+  },
+  {
+   "id": "GENAI-05",
+   "title": "Build a Chatbot",
+   "skill": {
+    "id": "genai",
+    "ru": "Генеративный ИИ",
+    "kk": "Генеративті ЖИ",
+    "en": "Generative AI"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "GENAI-06",
+   "title": "AI Mini Project",
+   "skill": {
+    "id": "genai",
+    "ru": "Генеративный ИИ",
+    "kk": "Генеративті ЖИ",
+    "en": "Generative AI"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "PRG-01",
+   "title": "G Suite",
+   "skill": {
+    "id": "prog",
+    "ru": "Программирование",
+    "kk": "Бағдарламалау",
+    "en": "Programming"
+   },
+   "branch": "Orientation",
+   "requiredForLevel": null,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2025-03-20",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2025-03-20"
+  },
+  {
+   "id": "PRG-02",
+   "title": "Elements of Programming",
+   "skill": {
+    "id": "prog",
+    "ru": "Программирование",
+    "kk": "Бағдарламалау",
+    "en": "Programming"
+   },
+   "branch": "Orientation",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "PRG-03",
+   "title": "Programming Basics with JavaScript",
+   "skill": {
+    "id": "prog",
+    "ru": "Программирование",
+    "kk": "Бағдарламалау",
+    "en": "Programming"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-10-14",
+     "status": "Award",
+     "feedback": "Аккуратно и вовремя, так держать."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2026-10-14"
+  },
+  {
+   "id": "PRG-04",
+   "title": "JavaScript: Control Flow",
+   "skill": {
+    "id": "prog",
+    "ru": "Программирование",
+    "kk": "Бағдарламалау",
+    "en": "Programming"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-09-23",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2026-09-23"
+  },
+  {
+   "id": "PRG-05",
+   "title": "Javascript Math is Weird",
+   "skill": {
+    "id": "prog",
+    "ru": "Программирование",
+    "kk": "Бағдарламалау",
+    "en": "Programming"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-09-15",
+     "status": "Award",
+     "feedback": "Аккуратно и вовремя, так держать."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2026-09-15"
+  },
+  {
+   "id": "PRG-06",
+   "title": "Timing in JavaScript",
+   "skill": {
+    "id": "prog",
+    "ru": "Программирование",
+    "kk": "Бағдарламалау",
+    "en": "Programming"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "PRG-07",
+   "title": "p5.js Library",
+   "skill": {
+    "id": "prog",
+    "ru": "Программирование",
+    "kk": "Бағдарламалау",
+    "en": "Programming"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "PRG-08",
+   "title": "Matrix.js",
+   "skill": {
+    "id": "prog",
+    "ru": "Программирование",
+    "kk": "Бағдарламалау",
+    "en": "Programming"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "PRG-09",
+   "title": "Basics of HTML & CSS",
+   "skill": {
+    "id": "prog",
+    "ru": "Программирование",
+    "kk": "Бағдарламалау",
+    "en": "Programming"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "PRG-10",
+   "title": "Error Types",
+   "skill": {
+    "id": "prog",
+    "ru": "Программирование",
+    "kk": "Бағдарламалау",
+    "en": "Programming"
+   },
+   "branch": "Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "PRG-11",
+   "title": "Event-driven Programming",
+   "skill": {
+    "id": "prog",
+    "ru": "Программирование",
+    "kk": "Бағдарламалау",
+    "en": "Programming"
+   },
+   "branch": "Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "PRG-12",
+   "title": "Flowcharts & Algorithms",
+   "skill": {
+    "id": "prog",
+    "ru": "Программирование",
+    "kk": "Бағдарламалау",
+    "en": "Programming"
+   },
+   "branch": "Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "PRG-13",
+   "title": "Javascript + DOM",
+   "skill": {
+    "id": "prog",
+    "ru": "Программирование",
+    "kk": "Бағдарламалау",
+    "en": "Programming"
+   },
+   "branch": "Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "PRG-14",
+   "title": "Image Editor",
+   "skill": {
+    "id": "prog",
+    "ru": "Программирование",
+    "kk": "Бағдарламалау",
+    "en": "Programming"
+   },
+   "branch": "Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "PRG-15",
+   "title": "Construct a Brush",
+   "skill": {
+    "id": "prog",
+    "ru": "Программирование",
+    "kk": "Бағдарламалау",
+    "en": "Programming"
+   },
+   "branch": "Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "GAME-01",
+   "title": "Platform Games",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "Orientation",
+   "requiredForLevel": null,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2025-03-20",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2025-03-20"
+  },
+  {
+   "id": "GAME-02",
+   "title": "Level Design: Prototype",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-09-17",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2026-09-17"
+  },
+  {
+   "id": "GAME-03",
+   "title": "Mood in Games",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-08-23",
+     "status": "Award",
+     "feedback": "Хорошая работа, засчитано."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2026-08-23"
+  },
+  {
+   "id": "GAME-04",
+   "title": "Lighting for Games",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-08-23",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2026-08-23"
+  },
+  {
+   "id": "GAME-05",
+   "title": "Game Engines",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "GAME-06",
+   "title": "Textures",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "GAME-07",
+   "title": "Revamping Monopoly",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "After Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "GAME-08",
+   "title": "Lore in Game",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "After Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "GAME-09",
+   "title": "AI Art for Games",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "After Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "GAME-10",
+   "title": "Stats & Triggers",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "GAME-11",
+   "title": "Video Game Stories",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "GAME-12",
+   "title": "Dialog in Games",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "GAME-13",
+   "title": "QTE",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "WEB-01",
+   "title": "What is HTML?",
+   "skill": {
+    "id": "web",
+    "ru": "Веб-разработка",
+    "kk": "Веб-әзірлеу",
+    "en": "Web Development"
+   },
+   "branch": "Orientation",
+   "requiredForLevel": null,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2025-03-20",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2025-03-20"
+  },
+  {
+   "id": "WEB-02",
+   "title": "HTML - The Foundation of the Web",
+   "skill": {
+    "id": "web",
+    "ru": "Веб-разработка",
+    "kk": "Веб-әзірлеу",
+    "en": "Web Development"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "WEB-03",
+   "title": "CSS - Giving the Web Some Style",
+   "skill": {
+    "id": "web",
+    "ru": "Веб-разработка",
+    "kk": "Веб-әзірлеу",
+    "en": "Web Development"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "WEB-04",
+   "title": "Working with HTML Elements: Part 1",
+   "skill": {
+    "id": "web",
+    "ru": "Веб-разработка",
+    "kk": "Веб-әзірлеу",
+    "en": "Web Development"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "WEB-05",
+   "title": "Working with HTML Elements: Part 2",
+   "skill": {
+    "id": "web",
+    "ru": "Веб-разработка",
+    "kk": "Веб-әзірлеу",
+    "en": "Web Development"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "WEB-06",
+   "title": "Responsive Web Design and Bootstrap",
+   "skill": {
+    "id": "web",
+    "ru": "Веб-разработка",
+    "kk": "Веб-әзірлеу",
+    "en": "Web Development"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  }
+ ],
+ "onboarding": null,
+ "attendance": {
+  "overall": {
+   "present": 12,
+   "late": 0,
+   "absent": 2,
+   "excused": 0,
+   "attended": 12,
+   "counted": 14,
+   "percent": 86
+  },
+  "months": [
+   {
+    "month": "2026-11",
+    "stats": {
+     "present": 6,
+     "late": 0,
+     "absent": 2,
+     "excused": 0,
+     "attended": 6,
+     "counted": 8,
+     "percent": 75
+    }
+   },
+   {
+    "month": "2026-12",
+    "stats": {
+     "present": 6,
+     "late": 0,
+     "absent": 0,
+     "excused": 0,
+     "attended": 6,
+     "counted": 6,
+     "percent": 100
+    }
+   }
+  ],
+  "records": [
+   {
+    "date": "2026-11-03",
+    "mode": "workshop",
+    "workshopTitle": "Game Development Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-06",
+    "mode": "workshop",
+    "workshopTitle": "Game Development Level 1",
+    "status": "absent"
+   },
+   {
+    "date": "2026-11-10",
+    "mode": "workshop",
+    "workshopTitle": "Game Development Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-13",
+    "mode": "workshop",
+    "workshopTitle": "Game Development Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-17",
+    "mode": "workshop",
+    "workshopTitle": "Game Development Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-20",
+    "mode": "workshop",
+    "workshopTitle": "Game Development Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-24",
+    "mode": "workshop",
+    "workshopTitle": "Game Development Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-27",
+    "mode": "workshop",
+    "workshopTitle": "Game Development Level 1",
+    "status": "absent"
+   },
+   {
+    "date": "2026-12-01",
+    "mode": "workshop",
+    "workshopTitle": "Programming Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-12-04",
+    "mode": "workshop",
+    "workshopTitle": "Programming Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-12-08",
+    "mode": "workshop",
+    "workshopTitle": "Programming Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-12-11",
+    "mode": "workshop",
+    "workshopTitle": "Programming Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-12-15",
+    "mode": "workshop",
+    "workshopTitle": "Programming Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-12-18",
+    "mode": "workshop",
+    "workshopTitle": "Programming Level 1",
+    "status": "present"
+   }
+  ]
+ },
+ "freeze": {
+  "status": "Active",
+  "atRisk": false,
+  "reason": null,
+  "window": {
+   "from": "2026-12-08",
+   "to": "2026-12-21"
+  },
+  "windowRecords": [
+   {
+    "date": "2026-12-08",
+    "mode": "workshop",
+    "workshopTitle": "Programming Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-12-11",
+    "mode": "workshop",
+    "workshopTitle": "Programming Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-12-15",
+    "mode": "workshop",
+    "workshopTitle": "Programming Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-12-18",
+    "mode": "workshop",
+    "workshopTitle": "Programming Level 1",
+    "status": "present"
+   }
+  ],
+  "visitsInWindow": 4,
+  "lastVisit": "2026-12-18",
+  "safeUntil": "2027-01-01"
+ },
+ "sessions": [
+  {
+   "date": "2026-11-03",
+   "weekday": 2,
+   "start": "14:30",
+   "end": "16:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Game Development Level 1",
+   "leader": "Камила Исаева",
+   "room": "4",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-06",
+   "weekday": 5,
+   "start": "14:30",
+   "end": "16:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Game Development Level 1",
+   "leader": "Камила Исаева",
+   "room": "4",
+   "floor": 3,
+   "mark": "absent"
+  },
+  {
+   "date": "2026-11-10",
+   "weekday": 2,
+   "start": "14:30",
+   "end": "16:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Game Development Level 1",
+   "leader": "Камила Исаева",
+   "room": "4",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-13",
+   "weekday": 5,
+   "start": "14:30",
+   "end": "16:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Game Development Level 1",
+   "leader": "Камила Исаева",
+   "room": "4",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-17",
+   "weekday": 2,
+   "start": "14:30",
+   "end": "16:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Game Development Level 1",
+   "leader": "Камила Исаева",
+   "room": "4",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-20",
+   "weekday": 5,
+   "start": "14:30",
+   "end": "16:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Game Development Level 1",
+   "leader": "Камила Исаева",
+   "room": "4",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-24",
+   "weekday": 2,
+   "start": "14:30",
+   "end": "16:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Game Development Level 1",
+   "leader": "Камила Исаева",
+   "room": "4",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-27",
+   "weekday": 5,
+   "start": "14:30",
+   "end": "16:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Game Development Level 1",
+   "leader": "Камила Исаева",
+   "room": "4",
+   "floor": 3,
+   "mark": "absent"
+  },
+  {
+   "date": "2026-12-01",
+   "weekday": 2,
+   "start": "14:30",
+   "end": "16:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Programming Level 1",
+   "leader": "Арман Жунусов",
+   "room": "9",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-12-04",
+   "weekday": 5,
+   "start": "14:30",
+   "end": "16:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Programming Level 1",
+   "leader": "Арман Жунусов",
+   "room": "9",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-12-08",
+   "weekday": 2,
+   "start": "14:30",
+   "end": "16:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Programming Level 1",
+   "leader": "Арман Жунусов",
+   "room": "9",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-12-11",
+   "weekday": 5,
+   "start": "14:30",
+   "end": "16:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Programming Level 1",
+   "leader": "Арман Жунусов",
+   "room": "9",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-12-15",
+   "weekday": 2,
+   "start": "14:30",
+   "end": "16:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Programming Level 1",
+   "leader": "Арман Жунусов",
+   "room": "9",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-12-18",
+   "weekday": 5,
+   "start": "14:30",
+   "end": "16:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Programming Level 1",
+   "leader": "Арман Жунусов",
+   "room": "9",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-12-22",
+   "weekday": 2,
+   "start": "14:30",
+   "end": "16:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Programming Level 1",
+   "leader": "Арман Жунусов",
+   "room": "9",
+   "floor": 3,
+   "mark": null
+  },
+  {
+   "date": "2026-12-25",
+   "weekday": 5,
+   "start": "14:30",
+   "end": "16:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Programming Level 1",
+   "leader": "Арман Жунусов",
+   "room": "9",
+   "floor": 3,
+   "mark": null
+  },
+  {
+   "date": "2026-12-29",
+   "weekday": 2,
+   "start": "14:30",
+   "end": "16:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "regular",
+   "confirmed": false,
+   "room": null,
+   "floor": null
+  },
+  {
+   "date": "2027-01-01",
+   "weekday": 5,
+   "start": "14:30",
+   "end": "16:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "regular",
+   "confirmed": false,
+   "room": null,
+   "floor": null
+  },
+  {
+   "date": "2027-01-05",
+   "weekday": 2,
+   "start": "14:30",
+   "end": "16:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "regular",
+   "confirmed": false,
+   "room": null,
+   "floor": null
+  },
+  {
+   "date": "2027-01-08",
+   "weekday": 5,
+   "start": "14:30",
+   "end": "16:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "regular",
+   "confirmed": false,
+   "room": null,
+   "floor": null
+  },
+  {
+   "date": "2027-01-12",
+   "weekday": 2,
+   "start": "14:30",
+   "end": "16:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Generative AI Level 1",
+   "leader": "Тимур Сагиев",
+   "room": "10",
+   "floor": 3,
+   "mark": null
+  },
+  {
+   "date": "2027-01-15",
+   "weekday": 5,
+   "start": "14:30",
+   "end": "16:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Generative AI Level 1",
+   "leader": "Тимур Сагиев",
+   "room": "10",
+   "floor": 3,
+   "mark": null
+  },
+  {
+   "date": "2027-01-19",
+   "weekday": 2,
+   "start": "14:30",
+   "end": "16:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Generative AI Level 1",
+   "leader": "Тимур Сагиев",
+   "room": "10",
+   "floor": 3,
+   "mark": null
+  },
+  {
+   "date": "2027-01-22",
+   "weekday": 5,
+   "start": "14:30",
+   "end": "16:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Generative AI Level 1",
+   "leader": "Тимур Сагиев",
+   "room": "10",
+   "floor": 3,
+   "mark": null
+  },
+  {
+   "date": "2027-01-26",
+   "weekday": 2,
+   "start": "14:30",
+   "end": "16:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Generative AI Level 1",
+   "leader": "Тимур Сагиев",
+   "room": "10",
+   "floor": 3,
+   "mark": null
+  },
+  {
+   "date": "2027-01-29",
+   "weekday": 5,
+   "start": "14:30",
+   "end": "16:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Generative AI Level 1",
+   "leader": "Тимур Сагиев",
+   "room": "10",
+   "floor": 3,
+   "mark": null
+  },
+  {
+   "date": "2027-02-02",
+   "weekday": 2,
+   "start": "14:30",
+   "end": "16:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Generative AI Level 1",
+   "leader": "Тимур Сагиев",
+   "room": "10",
+   "floor": 3,
+   "mark": null
+  },
+  {
+   "date": "2027-02-05",
+   "weekday": 5,
+   "start": "14:30",
+   "end": "16:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Generative AI Level 1",
+   "leader": "Тимур Сагиев",
+   "room": "10",
+   "floor": 3,
+   "mark": null
+  }
+ ],
+ "nextSession": {
+  "date": "2026-12-22",
+  "weekday": 2,
+  "start": "14:30",
+  "end": "16:30",
+  "kind": "workshop",
+  "confirmed": true,
+  "title": "Programming Level 1",
+  "leader": "Арман Жунусов",
+  "room": "9",
+  "floor": 3,
+  "mark": null
+ },
+ "weeks": [
+  {
+   "from": "2026-12-21",
+   "to": "2026-12-27",
+   "attended": 0,
+   "counted": 0,
+   "awards": []
+  },
+  {
+   "from": "2026-12-14",
+   "to": "2026-12-20",
+   "attended": 2,
+   "counted": 2,
+   "awards": []
+  },
+  {
+   "from": "2026-12-07",
+   "to": "2026-12-13",
+   "attended": 2,
+   "counted": 2,
+   "awards": []
+  },
+  {
+   "from": "2026-11-30",
+   "to": "2026-12-06",
+   "attended": 2,
+   "counted": 2,
+   "awards": []
+  },
+  {
+   "from": "2026-11-23",
+   "to": "2026-11-29",
+   "attended": 1,
+   "counted": 2,
+   "awards": [
+    {
+     "id": "GENAI-02",
+     "title": "Prompting Basics"
+    }
+   ]
+  },
+  {
+   "from": "2026-11-16",
+   "to": "2026-11-22",
+   "attended": 2,
+   "counted": 2,
+   "awards": [
+    {
+     "id": "GENAI-03",
+     "title": "Image Generation"
+    }
+   ]
+  },
+  {
+   "from": "2026-11-09",
+   "to": "2026-11-15",
+   "attended": 2,
+   "counted": 2,
+   "awards": []
+  },
+  {
+   "from": "2026-11-02",
+   "to": "2026-11-08",
+   "attended": 1,
+   "counted": 2,
+   "awards": []
+  }
+ ],
+ "friends": [
+  {
+   "ref": "b7bb4e061a5f",
+   "firstName": "Аяла",
+   "lastName": "Жумабаева",
+   "since": "2026-09-19",
+   "meet": null
+  },
+  {
+   "ref": "12664f4b8a74",
+   "firstName": "Дильназ",
+   "lastName": "Кенжебаева",
+   "since": "2026-09-12",
+   "meet": null
+  },
+  {
+   "ref": "9dae70b2de6a",
+   "firstName": "Жасмин",
+   "lastName": "Утебаева",
+   "since": "2026-10-19",
+   "meet": null
+  },
+  {
+   "ref": "8e13cde559ce",
+   "firstName": "Милана",
+   "lastName": "Рахимова",
+   "since": "2026-11-14",
+   "meet": null
+  },
+  {
+   "ref": "2c66f0cf5e32",
+   "firstName": "Сабина",
+   "lastName": "Есенова",
+   "since": "2026-12-11",
+   "meet": null
+  }
+ ],
+ "requests": [
+  {
+   "ref": "dbc113c111e1",
+   "firstName": "Айым",
+   "lastName": "Жумабаева",
+   "since": "2026-12-02",
+   "direction": "outgoing",
+   "hidden": false
+  },
+  {
+   "ref": "e7e91eba1df3",
+   "firstName": "Бекзат",
+   "lastName": "Шарипов",
+   "since": "2026-12-14",
+   "direction": "incoming",
+   "hidden": false
+  }
+ ]
+}

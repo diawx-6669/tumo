@@ -1,0 +1,1927 @@
+{
+ "asOf": "2026-12-22",
+ "learner": {
+  "id": "TA-2005",
+  "firstName": "Темирлан",
+  "lastName": "Сериков",
+  "age": 15,
+  "stage": "self-learning",
+  "status": "Active",
+  "skills": [
+   {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   {
+    "id": "genai",
+    "ru": "Генеративный ИИ",
+    "kk": "Генеративті ЖИ",
+    "en": "Generative AI"
+   }
+  ],
+  "coach": "Дана Телжан",
+  "pair": {
+   "days": [
+    2,
+    5
+   ],
+   "start": "10:30",
+   "end": "12:30"
+  },
+  "joinedDate": "2025-06-21",
+  "coachSince": "2025-06-21"
+ },
+ "nextAction": {
+  "code": "AT_RISK",
+  "target": {
+   "screen": "attendance",
+   "focus": "risk"
+  },
+  "from": "2026-12-08",
+  "to": "2026-12-21",
+  "missed": [
+   "2026-12-08",
+   "2026-12-11",
+   "2026-12-15",
+   "2026-12-18"
+  ],
+  "coach": "Дана Телжан"
+ },
+ "actions": [
+  {
+   "code": "AT_RISK",
+   "target": {
+    "screen": "attendance",
+    "focus": "risk"
+   },
+   "from": "2026-12-08",
+   "to": "2026-12-21",
+   "missed": [
+    "2026-12-08",
+    "2026-12-11",
+    "2026-12-15",
+    "2026-12-18"
+   ],
+   "coach": "Дана Телжан"
+  },
+  {
+   "code": "READY",
+   "target": {
+    "screen": "map",
+    "roomId": "4"
+   },
+   "workshopTitle": "Game Development Level 1",
+   "date": "2027-01-12",
+   "start": "10:30",
+   "room": "4",
+   "floor": 3,
+   "total": 3
+  }
+ ],
+ "current": null,
+ "next": {
+  "id": "W25",
+  "title": "Game Development Level 1",
+  "skill": {
+   "id": "game",
+   "ru": "Разработка игр",
+   "kk": "Ойын әзірлеу",
+   "en": "Game Development"
+  },
+  "level": 1,
+  "cycle": "Январь",
+  "leader": "Камила Исаева",
+  "room": "4",
+  "floor": 3,
+  "days": [
+   2,
+   5
+  ],
+  "start": "10:30",
+  "end": "12:30",
+  "startDate": "2027-01-11",
+  "endDate": "2027-02-06",
+  "firstSession": "2027-01-12",
+  "sessions": 8,
+  "status": "Subscribed",
+  "requirements": [
+   {
+    "id": "GAME-02",
+    "title": "Level Design: Prototype",
+    "skill": {
+     "id": "game",
+     "ru": "Разработка игр",
+     "kk": "Ойын әзірлеу",
+     "en": "Game Development"
+    },
+    "branch": "Level I",
+    "requiredForLevel": 1,
+    "state": "done",
+    "attempts": [
+     {
+      "n": 1,
+      "date": "2026-11-09",
+      "status": "Award",
+      "feedback": "Аккуратно и вовремя, так держать."
+     }
+    ],
+    "rejects": 0,
+    "awardedOn": "2026-11-09"
+   },
+   {
+    "id": "GAME-03",
+    "title": "Mood in Games",
+    "skill": {
+     "id": "game",
+     "ru": "Разработка игр",
+     "kk": "Ойын әзірлеу",
+     "en": "Game Development"
+    },
+    "branch": "Level I",
+    "requiredForLevel": 1,
+    "state": "done",
+    "attempts": [
+     {
+      "n": 1,
+      "date": "2026-11-03",
+      "status": "Reject",
+      "feedback": "Персонаж проходит сквозь стены: добавь Collider на стены и Rigidbody на персонажа."
+     },
+     {
+      "n": 2,
+      "date": "2026-11-10",
+      "status": "Award",
+      "feedback": "Отлично, всё по заданию."
+     }
+    ],
+    "rejects": 1,
+    "awardedOn": "2026-11-10"
+   },
+   {
+    "id": "GAME-04",
+    "title": "Lighting for Games",
+    "skill": {
+     "id": "game",
+     "ru": "Разработка игр",
+     "kk": "Ойын әзірлеу",
+     "en": "Game Development"
+    },
+    "branch": "Level I",
+    "requiredForLevel": 1,
+    "state": "done",
+    "attempts": [
+     {
+      "n": 1,
+      "date": "2026-11-16",
+      "status": "Award",
+      "feedback": "Отлично, всё по заданию."
+     }
+    ],
+    "rejects": 0,
+    "awardedOn": "2026-11-16"
+   }
+  ],
+  "doneCount": 3,
+  "totalCount": 3
+ },
+ "options": [
+  {
+   "id": "W31",
+   "title": "Digital Music Level 1",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "level": 1,
+   "cycle": "Январь",
+   "leader": "Алина Петренко",
+   "room": "8",
+   "floor": 3,
+   "days": [
+    1,
+    4
+   ],
+   "start": "10:30",
+   "end": "12:30",
+   "startDate": "2027-01-11",
+   "endDate": "2027-02-06",
+   "firstSession": "2027-01-11",
+   "sessions": 8,
+   "missing": [],
+   "totalCount": 3,
+   "doneCount": 3,
+   "sameSlot": false
+  },
+  {
+   "id": "W27",
+   "title": "Filmmaking Level 2",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "level": 2,
+   "cycle": "Январь",
+   "leader": "Ильяс Оспанов",
+   "room": "7",
+   "floor": 3,
+   "days": [
+    1,
+    4
+   ],
+   "start": "16:30",
+   "end": "18:30",
+   "startDate": "2027-01-11",
+   "endDate": "2027-02-06",
+   "firstSession": "2027-01-11",
+   "sessions": 8,
+   "missing": [
+    {
+     "id": "FILM-13",
+     "title": "Shots and Composition",
+     "state": "todo"
+    },
+    {
+     "id": "FILM-14",
+     "title": "Script to Screen",
+     "state": "todo"
+    },
+    {
+     "id": "FILM-15",
+     "title": "Color in Film",
+     "state": "todo"
+    }
+   ],
+   "totalCount": 3,
+   "doneCount": 0,
+   "sameSlot": false
+  },
+  {
+   "id": "W23",
+   "title": "Generative AI Level 1",
+   "skill": {
+    "id": "genai",
+    "ru": "Генеративный ИИ",
+    "kk": "Генеративті ЖИ",
+    "en": "Generative AI"
+   },
+   "level": 1,
+   "cycle": "Январь",
+   "leader": "Тимур Сагиев",
+   "room": "10",
+   "floor": 3,
+   "days": [
+    2,
+    5
+   ],
+   "start": "14:30",
+   "end": "16:30",
+   "startDate": "2027-01-11",
+   "endDate": "2027-02-06",
+   "firstSession": "2027-01-12",
+   "sessions": 8,
+   "missing": [
+    {
+     "id": "GENAI-02",
+     "title": "Prompting Basics",
+     "state": "todo"
+    },
+    {
+     "id": "GENAI-03",
+     "title": "Image Generation",
+     "state": "todo"
+    },
+    {
+     "id": "GENAI-04",
+     "title": "AI Ethics and Copyright",
+     "state": "todo"
+    }
+   ],
+   "totalCount": 3,
+   "doneCount": 0,
+   "sameSlot": false
+  }
+ ],
+ "history": [
+  {
+   "id": "W25",
+   "title": "Game Development Level 1",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "level": 1,
+   "cycle": "Январь",
+   "leader": "Камила Исаева",
+   "room": "4",
+   "floor": 3,
+   "days": [
+    2,
+    5
+   ],
+   "start": "10:30",
+   "end": "12:30",
+   "startDate": "2027-01-11",
+   "endDate": "2027-02-06",
+   "firstSession": "2027-01-12",
+   "sessions": 8,
+   "status": "Subscribed"
+  },
+  {
+   "id": "W05",
+   "title": "Filmmaking Level 1",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "level": 1,
+   "cycle": "Ноябрь",
+   "leader": "Ильяс Оспанов",
+   "room": "7",
+   "floor": 3,
+   "days": [
+    2,
+    5
+   ],
+   "start": "10:30",
+   "end": "12:30",
+   "startDate": "2026-11-02",
+   "endDate": "2026-11-28",
+   "firstSession": "2026-11-03",
+   "sessions": 8,
+   "status": "Complete"
+  }
+ ],
+ "completedCount": 1,
+ "activities": [
+  {
+   "id": "GENAI-01",
+   "title": "What is Generative AI?",
+   "skill": {
+    "id": "genai",
+    "ru": "Генеративный ИИ",
+    "kk": "Генеративті ЖИ",
+    "en": "Generative AI"
+   },
+   "branch": "Orientation",
+   "requiredForLevel": null,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2025-07-05",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2025-07-05"
+  },
+  {
+   "id": "GENAI-02",
+   "title": "Prompting Basics",
+   "skill": {
+    "id": "genai",
+    "ru": "Генеративный ИИ",
+    "kk": "Генеративті ЖИ",
+    "en": "Generative AI"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "GENAI-03",
+   "title": "Image Generation",
+   "skill": {
+    "id": "genai",
+    "ru": "Генеративный ИИ",
+    "kk": "Генеративті ЖИ",
+    "en": "Generative AI"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "GENAI-04",
+   "title": "AI Ethics and Copyright",
+   "skill": {
+    "id": "genai",
+    "ru": "Генеративный ИИ",
+    "kk": "Генеративті ЖИ",
+    "en": "Generative AI"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "GENAI-05",
+   "title": "Build a Chatbot",
+   "skill": {
+    "id": "genai",
+    "ru": "Генеративный ИИ",
+    "kk": "Генеративті ЖИ",
+    "en": "Generative AI"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "GENAI-06",
+   "title": "AI Mini Project",
+   "skill": {
+    "id": "genai",
+    "ru": "Генеративный ИИ",
+    "kk": "Генеративті ЖИ",
+    "en": "Generative AI"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "GAME-01",
+   "title": "Platform Games",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "Orientation",
+   "requiredForLevel": null,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2025-07-05",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2025-07-05"
+  },
+  {
+   "id": "GAME-02",
+   "title": "Level Design: Prototype",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-11-09",
+     "status": "Award",
+     "feedback": "Аккуратно и вовремя, так держать."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2026-11-09"
+  },
+  {
+   "id": "GAME-03",
+   "title": "Mood in Games",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-11-03",
+     "status": "Reject",
+     "feedback": "Персонаж проходит сквозь стены: добавь Collider на стены и Rigidbody на персонажа."
+    },
+    {
+     "n": 2,
+     "date": "2026-11-10",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 1,
+   "awardedOn": "2026-11-10"
+  },
+  {
+   "id": "GAME-04",
+   "title": "Lighting for Games",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-11-16",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2026-11-16"
+  },
+  {
+   "id": "GAME-05",
+   "title": "Game Engines",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "GAME-06",
+   "title": "Textures",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "GAME-07",
+   "title": "Revamping Monopoly",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "After Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "GAME-08",
+   "title": "Lore in Game",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "After Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "GAME-09",
+   "title": "AI Art for Games",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "After Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "GAME-10",
+   "title": "Stats & Triggers",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "GAME-11",
+   "title": "Video Game Stories",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "GAME-12",
+   "title": "Dialog in Games",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "GAME-13",
+   "title": "QTE",
+   "skill": {
+    "id": "game",
+    "ru": "Разработка игр",
+    "kk": "Ойын әзірлеу",
+    "en": "Game Development"
+   },
+   "branch": "Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-01",
+   "title": "Movie Magic",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Orientation",
+   "requiredForLevel": null,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2025-07-05",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2025-07-05"
+  },
+  {
+   "id": "FILM-02",
+   "title": "Movie Genres",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-08-20",
+     "status": "Award",
+     "feedback": "Аккуратно и вовремя, так держать."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2026-08-20"
+  },
+  {
+   "id": "FILM-03",
+   "title": "Staging, Blocking, Camera",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-10-15",
+     "status": "Reject",
+     "feedback": "В ролике нет звука. Добавь фоновую музыку и выровняй громкость голоса."
+    },
+    {
+     "n": 2,
+     "date": "2026-10-22",
+     "status": "Award",
+     "feedback": "Аккуратно и вовремя, так держать."
+    }
+   ],
+   "rejects": 1,
+   "awardedOn": "2026-10-22"
+  },
+  {
+   "id": "FILM-04",
+   "title": "Storytelling through Storyboards",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-09-18",
+     "status": "Award",
+     "feedback": "Аккуратно и вовремя, так держать."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2026-09-18"
+  },
+  {
+   "id": "FILM-05",
+   "title": "Elements of Film",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-06",
+   "title": "Editing for Film",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-07",
+   "title": "One More Shot",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-08",
+   "title": "Think. Create.",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-09",
+   "title": "Sound & Music",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-10",
+   "title": "Mockumentary",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "After Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-11",
+   "title": "Responsible Reportage",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "After Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-12",
+   "title": "Climate Fiction",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "After Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-13",
+   "title": "Shots and Composition",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-14",
+   "title": "Script to Screen",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-15",
+   "title": "Color in Film",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "FILM-16",
+   "title": "Construct a Shot",
+   "skill": {
+    "id": "film",
+    "ru": "Кинопроизводство",
+    "kk": "Кино өндірісі",
+    "en": "Filmmaking"
+   },
+   "branch": "Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-01",
+   "title": "Express Your Musicality",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Orientation",
+   "requiredForLevel": null,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2025-07-05",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2025-07-05"
+  },
+  {
+   "id": "MUS-02",
+   "title": "Elements of Music",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-10-12",
+     "status": "Award",
+     "feedback": "Аккуратно и вовремя, так держать."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2026-10-12"
+  },
+  {
+   "id": "MUS-03",
+   "title": "Song Structure",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-10-03",
+     "status": "Reject",
+     "feedback": "Бит из одного повторяющегося такта. Добавь вариацию хай-хэта каждые 4 такта."
+    },
+    {
+     "n": 2,
+     "date": "2026-10-10",
+     "status": "Award",
+     "feedback": "Отлично, всё по заданию."
+    }
+   ],
+   "rejects": 1,
+   "awardedOn": "2026-10-10"
+  },
+  {
+   "id": "MUS-04",
+   "title": "Time Signature",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Level I",
+   "requiredForLevel": 1,
+   "state": "done",
+   "attempts": [
+    {
+     "n": 1,
+     "date": "2026-08-25",
+     "status": "Award",
+     "feedback": "Хорошая работа, засчитано."
+    }
+   ],
+   "rejects": 0,
+   "awardedOn": "2026-08-25"
+  },
+  {
+   "id": "MUS-05",
+   "title": "Make Mine Music",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-06",
+   "title": "Noise vs Music",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "After Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-07",
+   "title": "AI Music for Games",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "After Level I Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-08",
+   "title": "Music Genres",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-09",
+   "title": "Consonance & Dissonance",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-10",
+   "title": "Notes, Scales, Chords",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Level II",
+   "requiredForLevel": 2,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-11",
+   "title": "Art of Sampling",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-12",
+   "title": "Mix Balance",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "After Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-13",
+   "title": "Secrets of Sound Engineers",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "After Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-14",
+   "title": "Lyrics of a Song",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "After Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  },
+  {
+   "id": "MUS-15",
+   "title": "Construct a Master",
+   "skill": {
+    "id": "music",
+    "ru": "Цифровая музыка",
+    "kk": "Цифрлық музыка",
+    "en": "Digital Music"
+   },
+   "branch": "After Level II Bonus",
+   "requiredForLevel": null,
+   "state": "todo",
+   "attempts": [],
+   "rejects": 0,
+   "awardedOn": null
+  }
+ ],
+ "onboarding": null,
+ "attendance": {
+  "overall": {
+   "present": 9,
+   "late": 1,
+   "absent": 4,
+   "excused": 0,
+   "attended": 10,
+   "counted": 14,
+   "percent": 71
+  },
+  "months": [
+   {
+    "month": "2026-11",
+    "stats": {
+     "present": 7,
+     "late": 1,
+     "absent": 0,
+     "excused": 0,
+     "attended": 8,
+     "counted": 8,
+     "percent": 100
+    }
+   },
+   {
+    "month": "2026-12",
+    "stats": {
+     "present": 2,
+     "late": 0,
+     "absent": 4,
+     "excused": 0,
+     "attended": 2,
+     "counted": 6,
+     "percent": 33
+    }
+   }
+  ],
+  "records": [
+   {
+    "date": "2026-11-03",
+    "mode": "workshop",
+    "workshopTitle": "Filmmaking Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-06",
+    "mode": "workshop",
+    "workshopTitle": "Filmmaking Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-10",
+    "mode": "workshop",
+    "workshopTitle": "Filmmaking Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-13",
+    "mode": "workshop",
+    "workshopTitle": "Filmmaking Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-17",
+    "mode": "workshop",
+    "workshopTitle": "Filmmaking Level 1",
+    "status": "late"
+   },
+   {
+    "date": "2026-11-20",
+    "mode": "workshop",
+    "workshopTitle": "Filmmaking Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-24",
+    "mode": "workshop",
+    "workshopTitle": "Filmmaking Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-11-27",
+    "mode": "workshop",
+    "workshopTitle": "Filmmaking Level 1",
+    "status": "present"
+   },
+   {
+    "date": "2026-12-01",
+    "mode": "self-learning",
+    "workshopTitle": null,
+    "status": "present"
+   },
+   {
+    "date": "2026-12-04",
+    "mode": "self-learning",
+    "workshopTitle": null,
+    "status": "present"
+   },
+   {
+    "date": "2026-12-08",
+    "mode": "self-learning",
+    "workshopTitle": null,
+    "status": "absent"
+   },
+   {
+    "date": "2026-12-11",
+    "mode": "self-learning",
+    "workshopTitle": null,
+    "status": "absent"
+   },
+   {
+    "date": "2026-12-15",
+    "mode": "self-learning",
+    "workshopTitle": null,
+    "status": "absent"
+   },
+   {
+    "date": "2026-12-18",
+    "mode": "self-learning",
+    "workshopTitle": null,
+    "status": "absent"
+   }
+  ]
+ },
+ "freeze": {
+  "status": "Active",
+  "atRisk": true,
+  "reason": "no-visits",
+  "window": {
+   "from": "2026-12-08",
+   "to": "2026-12-21"
+  },
+  "windowRecords": [
+   {
+    "date": "2026-12-08",
+    "mode": "self-learning",
+    "workshopTitle": null,
+    "status": "absent"
+   },
+   {
+    "date": "2026-12-11",
+    "mode": "self-learning",
+    "workshopTitle": null,
+    "status": "absent"
+   },
+   {
+    "date": "2026-12-15",
+    "mode": "self-learning",
+    "workshopTitle": null,
+    "status": "absent"
+   },
+   {
+    "date": "2026-12-18",
+    "mode": "self-learning",
+    "workshopTitle": null,
+    "status": "absent"
+   }
+  ],
+  "visitsInWindow": 0,
+  "lastVisit": "2026-12-04",
+  "safeUntil": null
+ },
+ "sessions": [
+  {
+   "date": "2026-11-03",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Filmmaking Level 1",
+   "leader": "Ильяс Оспанов",
+   "room": "7",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-06",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Filmmaking Level 1",
+   "leader": "Ильяс Оспанов",
+   "room": "7",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-10",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Filmmaking Level 1",
+   "leader": "Ильяс Оспанов",
+   "room": "7",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-13",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Filmmaking Level 1",
+   "leader": "Ильяс Оспанов",
+   "room": "7",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-17",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Filmmaking Level 1",
+   "leader": "Ильяс Оспанов",
+   "room": "7",
+   "floor": 3,
+   "mark": "late"
+  },
+  {
+   "date": "2026-11-20",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Filmmaking Level 1",
+   "leader": "Ильяс Оспанов",
+   "room": "7",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-24",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Filmmaking Level 1",
+   "leader": "Ильяс Оспанов",
+   "room": "7",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-11-27",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Filmmaking Level 1",
+   "leader": "Ильяс Оспанов",
+   "room": "7",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-12-01",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "self-learning",
+   "confirmed": true,
+   "title": null,
+   "leader": null,
+   "room": "SL",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-12-04",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "self-learning",
+   "confirmed": true,
+   "title": null,
+   "leader": null,
+   "room": "SL",
+   "floor": 3,
+   "mark": "present"
+  },
+  {
+   "date": "2026-12-08",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "self-learning",
+   "confirmed": true,
+   "title": null,
+   "leader": null,
+   "room": "SL",
+   "floor": 3,
+   "mark": "absent"
+  },
+  {
+   "date": "2026-12-11",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "self-learning",
+   "confirmed": true,
+   "title": null,
+   "leader": null,
+   "room": "SL",
+   "floor": 3,
+   "mark": "absent"
+  },
+  {
+   "date": "2026-12-15",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "self-learning",
+   "confirmed": true,
+   "title": null,
+   "leader": null,
+   "room": "SL",
+   "floor": 3,
+   "mark": "absent"
+  },
+  {
+   "date": "2026-12-18",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "self-learning",
+   "confirmed": true,
+   "title": null,
+   "leader": null,
+   "room": "SL",
+   "floor": 3,
+   "mark": "absent"
+  },
+  {
+   "date": "2026-12-22",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "self-learning",
+   "confirmed": true,
+   "room": "SL",
+   "floor": 3
+  },
+  {
+   "date": "2026-12-25",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "self-learning",
+   "confirmed": true,
+   "room": "SL",
+   "floor": 3
+  },
+  {
+   "date": "2026-12-29",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "regular",
+   "confirmed": false,
+   "room": null,
+   "floor": null
+  },
+  {
+   "date": "2027-01-01",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "regular",
+   "confirmed": false,
+   "room": null,
+   "floor": null
+  },
+  {
+   "date": "2027-01-05",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "regular",
+   "confirmed": false,
+   "room": null,
+   "floor": null
+  },
+  {
+   "date": "2027-01-08",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "title": null,
+   "leader": null,
+   "mark": null,
+   "kind": "regular",
+   "confirmed": false,
+   "room": null,
+   "floor": null
+  },
+  {
+   "date": "2027-01-12",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Game Development Level 1",
+   "leader": "Камила Исаева",
+   "room": "4",
+   "floor": 3,
+   "mark": null
+  },
+  {
+   "date": "2027-01-15",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Game Development Level 1",
+   "leader": "Камила Исаева",
+   "room": "4",
+   "floor": 3,
+   "mark": null
+  },
+  {
+   "date": "2027-01-19",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Game Development Level 1",
+   "leader": "Камила Исаева",
+   "room": "4",
+   "floor": 3,
+   "mark": null
+  },
+  {
+   "date": "2027-01-22",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Game Development Level 1",
+   "leader": "Камила Исаева",
+   "room": "4",
+   "floor": 3,
+   "mark": null
+  },
+  {
+   "date": "2027-01-26",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Game Development Level 1",
+   "leader": "Камила Исаева",
+   "room": "4",
+   "floor": 3,
+   "mark": null
+  },
+  {
+   "date": "2027-01-29",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Game Development Level 1",
+   "leader": "Камила Исаева",
+   "room": "4",
+   "floor": 3,
+   "mark": null
+  },
+  {
+   "date": "2027-02-02",
+   "weekday": 2,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Game Development Level 1",
+   "leader": "Камила Исаева",
+   "room": "4",
+   "floor": 3,
+   "mark": null
+  },
+  {
+   "date": "2027-02-05",
+   "weekday": 5,
+   "start": "10:30",
+   "end": "12:30",
+   "kind": "workshop",
+   "confirmed": true,
+   "title": "Game Development Level 1",
+   "leader": "Камила Исаева",
+   "room": "4",
+   "floor": 3,
+   "mark": null
+  }
+ ],
+ "nextSession": {
+  "date": "2026-12-22",
+  "weekday": 2,
+  "start": "10:30",
+  "end": "12:30",
+  "title": null,
+  "leader": null,
+  "mark": null,
+  "kind": "self-learning",
+  "confirmed": true,
+  "room": "SL",
+  "floor": 3
+ },
+ "weeks": [
+  {
+   "from": "2026-12-21",
+   "to": "2026-12-27",
+   "attended": 0,
+   "counted": 0,
+   "awards": []
+  },
+  {
+   "from": "2026-12-14",
+   "to": "2026-12-20",
+   "attended": 0,
+   "counted": 2,
+   "awards": []
+  },
+  {
+   "from": "2026-12-07",
+   "to": "2026-12-13",
+   "attended": 0,
+   "counted": 2,
+   "awards": []
+  },
+  {
+   "from": "2026-11-30",
+   "to": "2026-12-06",
+   "attended": 2,
+   "counted": 2,
+   "awards": []
+  },
+  {
+   "from": "2026-11-23",
+   "to": "2026-11-29",
+   "attended": 2,
+   "counted": 2,
+   "awards": []
+  },
+  {
+   "from": "2026-11-16",
+   "to": "2026-11-22",
+   "attended": 2,
+   "counted": 2,
+   "awards": [
+    {
+     "id": "GAME-04",
+     "title": "Lighting for Games"
+    }
+   ]
+  },
+  {
+   "from": "2026-11-09",
+   "to": "2026-11-15",
+   "attended": 2,
+   "counted": 2,
+   "awards": [
+    {
+     "id": "GAME-02",
+     "title": "Level Design: Prototype"
+    },
+    {
+     "id": "GAME-03",
+     "title": "Mood in Games"
+    }
+   ]
+  },
+  {
+   "from": "2026-11-02",
+   "to": "2026-11-08",
+   "attended": 2,
+   "counted": 2,
+   "awards": []
+  }
+ ],
+ "friends": [
+  {
+   "ref": "4c103639e241",
+   "firstName": "Алина",
+   "lastName": "Тлеубаева",
+   "since": "2026-09-02",
+   "meet": null
+  },
+  {
+   "ref": "163afd74cd24",
+   "firstName": "Ерасыл",
+   "lastName": "Ибраев",
+   "since": "2026-11-06",
+   "meet": null
+  }
+ ],
+ "requests": [
+  {
+   "ref": "168391bae1e3",
+   "firstName": "Сабина",
+   "lastName": "Есенова",
+   "since": "2026-12-05",
+   "direction": "outgoing",
+   "hidden": false
+  }
+ ]
+}
