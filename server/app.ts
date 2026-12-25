@@ -394,7 +394,7 @@ export async function createApp(opts: AppOptions) {
     const pub = opts.publicDir;
     app.use('/assets', express.static(join(pub, 'assets'), { immutable: true, maxAge: '1y', index: false, fallthrough: false }));
     app.get(['/', '/family'], (_req, res) => { res.set('Cache-Control', 'no-cache').sendFile('index.html', { root: pub }); });
-    app.get(['/icon.svg', '/manifest.webmanifest'], (req, res) => { res.sendFile(req.path.slice(1), { root: pub }); });
+    app.get(['/icon.svg', '/apple-touch-icon.png', '/manifest.webmanifest'], (req, res) => { res.sendFile(req.path.slice(1), { root: pub }); });
   }
   app.use((_req, res) => { res.status(404).type('txt').send('404'); });
   app.use((_err: unknown, _req: Request, res: Response, _next: NextFunction) => { res.status(404).type('txt').send('404'); });

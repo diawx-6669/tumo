@@ -42,7 +42,7 @@
 .facts dd { font-weight: 600; }
 .ok-text { display: flex; align-items: center; gap: 6px; color: var(--ok); font-weight: 600; }
 .ok-text .icon { width: 17px; height: 17px; }
-.linkish { padding: 4px 0; border: 0; background: none; color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.linkish { min-height: 44px; margin-block: -8px; padding: 4px 8px; border: 0; background: none; color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 .details__btn { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 44px; padding: 6px 0; border: 0; background: none; font-weight: 700; text-align: left; }
 .details__btn > .icon, .btn .icon { transition: transform .18s var(--ease); }
 .details__btn[aria-expanded='true'] > .icon, .btn.is-open .icon { transform: rotate(180deg); }
