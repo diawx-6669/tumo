@@ -10,6 +10,7 @@ import { NextProfile } from '../next';
 import { pour } from '../show/motion';
 import { paint, readColor, saveColor, TUMO } from '../theme';
 import { SkillIcon, SkillTag } from './parts';
+import { TelegramCard } from '../telegram';
 
 const years = (d: string, asOf: string) => `${d.slice(0, 4)}` !== asOf.slice(0, 4) ? ` ${d.slice(0, 4)}` : '';
 
@@ -36,6 +37,7 @@ export function Profile() {
         <Security />
       </div>
       <NextProfile />
+      <TelegramCard />
       <Button icon="logout" onClick={logout}>{t('Выйти из аккаунта', 'Аккаунттан шығу')}</Button>
     </div>
   );

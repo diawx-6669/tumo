@@ -5,6 +5,7 @@ import type {
   ApiError, Center, Dashboard, ErrorCode, Me, ParentEntry, ParentFamily, SessionInfo, ShareCreated, ShareInfo, ShareSections, ShareState,
 } from '../shared/contracts';
 import { AS_OF, loadData } from './data';
+import { CATEGORIES, createBotGateway, isTarget } from './bot';
 import { buildDashboard, buildParentSummary, friendRef } from './domain';
 import { buildCalendar } from './ics';
 import { hashPassword, Limiter, parseCookies, randomToken, safeEqual, sha256, verifyPassword } from './security';
@@ -34,7 +35,7 @@ type FamilySession = { key: string; opened: { ref: string; shareId: string; toke
 
 /** Общее состояние для нескольких копий сервера (Vercel). save отвечает false, если его успел изменить кто-то другой */
 export type Remote = { load(): Promise<string | null>; save(text: string): Promise<boolean> };
-export type AppOptions = { dataDir: string; stateDir: string; publicDir?: string; now?: () => number; scryptN?: number; remote?: Remote };
+export type AppOptions = { dataDir: string; stateDir: string; publicDir?: string; now?: () => number; scryptN?: number; remote?: Remote; /** Telegram-бот: служебный ключ и имя. Без ключа маршруты бота закрыты */ bot?: { key?: string; username?: string } };
 
 export async function createApp(opts: AppOptions) {
   const now = opts.now ?? Date.now;
@@ -90,6 +91,7 @@ export async function createApp(opts: AppOptions) {
     }
     return d;
   };
+  const telegram = createBotGateway({ key: opts.bot?.key, username: opts.bot?.username, seenEvery: remote ? 30 * 60_000 : 60_000, store, now, rooms: study.rooms, dashboard: dashboardOf });
   const meOf = (s: Session): Me => ({ csrf: s.csrf, dashboard: dashboardOf(s.learnerId), privacy: { showPairToFriends: store.prefs(s.learnerId).showPairToFriends } });
 
   /* ── сессии ── */
@@ -230,6 +232,8 @@ export async function createApp(opts: AppOptions) {
     });
   }
 
+  api.use('/bot/v1', telegram.router);
+
   api.post('/login', async (req, res) => {
     const b = body(req);
     const username = text(b.username, 80).trim().toLowerCase();
@@ -279,6 +283,7 @@ export async function createApp(opts: AppOptions) {
     store.save();
     passwordChange.clear(s.learnerId);
     for (const x of [...sessions.values()]) if (x.learnerId === s.learnerId && x.key !== s.key) sessions.delete(x.key);
+    telegram.unlink(s.learnerId); // пароль меняют, когда доступ мог получить чужой: Telegram подключается заново
     res.json({ ok: true });
   });
   api.get('/sessions', (req, res) => {
@@ -311,6 +316,26 @@ export async function createApp(opts: AppOptions) {
     store.save();
     res.json({ ok: true });
   });
+  /* Telegram */
+  api.get('/telegram', (req, res) => { res.json(telegram.status(student(req).learnerId)); });
+  api.post('/telegram/link', (req, res) => {
+    const s = student(req);
+    const { target } = body(req);
+    if (target !== undefined && target !== null && !isTarget(target)) throw new Fail('BAD_REQUEST');
+    const link = telegram.issue(s.learnerId, isTarget(target) ? target : null);
+    if (!link) throw new Fail('TOO_MANY_ATTEMPTS', { retryAfterSec: 30 });
+    res.status(201).json(link);
+  });
+  api.patch('/telegram', (req, res) => {
+    const s = student(req);
+    const patch = body(req);
+    for (const [k, v] of Object.entries(patch)) { if (!(CATEGORIES as string[]).includes(k)) throw new Fail('BAD_REQUEST'); bool(v); }
+    telegram.setNotify(s.learnerId, patch as Record<string, boolean>);
+    res.json(telegram.status(s.learnerId));
+  });
+  api.delete('/telegram', (req, res) => { const s = student(req); telegram.unlink(s.learnerId); res.json(telegram.status(s.learnerId)); });
+  api.post('/telegram/take', (req, res) => { res.json(telegram.take(student(req).learnerId)); });
+  api.get('/telegram/take/:id', (req, res) => { res.json(telegram.taken(student(req).learnerId, req.params.id)); });
   api.get('/center', (req, res) => { student(req); res.json(center); });
   api.get('/schedule.ics', (req, res) => {
     const s = student(req);

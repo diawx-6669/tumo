@@ -6,6 +6,7 @@ import { NextToday } from '../next';
 import { buildStaircase } from '../steps';
 import { StartHere } from '../show/StartHere';
 import { StairView } from '../StairView';
+import { TelegramStrip } from '../telegram';
 import { Button, Chip, Icon } from '../ui';
 import { FreezeGuard, Readiness, SessionCard, SkillTag } from './parts';
 
@@ -49,6 +50,7 @@ export function Today() {
         </button>
         {s && <SessionCard look="now" s={s} heading={s.date === d.asOf ? t('Сегодня', 'Бүгін') : fmtDay(s.date, lang)} />}
       </div>
+      <TelegramStrip />
       <StartHere />
 
       {rest.length > 0 && (

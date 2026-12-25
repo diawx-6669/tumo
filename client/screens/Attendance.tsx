@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useApp } from '../context';
 import { fmtDay, fmtMonth, sessionTitle } from '../i18n';
 import { CoachMessage } from '../life';
+import { TelegramGo } from '../telegram';
 import { AttendanceChip } from '../ui';
 import { Details, FreezeGuard, MarkLegend, MarkStrip } from './parts';
 
@@ -33,6 +34,7 @@ export function AttendanceScreen({ focus }: { focus: string | null }) {
           </Details>
         </section>
       <FreezeGuard f={freeze} asOf={asOf} />
+      <div className="row"><TelegramGo target={freeze.atRisk ? 'risk' : 'attendance'}>{t('Открыть в Telegram', 'Telegram-да ашу')}</TelegramGo></div>
       <section className="open stack">
         <h2>{t('Все занятия по порядку', 'Барлық сабақ ретімен')}</h2>
         {records.length ? <><MarkStrip records={records} window={freeze.window} /><MarkLegend /></> : <p className="muted">{t('В этом периоде записей нет.', 'Бұл кезеңде жазба жоқ.')}</p>}

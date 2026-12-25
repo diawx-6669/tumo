@@ -1,5 +1,6 @@
 import type {
   ApiError, Center, ErrorCode, Me, ParentFamily, ParentSummary, SessionInfo, ShareCreate, ShareCreated, ShareInfo, SharePatch, ShareSections,
+  TelegramCategory, TelegramLink, TelegramStatus, TelegramTake,
 } from '@shared/contracts';
 
 /** Любая неудача запроса. Текст для человека: errorText(e, lang) из client/i18n */
@@ -42,6 +43,14 @@ export const api = {
   closeOtherSessions: () => call<{ ok: true }>('DELETE', '/sessions/others'),
   setPrivacy: (showPairToFriends: boolean) => call<{ ok: true }>('PATCH', '/privacy', { showPairToFriends }),
   hideRequest: (ref: string, hidden: boolean) => call<{ ok: true }>('PATCH', `/requests/${id(ref)}`, { hidden }),
+  telegram: {
+    status: () => call<TelegramStatus>('GET', '/telegram'),
+    link: (target: string | null) => call<TelegramLink>('POST', '/telegram/link', { target }),
+    notify: (patch: Partial<Record<TelegramCategory, boolean>>) => call<TelegramStatus>('PATCH', '/telegram', patch),
+    unlink: () => call<TelegramStatus>('DELETE', '/telegram'),
+    take: () => call<TelegramTake>('POST', '/telegram/take'),
+    taken: (id: string) => call<TelegramTake>('GET', `/telegram/take/${id}`),
+  },
   center: () => call<Center>('GET', '/center'),
   shares: {
     list: () => call<ShareInfo[]>('GET', '/shares'),

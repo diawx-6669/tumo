@@ -1,9 +1,10 @@
 import { spawn } from 'node:child_process';
-import { existsSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { networkInterfaces } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createApp } from './app';
+import { randomToken } from './security';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const stateDir = join(root, '.data');
@@ -13,8 +14,14 @@ if (process.argv.includes('--reset')) {
   console.log('Пароли и ссылки сброшены к начальным.');
 }
 
+// служебный ключ бота создаётся сам и лежит рядом с состоянием: start-all читает его оттуда
+const botFile = join(stateDir, 'bot.json');
+const botKey = process.env.API_SERVICE_KEY || (() => {
+  try { return (JSON.parse(readFileSync(botFile, 'utf8')) as { key: string }).key; } catch { return randomToken(); }
+})();
+
 const publicDir = join(root, 'dist', 'public');
-const app = await createApp({ dataDir: join(root, 'data'), stateDir, publicDir: existsSync(publicDir) ? publicDir : undefined }).catch((e: Error) => {
+const app = await createApp({ dataDir: join(root, 'data'), stateDir, bot: { key: botKey, username: process.env.TELEGRAM_BOT_USERNAME || undefined }, publicDir: existsSync(publicDir) ? publicDir : undefined }).catch((e: Error) => {
   console.error(`Не удалось запустить: ${e.message}`);
   process.exit(1);
 });
@@ -28,6 +35,10 @@ const listen = (port: number) => {
       process.exit(1);
     }
     console.log(`\n  TUMO Qadam работает: http://localhost:${port}\n`);
+    try {
+      mkdirSync(stateDir, { recursive: true, mode: 0o700 });
+      writeFileSync(botFile, JSON.stringify({ url: `http://127.0.0.1:${port}`, key: botKey }), { mode: 0o600 });
+    } catch { /* без файла не запустится только бот */ }
     if (lan) {
       for (const n of Object.values(networkInterfaces()).flat()) if (n && n.family === 'IPv4' && !n.internal) console.log(`  С телефона в той же сети: http://${n.address}:${port}`);
     }
