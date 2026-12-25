@@ -15,6 +15,8 @@ export const C = {
   ink: '#111111', inkSoft: '#2A2A2A', muted: '#54595F', white: '#FFFFFF',
   get paper() { return page('--paper', '#FBF7FB'); }, get mist() { return page('--mist', '#EDD9EB'); }, get line() { return page('--line', '#DDB9D8'); },
   get lime() { return page('--accent', '#CA7ED4'); }, get limeSide() { return `#${new Color(page('--accent', '#CA7ED4')).multiplyScalar(0.55).getHexString()}`; },
+  /** Карта тёмная: оттенки между чернилами и цветом кабинета */
+  dark: (k: number) => `#${new Color('#111111').lerp(new Color(page('--accent', '#CA7ED4')), k ** 1.7).getHexString()}`,
   green: '#43D977', sl: '#EEF9E6', amber: '#FFD27A', amberSide: '#C08A2B', coral: '#FF9F92', coralSide: '#BF5043',
 };
 

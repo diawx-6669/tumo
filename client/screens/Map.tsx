@@ -66,7 +66,7 @@ export function MapScreen({ roomId }: { roomId: string | null }) {
           {canRender3d && <div className="tabs" role="group" aria-label={t('Вид', 'Көрініс')}><button type="button" aria-pressed={mode === '3d'} onClick={() => setMode('3d')}>3D</button><button type="button" aria-pressed={mode === 'plan'} onClick={() => setMode('plan')}>{t('План', 'Жоспар')}</button></div>}
         </div>
       </header>
-      <div className="mapx__stage card">
+      <div className={`mapx__stage card ${mode === '3d' ? 'mapx__stage--3d' : ''}`}>
         {mode === '3d' ? <Fallback fallback={plan}><Suspense fallback={null}><Building center={center} room={room?.id ?? null} floor={floor} stroll={stroll !== 'off' && !!room} onPick={pick} onArrive={() => setStroll('there')} /></Suspense></Fallback> : plan}
         {mode === 'plan' && room && <Button className="mapx__zoom" icon="eye" onClick={() => setZoom(!zoom)}>{zoom ? t('Весь этаж', 'Бүкіл қабат') : t('Приблизить', 'Жақындату')}</Button>}
         {mode === '3d' && room && stroll !== 'off' && <p className="mapx__here" role="status">{stroll === 'there' ? t('Ты на месте', 'Орныңа жеттің') : t('Идём от винтовой лестницы', 'Бұрандалы баспалдақтан бара жатырмыз')}<b>{roomLabel(room.id, lang)}</b></p>}

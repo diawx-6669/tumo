@@ -273,10 +273,11 @@
 /* ── карта ── */
 .mapx { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
 .mapx__stage { position: relative; height: min(112vw, 560px); padding: 0; overflow: hidden; background: var(--paper); }
+.mapx__stage--3d { background: var(--ink); border-color: var(--ink); }
 .plan__way { pointer-events: none; }
 .mapx__zoom { position: absolute; right: 10px; bottom: 10px; }
 .mapx__tools { position: absolute; right: 10px; bottom: 10px; left: 10px; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
-.mapx__here { position: absolute; left: 0; top: 0; padding: 12px 18px; border-radius: 0 0 var(--r-core) 0; background: var(--ink); color: var(--white); }
+.mapx__here { position: absolute; left: 0; top: 0; padding: 12px 18px; border-radius: 0 0 var(--r-core) 0; background: var(--ink-soft); color: var(--white); }
 .mapx__here b { display: block; color: var(--accent); font-size: clamp(20px, 5vw, 30px); font-weight: 900; line-height: 1.1; }
 @media (min-width: 960px) { .mapx { grid-template-columns: minmax(0, 1fr) 330px; } .mapx > header { grid-column: 1 / -1; } .mapx__stage { height: min(72dvh, 720px); } }
 .plan { display: block; width: 100%; height: 100%; }

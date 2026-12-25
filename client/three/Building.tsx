@@ -14,7 +14,7 @@ export default function Building({ center, room, floor, stroll, onPick, onArrive
     let alive = true;
     fontsReady().then(() => {
       if (!alive || !canvas.current) return;
-      stage.current = new BuildingStage(canvas.current, center.rooms, center.floors, (id) => live.current.onPick(id), () => live.current.onArrive());
+      stage.current = new BuildingStage(canvas.current, center.rooms, (id) => live.current.onPick(id), () => live.current.onArrive());
       stage.current.focus(live.current.room, live.current.floor);
     });
     return () => { alive = false; stage.current?.dispose(); stage.current = null; };
