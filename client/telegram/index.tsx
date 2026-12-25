@@ -42,11 +42,19 @@ function OpenBot({ main }: { main?: boolean }) {
   return <a className={`btn ${main ? 'btn--main' : ''}`} href={goUrl(s?.bot ?? BOT, 'home')} target="_blank" rel="noopener noreferrer" onClick={open}><Icon name="send" />{label}</a>;
 }
 
+/** Личный код для бота. Окно живёт отдельно от кнопки: после привязки кнопка исчезает, а «Готово» должно остаться */
+function GetCode() {
+  const { t } = useApp();
+  const s = useTelegram();
+  const [open, setOpen] = useState(false);
+  return <>{s && !s.linkedAt && <Button icon="key" onClick={() => setOpen(true)}>{t('Получить код', 'Код алу')}</Button>}{open && <Connect target="home" onClose={() => setOpen(false)} />}</>;
+}
+
 /** Полоса у ближайшего занятия на главной */
 export function TelegramStrip() {
   const { me } = useApp();
   const s = useTelegram();
-  return <div className="tg-strip">{s?.linkedAt && s.bot && me.dashboard.nextSession && <Take />}<OpenBot /></div>;
+  return <div className="tg-strip">{s?.linkedAt && s.bot && me.dashboard.nextSession && <Take />}<OpenBot /><GetCode /></div>;
 }
 
 /** «Взять с собой»: карточка ближайшего занятия в личный Telegram. «Отправлено» пишем только после ответа Telegram */
@@ -80,7 +88,6 @@ const NAMES: Record<TelegramCategory, [string, string]> = {
 export function TelegramCard() {
   const { t, lang } = useApp();
   const s = useTelegram();
-  const [open, setOpen] = useState(false);
   const [fail, setFail] = useState('');
   const [busy, setBusy] = useState(false);
   const i = lang === 'kk' ? 1 : 0;
@@ -105,17 +112,18 @@ export function TelegramCard() {
       <div className="row">
         {s.linkedAt && s.bot
           ? <><External main href={goUrl(s.bot, 'home')}>{t('Открыть бота', 'Ботты ашу')}</External><Button variant="bad" busy={busy} onClick={() => run(api.telegram.unlink, t('Telegram отключён', 'Telegram ажыратылды'))}>{t('Отключить', 'Ажырату')}</Button></>
-          : <><OpenBot main />{s.online && <Button onClick={() => setOpen(true)}>{t('Подключить по QR', 'QR арқылы қосу')}</Button>}</>}
+          : <OpenBot main />}
+        <GetCode />
       </div>
       {s.linkedAt && <p className="small muted">{t(`Подключён ${fmtMoment(s.linkedAt, lang)}. Смена пароля отключает Telegram.`, `Қосылған уақыты: ${fmtMoment(s.linkedAt, lang)}. Құпиясөз ауысса, Telegram ажыратылады.`)}</p>}
-      {open && <Connect target="home" onClose={() => setOpen(false)} />}
     </section>
   );
 }
 
-/** Окно подключения: QR на компьютере, кнопка на телефоне, код про запас */
+/** Окно подключения: личный код, кнопка в Telegram и QR на компьютере */
 function Connect({ target, onClose }: { target: Target; onClose: () => void }) {
   const { t, lang } = useApp();
+  const online = useTelegram()?.online;
   const [link, setLink] = useState<TelegramLink | null>(null);
   const [left, setLeft] = useState(0);
   const [done, setDone] = useState(false);
@@ -145,27 +153,25 @@ function Connect({ target, onClose }: { target: Target; onClose: () => void }) {
       ) : (
         <div className="stack">
           {fail && <><Note tone="bad" role="alert">{fail}</Note><Button icon="redo" onClick={make}>{t('Попробовать снова', 'Қайталау')}</Button></>}
-          {!link && !fail && <p role="status" className="muted">{t('Готовим ссылку…', 'Сілтеме дайындалуда…')}</p>}
-          {over && <><Note tone="wait" title={t('Ссылка истекла', 'Сілтеменің мерзімі өтті')}>{t('Она действует 5 минут, чтобы ею не воспользовался кто-то другой.', 'Басқа біреу пайдаланып кетпеуі үшін ол 5 минут жарамды.')}</Note><Button variant="main" icon="redo" onClick={make}>{t('Создать новую ссылку', 'Жаңа сілтеме жасау')}</Button></>}
+          {!link && !fail && <p role="status" className="muted">{t('Готовим код…', 'Код дайындалуда…')}</p>}
+          {over && <><Note tone="wait" title={t('Код истёк', 'Кодтың мерзімі өтті')}>{t('Он действует 5 минут, чтобы им не воспользовался кто-то другой.', 'Басқа біреу пайдаланып кетпеуі үшін ол 5 минут жарамды.')}</Note><Button variant="main" icon="redo" onClick={make}>{t('Получить новый код', 'Жаңа код алу')}</Button></>}
           {link && !over && (
             <>
+              {!online && <Note tone="wait" title={t('Бот сейчас не на связи', 'Бот қазір байланыста емес')}>{t('Код сработает, только когда бот снова включится.', 'Код бот қайта қосылғанда ғана жұмыс істейді.')}</Note>}
+              <div className="row"><b className="sign num tg-code">{link.code}</b><Button icon="copy" onClick={async () => toast(await copyText(link.code) ? t('Код скопирован', 'Код көшірілді') : t('Скопируй код вручную', 'Кодты қолмен көшір'))}>{t('Скопировать', 'Көшіру')}</Button></div>
+              <p className="small muted">{t('Это твой личный код, никому его не показывай. Действует ещё', 'Бұл сенің жеке кодың, оны ешкімге көрсетпе. Қалған уақыты:')} <span className="num">{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</span></p>
               <ol className="tg-steps">
-                <li className="tg-wide">{t('Наведи камеру телефона на код или открой Telegram кнопкой.', 'Телефон камерасын кодқа бағытта немесе Telegram-ды батырмамен аш.')}</li>
-                <li className="tg-narrow">{t('Открой Telegram кнопкой ниже.', 'Төмендегі батырмамен Telegram-ды аш.')}</li>
-                <li>{t('Нажми Start и подтверди, что профиль твой.', 'Start батырмасын басып, профиль сенікі екенін раста.')}</li>
+                <li>{t('Открой бота', 'Ботты аш:')} <b>@{link.url ? new URL(link.url).pathname.slice(1) : BOT}</b><span className="tg-wide">{t(' кнопкой или камерой телефона по QR', ' батырмамен немесе телефон камерасымен QR арқылы')}</span>.</li>
+                <li>{t('Нажми Start. Если бот попросит код, отправь его сообщением.', 'Start батырмасын бас. Бот код сұраса, оны хабарлама етіп жібер.')}</li>
+                <li>{t('Подтверди, что профиль твой.', 'Профиль сенікі екенін раста.')}</li>
               </ol>
               {link.url && <Qr text={link.url} label={t('QR-код для подключения Telegram', 'Telegram-ды қосуға арналған QR-код')} />}
               <div className="row">
-                {link.url && <External main href={link.url}>{t('Открыть Telegram', 'Telegram-ды ашу')}</External>}
+                <External main href={link.url ?? goUrl(BOT, 'home')}>{t('Открыть Telegram', 'Telegram-ды ашу')}</External>
                 {link.webUrl && <a className="btn" href={link.webUrl} target="_blank" rel="noopener noreferrer">Telegram Web</a>}
-                <Button variant="quiet" icon="redo" onClick={make}>{t('Обновить', 'Жаңарту')}</Button>
+                <Button variant="quiet" icon="redo" onClick={make}>{t('Новый код', 'Жаңа код')}</Button>
               </div>
-              <p className="small muted" role="status">{t('Ждём подтверждения в Telegram.', 'Telegram-дағы растауды күтеміз.')} <span className="num">{Math.floor(left / 60)}:{String(left % 60).padStart(2, '0')}</span></p>
-              <details className="tg-manual">
-                <summary>{t('Не открывается? Подключить кодом', 'Ашылмай ма? Кодпен қосу')}</summary>
-                <div className="stack stack--s"><p>{t('Найди в Telegram бота', 'Telegram-нан ботты тап')}{link.url && <> <b>@{new URL(link.url).pathname.slice(1)}</b></>} {t('и отправь ему код:', 'және оған кодты жібер:')}</p>
-                  <div className="row"><b className="sign num tg-code">{link.code}</b><Button icon="copy" onClick={async () => toast(await copyText(link.code) ? t('Код скопирован', 'Код көшірілді') : t('Скопируй код вручную', 'Кодты қолмен көшір'))}>{t('Скопировать', 'Көшіру')}</Button></div></div>
-              </details>
+              <p className="small muted" role="status">{t('Ждём подтверждения в Telegram.', 'Telegram-дағы растауды күтеміз.')}</p>
             </>
           )}
         </div>

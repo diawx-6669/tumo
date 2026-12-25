@@ -17,6 +17,12 @@ export const isTarget = (v: unknown): v is string => typeof v === 'string' && TA
 /** seenEvery: как часто записывать, что бот на связи. На Vercel каждая запись стоит обращения к хранилищу */
 type Deps = { key: string | undefined; username?: string; seenEvery: number; store: Store; now: () => number; rooms: Room[]; dashboard: (learnerId: string) => Dashboard };
 
+/** Настройки бота на Vercel. Там их завели строчными буквами, а Linux различает регистр: читаем оба написания */
+export const botEnv = (env: Record<string, string | undefined>) => ({
+  key: (env.API_SERVICE_KEY || env.api_service_key)?.trim() || undefined,
+  username: (env.TELEGRAM_BOT_USERNAME || env.telegram_bot_username)?.trim().replace(/^@/, '') || undefined,
+});
+
 const EMPTY: TelegramState = { bot: null, links: [], codes: [], outbox: [] };
 
 export function createBotGateway({ key, username, seenEvery, store, now, rooms, dashboard }: Deps) {

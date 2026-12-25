@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { createApp } from '../../server/app';
+import { botEnv } from '../../server/bot';
 import { botView } from '../../server/bot/adapter';
 import { AS_OF, loadData } from '../../server/data';
 import { buildDashboard } from '../../server/domain';
@@ -54,6 +55,11 @@ describe('привязка Telegram', () => {
     const saved = readFileSync(join(stateDir, 'state.json'), 'utf8');
     expect(saved).not.toContain(subject);
     expect(saved).not.toContain(code);
+  });
+  it('настройки Vercel читаются в любом регистре, без пробелов и @', () => {
+    expect(botEnv({ api_service_key: ' k\n', telegram_bot_username: '@Some_bot' })).toEqual({ key: 'k', username: 'Some_bot' });
+    expect(botEnv({ API_SERVICE_KEY: 'A', api_service_key: 'b' }).key).toBe('A');
+    expect(botEnv({ API_SERVICE_KEY: '' })).toEqual({ key: undefined, username: undefined });
   });
   it('код живёт 5 минут, новый отменяет прежний', async () => {
     const me = await login('TA-2020');

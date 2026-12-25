@@ -5,9 +5,7 @@
 .tg-notify legend { padding: 0; font-weight: 700; }
 .tg-steps { display: grid; gap: var(--s2); padding-left: 22px; list-style: decimal; }
 .tg-qr { width: min(240px, 70vw); height: auto; justify-self: center; border: 1px solid var(--line); border-radius: var(--r-room); }
-.tg-manual summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; }
-.tg-code { font-size: 24px; letter-spacing: .05em; user-select: all; }
-.tg-narrow { display: none; }
-/* на телефоне наводить камеру не на что: оставляем кнопку */
-@media (max-width: 640px) { .tg-qr, .tg-wide { display: none; } .tg-narrow { display: list-item; } .tg-strip > .btn { flex: 1 1 auto; } }
+.tg-code { font-size: 32px; letter-spacing: .05em; user-select: all; }
+/* на телефоне наводить камеру не на что: оставляем код и кнопку */
+@media (max-width: 640px) { .tg-qr, .tg-wide { display: none; } .tg-strip > .btn { flex: 1 1 auto; } }
 @media (min-width: 760px) { .today > .tg-strip { grid-column: 1 / -1; } }
