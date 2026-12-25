@@ -1,5 +1,6 @@
 /* Инструменты открываются поверх любого экрана: кто угодно просит, NextLayer показывает */
 export type Tool = 'search'
+  | 'check'
   ;
 const EVENT = 'qadam-next-open';
 export const openTool = (tool: Tool) => window.dispatchEvent(new CustomEvent(EVENT, { detail: tool }));

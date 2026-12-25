@@ -3,10 +3,12 @@ import { useEffect, useState, type ComponentType } from 'react';
 import { useApp } from '../context';
 import { onOpenTool, type Tool } from './open';
 import { Search } from './Search';
+import { SelfCheck } from './SelfCheck';
 import './next.css';
 
 const VIEW: Record<Tool, ComponentType<{ onClose: () => void }>> = {
   search: Search,
+  check: SelfCheck,
 };
 
 export function NextLayer() {

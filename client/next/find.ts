@@ -55,6 +55,7 @@ const SECTIONS: Row[] = [
 ];
 type ToolRow = [tool: Tool, icon: IconName, ru: string, kk: string, also: string, when: (d: Dashboard) => boolean];
 export const TOOLS: ToolRow[] = [
+  ['check', 'check', 'Проверь себя перед сдачей', 'Тапсырар алдында өзіңді тексер', 'замечания исправить ескерту түзету', (d) => d.activities.some((a) => a.state === 'rework' || a.state === 'blocked')],
 ];
 
 export function buildIndex(d: Dashboard, center: Center | null, lang: Language): Entry[] {
