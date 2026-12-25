@@ -11,9 +11,9 @@ export function ParentView({ s, lang, small }: { s: ParentSummary; lang: Languag
   const p = s.progress, a = s.attendance, c = s.schedule;
   const w = s.weeks[Math.min(week, s.weeks.length - 1)];
   return (
-    <div className={`stack ${small ? 'fam-view--small' : ''}`}>
+    <div className={`stack fam-view ${small ? 'fam-view--small' : ''}`}>
       <div><h1>{s.childName}</h1><p className="muted">{t(`Данные TUMO на ${fmtDate(s.asOf, lang)}`, `TUMO деректері: ${fmtDate(s.asOf, lang)}`)}</p></div>
-      <div className="fam-grid">
+      <div className="fam-cols">
         {p && (
           <section className="card stack stack--s">
             <h2>{t('Успехи', 'Жетістіктер')}</h2>

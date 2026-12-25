@@ -5,8 +5,13 @@
 .fam-kids button { min-height: 46px; padding: 8px 18px; border: 2.5px solid var(--ink); border-radius: var(--r-room); background: var(--white); font-weight: 700; }
 .fam-kids button[aria-pressed='true'] { background: var(--ink); color: var(--white); }
 .fam-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); align-items: start; }
-@media (min-width: 720px) { .fam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.fam-view--small .fam-grid { grid-template-columns: minmax(0, 1fr); }
+.fam-cols { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
+/* колонки вместо сетки: карточки разной высоты встают без пустот, печать помещается на одну страницу */
+@media (min-width: 720px) {
+  .fam-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .fam-view:not(.fam-view--small) .fam-cols { display: block; columns: 2; column-gap: var(--s4); }
+  .fam-view:not(.fam-view--small) .fam-cols > * { break-inside: avoid; margin-bottom: var(--s4); }
+}
 .fam-req li { display: grid; grid-template-columns: 20px 1fr auto; gap: 10px; align-items: center; min-height: 40px; }
 .fam-req .icon { color: var(--muted); }
 .fam-req .is-done .icon { color: var(--ok); }
@@ -27,4 +32,4 @@
 .fam-badge { display: grid; gap: 14px; padding: 26px; border-radius: var(--r-core); background: var(--ink); color: var(--white); }
 .fam-badge b.sign { font-size: 64px; line-height: 1; color: var(--lime); }
 .fam-badge ul { display: grid; gap: 8px; }
-@media print { .fam-top, .fam-kids { display: none !important; } .fam-body { padding: 0; } .fam-badge { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+@media print { .fam-top, .fam-kids { display: none !important; } .fam-body { padding: 0; max-width: none; } .fam-view .fam-cols { display: block !important; columns: 2; column-gap: 14px; } .fam-view .fam-cols > * { break-inside: avoid; margin-bottom: 14px; } .fam-week { display: block; text-align: left; } .fam-badge { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
