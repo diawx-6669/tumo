@@ -1,0 +1,126 @@
+.qwa {
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sl);
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.qwa-head {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto auto;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+  padding: 14px 16px;
+  background: transparent;
+  color: inherit;
+  border: 0;
+  border-radius: inherit;
+  text-align: start;
+}
+.qwa-head:hover,
+.qwa-head[aria-expanded='true'] {
+  background: var(--paper);
+}
+.qwa-mark {
+  width: 42px;
+  height: 42px;
+  background: var(--accent);
+  display: grid;
+  place-items: center;
+  border-radius: var(--r-core);
+}
+.qwa-head .small {
+  display: block;
+  margin-top: 2px;
+}
+.qwa-panel {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+  padding: 18px;
+}
+.qwa-fields {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+  gap: 12px;
+}
+.qwa-fields label {
+  display: grid;
+  align-content: space-between;
+  font-size: 14px;
+  font-weight: 600;
+  gap: 6px;
+  min-width: 0;
+}
+.qwa-fields select {
+  background: var(--white);
+  border-radius: var(--r-room);
+  min-width: 0;
+  border: 1px solid var(--muted);
+  color: var(--ink);
+  min-height: 46px;
+  padding: 8px;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+}
+.qwa-chat {
+  padding: 16px;
+  border-radius: var(--r-core);
+  background: var(--mist);
+}
+.qwa-bubble {
+  padding: 14px;
+  border-radius: 2px var(--r-core) var(--r-core);
+  background: var(--white);
+}
+.qwa-bubble .sign {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 6px;
+  color: var(--accent-deep);
+}
+.qwa a.btn {
+  text-decoration: none;
+}
+.qwa-commands {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s2);
+}
+.qwa-commands button:first-child {
+  grid-column: 1 / -1;
+}
+@media (max-width: 820px) {
+  .qwa-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+    padding: 14px;
+  }
+}
+@media (max-width: 480px) {
+  .qwa-fields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .qwa-head {
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 8px;
+    padding: 12px;
+  }
+  .qwa-mark {
+    display: none;
+  }
+  .qwa-chat {
+    padding: 12px;
+  }
+  .qwa-commands {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.qwa-head[aria-expanded='true'] .qwa-caret {
+  transform: rotate(180deg);
+}

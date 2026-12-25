@@ -4,6 +4,7 @@ import type { ErrorCode, Language, ParentEntry, ParentFamily } from '@shared/con
 import { api, ApiFail } from '../api';
 import { fmtMoment, LangContext, makeT } from '../i18n';
 import { Button, Dialog, Icon, Note, toast } from '../ui';
+import { WhatsApp } from '../whatsapp/WhatsApp';
 import { ParentView } from './ParentView';
 import { hasStory, ParentStory } from './story/StoryHub';
 import { closedView, extractToken, isClosed, parentError, PIN, type ClosedCode } from './text';
@@ -180,6 +181,9 @@ export function ParentApp({ token, language, onLanguage }: ParentAppProps) {
                     <button type="button" aria-pressed={tab === 'summary'} onClick={() => setTab('summary')}>{t('Сводка', 'Қорытынды')}</button>
                     <button type="button" aria-pressed={tab === 'story'} onClick={() => setTab('story')}>{t('История обучения', 'Оқу жолы')}</button>
                   </div>
+                )}
+                {tab === 'summary' && child.summary.weeks.length > 0 && !offline && (
+                  <WhatsApp key={child.ref} childRef={child.ref} language={language} expires={child.expiresAt} />
                 )}
                 {tab === 'story' && hasStory(child.summary) ? <ParentStory key={child.ref} summary={child.summary} language={language} /> : <ParentView key={child.ref} summary={child.summary} language={language} />}
                 <footer className="stack stack--s fam-foot no-print">

@@ -17,3 +17,17 @@ it('секрет находится по имени файла, сам секр�
   expect(found.join()).not.toContain(token);
 });
 it('в исходниках проекта секретов нет', () => { expect(findSecrets(['client', 'server', 'shared', 'scripts', 'docs', 'fixtures', 'README.md', 'start.sh', 'package.json'])).toEqual([]); });
+
+it('пропускает только пустой пример настроек и отклоняет заполненный ключ WhatsApp', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'qadam-wa-zip-'));
+  const file = join(dir, '.env.example');
+  writeFileSync(file, '# server only\nWA_APP_SECRET=\nWA_VERIFY_TOKEN=\n');
+  expect(findSecrets([dir])).toEqual([]);
+  const fake = 'x'.repeat(32);
+  writeFileSync(file, 'WA_APP_SECRET=' + fake);
+  writeFileSync(join(dir, 'other.md'), 'WA_VERIFY_TOKEN=' + fake);
+  const found: string[] = findSecrets([dir]);
+  expect(found.join()).toContain('.env.example');
+  expect(found.join()).toContain('other.md');
+  expect(found.join()).not.toContain(fake);
+});

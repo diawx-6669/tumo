@@ -10,6 +10,7 @@ import { CATEGORIES, createBotGateway, isTarget } from './bot';
 import { buildDashboard, buildParentSummary, friendRef } from './domain';
 import { buildCalendar } from './ics';
 import { hashPassword, Limiter, parseCookies, randomToken, safeEqual, sha256, verifyPassword } from './security';
+import { clearWhatsApp, mountWhatsApp } from './whatsapp/routes';
 import { Store, type StoredEvent, type StoredShare } from './store';
 
 const HOUR = 3_600_000;
@@ -153,7 +154,7 @@ export async function createApp(opts: AppOptions) {
   };
   const revokeAll = (learnerId: string) => {
     const list = store.state.shares.filter((x) => x.learnerId === learnerId && !x.revokedAt && shareState(x) !== 'expired');
-    for (const x of list) x.revokedAt = now();
+    for (const x of list) { clearWhatsApp(store, x.id); x.revokedAt = now(); }
     return list.length;
   };
   const SHARE_REASON = { expired: 'SHARE_EXPIRED', revoked: 'SHARE_REVOKED', locked: 'SHARE_LOCKED' } as const;
@@ -223,6 +224,7 @@ export async function createApp(opts: AppOptions) {
     }
     next();
   });
+  api.use('/whatsapp/webhook', express.raw({ type: 'application/json', limit: '256kb', inflate: false }));
   api.use(express.json({ limit: '10kb' }));
   if (remote) {
     let queue = Promise.resolve();
@@ -250,10 +252,17 @@ export async function createApp(opts: AppOptions) {
       }) as typeof res.end;
       await pull();
       before = dump();
+      res.locals.waCheckpoint = async () => {
+        // Only send after committing delivery slots through the existing ETag check.
+        const planned = dump();
+        before = planned;
+        return remote.save(planned);
+      };
       next();
     });
   }
 
+  mountWhatsApp(api, { store, now, active: s => shareState(s) === 'active', family: familySession });
   api.use('/bot/v1', telegram.router);
 
   api.post('/login', async (req, res) => {
@@ -449,6 +458,7 @@ export async function createApp(opts: AppOptions) {
     const label = b.label === undefined ? share.label : labelOf(b.label);
     const sections = b.sections === undefined ? share.sections : nonEmpty(sectionsOf(b.sections));
     const expiresAt = b.hours === undefined ? share.expiresAt : now() + hoursOf(b.hours) * HOUR;
+    if (shareState(share) !== 'active' || (!sections.progress && !sections.attendance)) clearWhatsApp(store, share.id);
     Object.assign(share, { label, sections, expiresAt });
     store.save();
     res.json(shareInfo(share));
@@ -458,6 +468,7 @@ export async function createApp(opts: AppOptions) {
     const share = ownShare(s.learnerId, req.params.id);
     if (shareState(share) === 'revoked') throw new Fail('SHARE_REVOKED');
     const token = randomToken();
+    clearWhatsApp(store, share.id);
     share.retiredHashes.push(share.tokenHash);
     Object.assign(share, { tokenHash: sha256(token), pinFails: 0 });
     log(s.learnerId, 'share-rotated', { shareId: share.id, device: s.device, session: refOf(s) });
@@ -473,6 +484,7 @@ export async function createApp(opts: AppOptions) {
   api.delete('/shares/:id', (req, res) => {
     const s = student(req);
     const share = ownShare(s.learnerId, req.params.id);
+    clearWhatsApp(store, share.id);
     if (!share.revokedAt) { share.revokedAt = now(); log(s.learnerId, 'share-revoked', { shareId: share.id, device: s.device, session: refOf(s) }); }
     store.save();
     res.json(shareInfo(share));
@@ -500,6 +512,7 @@ export async function createApp(opts: AppOptions) {
       const pin = text(b.pin, 10);
       share.pinFails += 1; // засчитываем до проверки: параллельные запросы не дадут лишних попыток
       if (!(await verifyPassword(pin, share.pin))) {
+        if (share.pinFails >= PIN_TRIES) clearWhatsApp(store, share.id);
         if (share.pinFails === PIN_TRIES) log(share.learnerId, 'share-locked', { shareId: share.id });
         store.save();
         throw share.pinFails >= PIN_TRIES ? new Fail('SHARE_LOCKED') : new Fail('PIN_INVALID', { attemptsLeft: PIN_TRIES - share.pinFails });
