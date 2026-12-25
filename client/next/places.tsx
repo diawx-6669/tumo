@@ -11,7 +11,7 @@ function ToolMenu({ title, tools }: { title: string; tools: Tool[] }) {
   const list = tools.flatMap((k) => TOOLS.filter((x) => x[0] === k && x[5](me.dashboard)));
   if (!list.length) return null;
   return (
-    <section className="card stack next-tools">
+    <section className="open stack next-tools">
       <h2>{title}</h2>
       <ul>{list.map(([tool, icon, ru, kk]) => <li key={tool}><button type="button" onClick={() => openTool(tool)}><Icon name={icon} /><span>{t(ru, kk)}</span></button></li>)}</ul>
     </section>

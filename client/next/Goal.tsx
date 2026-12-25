@@ -19,9 +19,9 @@ export function GoalCard() {
   const d = me.dashboard, { goal, set } = useGoal();
   if (!d.options.length) return null;
   if (!goal) return (
-    <section className="card stack next-goal">
+    <section className="open stack next-goal">
       <div><h2>{t('Моя цель', 'Мақсатым')}</h2><p className="muted">{t('К какому воркшопу готовишься? Покажу, что для него осталось сдать.', 'Қай воркшопқа дайындаласың? Оған не тапсыру қалғанын көрсетемін.')}</p></div>
-      <ul className="menu">{d.options.map((o) => <li key={o.id}><button type="button" onClick={() => set(o.id)}><Icon name="path" /><span><b className="sign">{o.title}</b><span className="muted small next-block">{fmtDate(o.firstSession, lang)}, {fmtPair(o, lang)}</span></span><Icon name="right" /></button></li>)}</ul>
+      <ul className="next-picks">{d.options.map((o) => <li key={o.id}><button type="button" onClick={() => set(o.id)}><Icon name="path" /><span><b className="sign">{o.title}</b><span className="muted small next-block">{fmtDate(o.firstSession, lang)}, {fmtPair(o, lang)}</span></span><Icon name="right" /></button></li>)}</ul>
     </section>
   );
   const left = goal.missing.length;
