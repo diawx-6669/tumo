@@ -6,7 +6,7 @@
 
 /* ── переходы ── */
 .stair-view { view-transition-name: stairs; }
-.login, .stage .hero, .climb { view-transition-name: ink; }
+.login, .stage .hero, .climb, .sessions > .session--next { view-transition-name: ink; }
 .page h1:not(.vh)::after, .page > .vh + .as-panel h2:first-child::after { view-transition-name: section-line; }
 html[data-vt-to] .page h1:not(.vh, .hello h1)::before, html[data-vt-to] .page > .vh + .as-panel h2:first-child::before { view-transition-name: section-icon; }
 .tabbar { view-transition-name: tabbar; }
@@ -15,7 +15,7 @@ html[data-vt-to] .page h1:not(.vh, .hello h1)::before, html[data-vt-to] .page > 
 ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .3s; }
 ::view-transition-group(tabbar) { z-index: 5; }
 ::view-transition-group(section-icon) { z-index: 6; }
-::view-transition-group(ink) { border-radius: var(--r-core); background: var(--ink); overflow: clip; }
+::view-transition-group(ink) { border-radius: var(--r-core); overflow: clip; }
 ::view-transition-old(ink), ::view-transition-new(ink) { height: 100%; object-fit: cover; object-position: 0 0; }
 ::view-transition-group(stairs) { z-index: 2; }
 ::view-transition-old(stairs), ::view-transition-new(stairs) { height: 100%; object-fit: contain; }
@@ -43,16 +43,16 @@ html[data-vt='color']::view-transition-new(root) { animation: pour .5s ease-in-o
 @media print {
   html.print-week, html.print-week body { background: #fff; }
   html.print-week body > :not(.sheet) { display: none !important; }
-  html.print-week .sheet { display: grid; align-content: start; gap: 7mm; color: #000; font-size: 12pt; line-height: 1.3; }
+  html.print-week .sheet { display: grid; align-content: start; gap: 9mm; color: #000; font-size: 14pt; line-height: 1.3; }
   .sheet header { display: flex; align-items: flex-end; justify-content: space-between; gap: 8mm; }
-  .sheet h1 { font-size: 34pt; line-height: 1; }
-  .sheet h2 { margin-bottom: 3mm; font-size: 18pt; }
+  .sheet h1 { font-size: 40pt; line-height: 1; }
+  .sheet h2 { margin-bottom: 4mm; font-size: 22pt; }
   .sheet b { display: block; }
   .sheet__days { border-top: 1mm solid #000; }
-  .sheet__days li { display: grid; grid-template-columns: 38mm 40mm 1fr; align-items: center; gap: 5mm; min-height: 15mm; padding: 2mm 0; border-bottom: .3mm solid #000; break-inside: avoid; }
-  .sheet__days .is-on { min-height: 24mm; }
+  .sheet__days li { display: grid; grid-template-columns: 40mm 48mm 1fr; align-items: center; gap: 5mm; min-height: 18mm; padding: 2mm 0; border-bottom: .3mm solid #000; break-inside: avoid; }
+  .sheet__days .is-on { min-height: 27mm; }
   .sheet__days span:first-child b::first-letter { text-transform: uppercase; }
-  .sheet__days strong { font-size: 15pt; white-space: nowrap; }
+  .sheet__days strong { font-size: 19pt; white-space: nowrap; }
   .sheet__days em { display: block; }
   .sheet__tasks { display: grid; gap: 4mm; }
   .sheet__tasks li { display: grid; grid-template-columns: 7mm 1fr; gap: 4mm; break-inside: avoid; }

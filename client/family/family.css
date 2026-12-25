@@ -11,6 +11,7 @@
 .fam-screen > .fam-tabs:has(button:nth-child(2)[aria-pressed='false']) button:nth-child(1) { display: none; }
 .fam-screen > .fam-tabs button:nth-child(2)[aria-pressed='false'] { position: relative; display: flex; align-items: flex-start; min-height: clamp(250px, 40vw, 340px); padding: clamp(20px, 3.4vw, 40px); border-radius: var(--r-core); background: var(--ink); color: var(--white); font-size: clamp(46px, 13.5vw, 104px); font-weight: 900; line-height: .92; letter-spacing: -.05em; text-align: left; white-space: normal; overflow: hidden; }
 .fam-screen > .fam-tabs button:nth-child(2)[aria-pressed='false']::after { content: ''; position: absolute; right: 0; bottom: 0; width: 72%; height: 62%; background: var(--accent); clip-path: polygon(0 100%, 0 84%, 16.7% 84%, 16.7% 67%, 33.4% 67%, 33.4% 50%, 50% 50%, 50% 33%, 66.7% 33%, 66.7% 16%, 83.4% 16%, 83.4% 0, 100% 0, 100% 100%); transition: transform .3s var(--ease); transform-origin: 100% 100%; }
+.life-large .fam-screen > .fam-tabs button:nth-child(2)[aria-pressed='false']::after { height: 44%; }
 .fam-screen > .fam-tabs button:nth-child(2)[aria-pressed='false']:hover::after { transform: scale(1.06); }
 .fam-tab-icon { width: 16px; height: 16px; margin-left: 6px; vertical-align: -2px; }
 .fam-nowrap { white-space: nowrap; }

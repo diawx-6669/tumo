@@ -31,7 +31,7 @@ export function Login({ lang, setLang, onLogin, notice }: { lang: Language; setL
     try {
       const me = await api.login(String(f.get('username')).trim(), String(f.get('password')));
       // лестница со входа перетекает в лестницу «Сегодня»: даём новой сцене собраться до снимка
-      morph('login', async () => { flushSync(() => onLogin(me)); await pause(60); });
+      morph('login', async () => { flushSync(() => onLogin(me)); scrollTo(0, 0); await pause(60); });
     } catch (x) {
       const fail = x instanceof ApiFail ? x : new ApiFail('INTERNAL');
       setError(fail);
