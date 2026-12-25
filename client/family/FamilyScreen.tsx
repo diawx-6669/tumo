@@ -4,8 +4,8 @@ import type { Dashboard, Language, NavTarget, ParentSummary, ShareCreated, Share
 import { api, ApiFail } from '../api';
 import { fmtMoment, LangContext, makeT, plural } from '../i18n';
 import { Button, Chip, copyText, Dialog, Icon, Note, Switch, toast } from '../ui';
-import { AchievementCard } from './AchievementCard';
 import { ParentView } from './ParentView';
+import { StudentStory, type Feature } from './story/StoryHub';
 import { draftProblems, draftToCreate, sectionHint, sectionName, SECTIONS, shareStateView, studentError, termName, TERMS, type ShareDraft } from './text';
 
 export type FamilyScreenProps = { dashboard: Dashboard; language: Language; onNavigate: (target: NavTarget) => void };
@@ -20,7 +20,8 @@ export function FamilyScreen({ dashboard, language, onNavigate }: FamilyScreenPr
   const t = makeT(language);
   const [view, setView] = useState<View>({ kind: 'list' });
   const [ask, setAsk] = useState<Ask | null>(null);
-  const [card, setCard] = useState(false);
+  const [tab, setTab] = useState<'access' | 'story'>('access');
+  const [first, setFirst] = useState<Feature | undefined>();
   const [all, setAll] = useState(false);
   const [shares, setShares] = useState<ShareInfo[] | null>(null);
   const [error, setError] = useState('');
@@ -48,12 +49,20 @@ export function FamilyScreen({ dashboard, language, onNavigate }: FamilyScreenPr
     <LangContext.Provider value={language}>
       <div className="fam-screen stack stack--l">
         {view.kind === 'list' && (
+          <div className="tabs fam-tabs" role="group" aria-label={t('Раздел', 'Бөлім')}>
+            <button type="button" aria-pressed={tab === 'access'} onClick={() => setTab('access')}>{t('Для родителей', 'Ата-анама')}</button>
+            <button type="button" aria-pressed={tab === 'story'} onClick={() => { setFirst(undefined); setTab('story'); }}>{t('Моя история', 'Менің оқиғам')}</button>
+          </div>
+        )}
+        {view.kind === 'list' && tab === 'story' && <StudentStory key={first ?? 'hub'} first={first} dashboard={dashboard} language={language} />}
+        {view.kind === 'list' && tab === 'access' && (
           <>
             <header className="stack">
               <div><h2>{t('Доступ для родителей', 'Ата-анаға қолжетімділік')}</h2><p>{t('Родитель открывает сводку по твоей ссылке. Пароль ему не нужен, а закрыть доступ можно в любой момент.', 'Ата-анаң қорытындыны сен берген сілтеме арқылы ашады. Оған құпиясөз керек емес, ал қолжетімділікті кез келген уақытта жаба аласың.')}</p></div>
               <div className="row">
                 <Button variant="lime" icon="plus" onClick={() => setView({ kind: 'create' })}>{t('Создать ссылку', 'Сілтеме жасау')}</Button>
-                <Button icon="download" onClick={() => setCard(true)}>{t('Карточка для школы', 'Мектепке арналған карточка')}</Button>
+                <Button onClick={() => { setFirst('universe'); setTab('story'); }}>{t('Моя вселенная', 'Менің ғаламым')}</Button>
+                <Button onClick={() => { setFirst('passport'); setTab('story'); }}>{t('Паспорт для школы', 'Мектепке арналған паспорт')}</Button>
               </div>
             </header>
             {error && <div className="stack stack--s"><Note tone="bad" role="alert">{error}</Note><div><Button icon="redo" onClick={load}>{t('Загрузить ещё раз', 'Қайта жүктеу')}</Button></div></div>}
@@ -85,7 +94,6 @@ export function FamilyScreen({ dashboard, language, onNavigate }: FamilyScreenPr
         {ask && <Confirm ask={ask} language={language} onClose={() => setAsk(null)}
           onChanged={(s) => { put(s); setAsk(null); }}
           onRotated={(created) => { put(created.share); setAsk(null); setView({ kind: 'link', created, pin: null, replaced: true }); }} />}
-        {card && <AchievementCard dashboard={dashboard} language={language} onClose={() => setCard(false)} />}
       </div>
     </LangContext.Provider>
   );
