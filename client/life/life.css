@@ -24,3 +24,25 @@
 /* вопросы для разговора дома */
 .life-topics { display: grid; gap: var(--s3); max-width: 640px; }
 .life-topics li { padding-left: var(--s3); border-left: 3px solid var(--green); }
+
+/* крупный текст: кнопка */
+.life-size { flex: none; min-width: 44px; min-height: 50px; margin-left: 6px; padding: 0 var(--s2); border: 0; border-radius: 11px; background: var(--ink-soft); color: var(--white); font-size: 17px; font-weight: 700; }
+.life-size[aria-pressed='true'] { background: var(--white); color: var(--ink); }
+.top > .brand, .login__top > .brand { gap: 6px; margin-right: auto; }
+.top > .brand svg, .login__top > .brand svg, .life-large .brand svg { flex: none; }
+@media (max-width: 400px) { .top > .brand, .login__top > .brand { font-size: 15px; } }
+.life-size--wide { order: -1; width: 100%; margin-left: 0; font-size: 15px; }
+.side__foot:has(.life-size) { flex-wrap: wrap; }
+.life-size--page[aria-pressed='true'] { background: var(--ink); color: var(--white); }
+
+/* крупный текст: на четверть больше, а там, где строка была подогнана под пиксели, она переносится */
+html.life-large { --life-text: 1.25; }
+html.life-large body { font-size: 20px; }
+.life-large .chip { white-space: normal; }
+.life-large .side .brand { white-space: normal; }
+.life-large .tabbar { grid-template-columns: repeat(5, auto); }
+.life-large .day--today b { height: auto; }
+.life-large .tabs { flex-wrap: wrap; }
+.life-large .counts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.life-large .session, .life-large .hist { grid-template-columns: minmax(0, 1fr); }
+.life-large .big--xl b { font-size: clamp(52px, 15vw, 76px); }
