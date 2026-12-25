@@ -4,11 +4,13 @@ import { useApp } from '../context';
 import { onOpenTool, type Tool } from './open';
 import { Search } from './Search';
 import { SelfCheck } from './SelfCheck';
+import { Tour } from './Tour';
 import './next.css';
 
 const VIEW: Record<Tool, ComponentType<{ onClose: () => void }>> = {
   search: Search,
   check: SelfCheck,
+  tour: Tour,
 };
 
 export function NextLayer() {
@@ -29,9 +31,11 @@ export function NextLayer() {
   const View = tool && VIEW[tool];
   return (
     <>
+      {tool !== 'tour' && (
       <div className="next-float no-print">
         <button type="button" className="next-find" aria-keyshortcuts="Control+K Meta+K" onClick={() => setTool('search')}><SearchIcon /><span>{t('Поиск', 'Іздеу')}</span><kbd aria-hidden="true">Ctrl K</kbd></button>
       </div>
+      )}
       {View && <View key={tool} onClose={() => setTool(null)} />}
     </>
   );

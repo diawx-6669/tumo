@@ -29,3 +29,7 @@ export const NextToday = () => {
     </>
   );
 };
+export const NextProfile = () => {
+  const { t } = useApp();
+  return <div><Button icon="eye" onClick={() => openTool('tour')}>{t('Экскурсия за 90 секунд', '90 секундтық экскурсия')}</Button></div>;
+};
