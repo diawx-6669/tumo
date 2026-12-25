@@ -1,7 +1,7 @@
 /* Поверх всех экранов: поиск и инструменты */
 import { useEffect, useState, type ComponentType } from 'react';
-import { useApp } from '../context';
 import { onOpenTool, type Tool } from './open';
+import { FindButton } from './FindButton';
 import { Search } from './Search';
 import { SelfCheck } from './SelfCheck';
 import { Tour } from './Tour';
@@ -24,7 +24,6 @@ const VIEW: Record<Tool, ComponentType<{ onClose: () => void }>> = {
 };
 
 export function NextLayer() {
-  const { t } = useApp();
   const [tool, setTool] = useState<Tool | null>(null);
   useEffect(() => onOpenTool(setTool), []);
   useEffect(() => {
@@ -44,11 +43,10 @@ export function NextLayer() {
       {tool !== 'tour' && (
       <div className="next-float no-print">
         <TimerPill />
-        <button type="button" className="next-find" aria-keyshortcuts="Control+K Meta+K" onClick={() => setTool('search')}><SearchIcon /><span>{t('Поиск', 'Іздеу')}</span><kbd aria-hidden="true">Ctrl K</kbd></button>
+        <FindButton />
       </div>
       )}
       {View && <View key={tool} onClose={() => setTool(null)} />}
     </>
   );
 }
-const SearchIcon = () => <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg>;

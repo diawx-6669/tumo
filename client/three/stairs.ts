@@ -81,9 +81,10 @@ export class StairStage extends Stage {
       this.tower.add(mesh);
     });
 
-    const poleLen = top * RISE + 12;
-    const pole = new CylinderGeometry(0.15, 0.15, poleLen, 20, 1);
-    const poleMesh = new Mesh(pole, flat(C.mist));
+    // столб кончается у двери и темнее ступеней: в кадре главные ступени и фигурка
+    const poleLen = top * RISE + 1.8 + RAIL;
+    const pole = new CylinderGeometry(0.11, 0.11, poleLen, 20, 1);
+    const poleMesh = new Mesh(pole, flat(C.limeSide));
     poleMesh.position.y = poleLen / 2 - 1.8;
     this.tower.add(poleMesh);
 

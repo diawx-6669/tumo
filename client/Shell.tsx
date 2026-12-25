@@ -3,6 +3,7 @@ import type { Language } from '@shared/contracts';
 import { AppContext, useApp, type AppState } from './context';
 import { useT } from './i18n';
 import type { Screen } from './nav';
+import { FindButton } from './next/FindButton';
 import { morph, pause } from './show/motion';
 import { Fallback } from './StairView';
 import { Icon, iconMask, Note, type IconName } from './ui';
@@ -63,6 +64,7 @@ export function Shell({ screen, children }: { screen: Screen; children: ReactNod
       <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.getElementById('main')?.focus(); }}>{t('К содержанию', 'Мазмұнға өту')}</a>
       <aside className="side on-ink no-print">
         <Brand />
+        <FindButton />
         <nav aria-label={t('Разделы', 'Бөлімдер')}>{NAV.map((i) => link(i))}</nav>
         <div className="side__foot">
           <LangSwitch lang={lang} setLang={setLang} />

@@ -21,7 +21,8 @@
 .next-pill:hover { background: var(--white); }
 .next-find kbd { display: none; font: 600 14px var(--text); }
 @media (max-width: 959px) { .next-find { justify-content: center; width: 52px; min-height: 52px; padding: 0; border-radius: 26px; } .next-find span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
-@media (min-width: 960px) { .next-float { right: 24px; bottom: 24px; } .next-find kbd { display: inline; } }
+/* на компьютере поиск стоит в боковом меню: плавающая кнопка закрывала текст экрана */
+@media (min-width: 960px) { .next-float { right: 24px; bottom: 24px; } .next-float .next-find { display: none; } .next-find kbd { display: inline; } }
 /* последняя кнопка страницы не прячется под поиском */
 .shell:has(+ .next-float) .page { padding-bottom: calc(150px + env(safe-area-inset-bottom)); }
 .next-search ul { display: grid; max-height: 52dvh; overflow-y: auto; border-top: 1px solid var(--line); }
