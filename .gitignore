@@ -7,3 +7,6 @@ dist/
 Thumbs.db
 .env*
 demo.mp4
+# логины и пароли из архива организаторов: в публичный репозиторий не кладём
+data/accounts.csv
+data/tumo_demo_data.json
