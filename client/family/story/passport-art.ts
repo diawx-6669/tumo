@@ -9,9 +9,9 @@ export const CARD = { w: 1000, h: 1400 } as const;
 export type ThemeId = 'night' | 'lime' | 'paper';
 export type Theme = { id: ThemeId; bg: string; deep: string; text: string; soft: string; accent: string; tone: (c: string) => string; dark: boolean };
 export const THEMES: Theme[] = [
-  { id: 'night', bg: '#0D2226', deep: '#06151A', text: '#F7FAF5', soft: '#A9BDB8', accent: '#B7FF96', tone: (c) => c, dark: true },
-  { id: 'lime', bg: '#B7FF96', deep: '#93EE74', text: '#0D2226', soft: '#2C4A40', accent: '#0D2226', tone: (c) => mix(c, '#0D2226', 0.78), dark: false },
-  { id: 'paper', bg: '#F7FAF5', deep: '#E3EAE6', text: '#0D2226', soft: '#4E6165', accent: '#12734A', tone: (c) => mix(c, '#0D2226', 0.42), dark: false },
+  { id: 'night', bg: '#111111', deep: '#120B14', text: '#FBF7FB', soft: '#BFB0C1', accent: '#CA7ED4', tone: (c) => c, dark: true },
+  { id: 'lime', bg: '#CA7ED4', deep: '#CB8ED4', text: '#111111', soft: '#462C4A', accent: '#111111', tone: (c) => mix(c, '#111111', 0.78), dark: false },
+  { id: 'paper', bg: '#FBF7FB', deep: '#EDD9EB', text: '#111111', soft: '#54595F', accent: '#12734A', tone: (c) => mix(c, '#111111', 0.42), dark: false },
 ];
 const TEXT = "'Geologica Variable', system-ui, Arial, sans-serif", SIGN = "'Unbounded Variable', 'Geologica Variable', Arial, sans-serif";
 /** Без явной загрузки холст молча возьмёт запасной шрифт */
@@ -44,7 +44,7 @@ function pattern(c: C, seed: number, color: string, strength: number) {
 function base(c: C, th: Theme) {
   c.fillStyle = th.bg; c.fillRect(0, 0, CARD.w, CARD.h);
   const g = c.createRadialGradient(500, 560, 60, 500, 560, 1000);
-  g.addColorStop(0, th.dark ? '#17383D' : mix(th.bg, '#FFFFFF', 0.55)); g.addColorStop(1, th.deep);
+  g.addColorStop(0, th.dark ? '#38243F' : mix(th.bg, '#FFFFFF', 0.55)); g.addColorStop(1, th.deep);
   c.fillStyle = g; c.fillRect(0, 0, CARD.w, CARD.h);
 }
 const lines = (c: C, font: string, s: string, max: number) => { c.font = font; return wrapText(s, max, (x) => c.measureText(x).width); };
@@ -86,7 +86,7 @@ export function drawFront(c: C, p: PassportData, e: Emblem, th: Theme, lang: Lan
     const width = c.measureText(s[lang]).width + 62;
     if (x + width > 916) { x = 92; y += 62; }
     if (y > 1300) break;
-    c.fillStyle = th.dark ? alpha('#FFFFFF', 0.09) : alpha('#0D2226', 0.09); c.beginPath(); c.roundRect(x, y - 34, width - 12, 48, 12); c.fill();
+    c.fillStyle = th.dark ? alpha('#FFFFFF', 0.09) : alpha('#111111', 0.09); c.beginPath(); c.roundRect(x, y - 34, width - 12, 48, 12); c.fill();
     c.fillStyle = th.tone(LOOKS[s.id].color); c.beginPath(); c.arc(x + 24, y - 10, 8, 0, 7); c.fill();
     c.fillStyle = th.text; c.fillText(s[lang], x + 42, y); x += width;
   }
@@ -103,7 +103,7 @@ export function drawBack(c: C, p: PassportData, e: Emblem, th: Theme, lang: Lang
   c.fillStyle = th.soft; c.font = `500 30px ${TEXT}`; c.fillText(p.name, 90, 220);
   let y = 300, step = 0;
   const shown = (n: number) => Math.min(1, Math.max(0, reveal * 9 - n * 0.6));
-  const head = (s: string) => { c.globalAlpha = shown(step); c.fillStyle = th.accent === '#0D2226' ? th.text : th.accent; c.font = `700 30px ${TEXT}`; c.fillText(s, 90, y); y += 48; };
+  const head = (s: string) => { c.globalAlpha = shown(step); c.fillStyle = th.accent === '#111111' ? th.text : th.accent; c.font = `700 30px ${TEXT}`; c.fillText(s, 90, y); y += 48; };
   const item = (s: string, note = '') => {
     const a = shown(step++); c.globalAlpha = a;
     const dx = (1 - a) * 40;

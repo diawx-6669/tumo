@@ -42,7 +42,7 @@ function texture(id: SkillId): Uint8Array {
   const ready = cache.get(id);
   if (ready) return ready;
   const s = seedOf(id) % 9973, noise = noise3(s), out = new Uint8Array(TW * TH * 3), color = LOOKS[id].color;
-  const dark = rgb(mix(color, '#081A1F', 0.74)), main = rgb(color), light = rgb(mix(color, '#FFFFFF', 0.72));
+  const dark = rgb(mix(color, '#1A101E', 0.74)), main = rgb(color), light = rgb(mix(color, '#FFFFFF', 0.72));
   for (let y = 0; y < TH; y++) {
     const v = (y + 0.5) / TH, lat = (v - 0.5) * Math.PI, cl = Math.cos(lat), sl = Math.sin(lat);
     for (let x = 0; x < TW; x++) {

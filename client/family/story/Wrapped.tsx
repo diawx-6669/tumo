@@ -163,14 +163,14 @@ function Hello({ s, emblem, calm, stop }: { s: Extract<Scene, { id: 'hello' }>; 
       font(); const wide = g.measureText(s.name).width; if (wide > W * 0.86) { size *= (W * 0.86) / wide; font(); }
       g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(s.name, W / 2, H / 2);
       const px = g.getImageData(0, 0, W, H).data, rnd = random(emblem.seed), step = Math.max(2.6, w / 150), list: typeof dots.current.list = [];
-      const colors = emblem.rays.length ? emblem.rays : ['#B7FF96'];
+      const colors = emblem.rays.length ? emblem.rays : ['#CA7ED4'];
       for (let y = 0; y < H; y += step) for (let x = 0; x < W; x += step) if (px[(Math.floor(y) * W + Math.floor(x)) * 4 + 3]! > 120) {
         const a = rnd() * Math.PI * 2, far = w * (0.4 + rnd() * 0.8);
-        list.push({ x, y: h * 0.46 - H / 2 + y, sx: w / 2 + Math.cos(a) * far, sy: h * 0.46 + Math.sin(a) * far, d: rnd() * 0.7 + (x / W) * 0.5, c: rnd() < 0.8 ? '#F7FAF5' : colors[Math.floor(rnd() * colors.length)]!, r: step * 0.4 });
+        list.push({ x, y: h * 0.46 - H / 2 + y, sx: w / 2 + Math.cos(a) * far, sy: h * 0.46 + Math.sin(a) * far, d: rnd() * 0.7 + (x / W) * 0.5, c: rnd() < 0.8 ? '#FBF7FB' : colors[Math.floor(rnd() * colors.length)]!, r: step * 0.4 });
       }
       dots.current = { key, list };
     }
-    const g = c.createRadialGradient(w / 2, h * 0.46, 0, w / 2, h * 0.46, h * 0.6); g.addColorStop(0, '#1A4147'); g.addColorStop(1, '#06151A');
+    const g = c.createRadialGradient(w / 2, h * 0.46, 0, w / 2, h * 0.46, h * 0.6); g.addColorStop(0, '#411B46'); g.addColorStop(1, '#120B14');
     c.fillStyle = g; c.fillRect(0, 0, w, h);
     c.globalAlpha = 0.3 * ease(time / 2.4); drawEmblem(c, w / 2, h * 0.46, Math.min(w * 0.62, h * 0.4), emblem, { t: time * 2, grow: ease(time / 2.4) }); c.globalAlpha = 1;
     for (const d of dots.current.list) {
@@ -189,8 +189,8 @@ function Awards({ s, seed, calm, stop }: { s: Extract<Scene, { id: 'awards' }>; 
   const dust = useMemo(() => { const rnd = random(seed); return Array.from({ length: 130 }, () => [rnd(), rnd(), rnd(), rnd() * 6] as const); }, [seed]);
   const pace = Math.min(0.42, 3.6 / stars.length);
   const draw: Draw = (c, w, h, time) => {
-    c.fillStyle = '#050F13'; c.fillRect(0, 0, w, h);
-    for (const [x, y, k, p] of dust) { c.globalAlpha = 0.18 + 0.4 * k * (0.6 + 0.4 * Math.sin(time * 1.5 + p)); c.fillStyle = '#DDEBE6'; c.fillRect(x * w, ((y + time * 0.004 * (0.3 + k)) % 1) * h, 1 + k * 1.4, 1 + k * 1.4); }
+    c.fillStyle = '#100711'; c.fillRect(0, 0, w, h);
+    for (const [x, y, k, p] of dust) { c.globalAlpha = 0.18 + 0.4 * k * (0.6 + 0.4 * Math.sin(time * 1.5 + p)); c.fillStyle = '#E9DDEB'; c.fillRect(x * w, ((y + time * 0.004 * (0.3 + k)) % 1) * h, 1 + k * 1.4, 1 + k * 1.4); }
     c.globalAlpha = 1;
     c.lineWidth = 1.5;
     stars.forEach((a, k) => {
