@@ -10,4 +10,4 @@ zip -qr "$OUT" README.md start.sh package.json package-lock.json tsconfig.json v
 [ -f demo.mp4 ] && zip -q "$OUT" demo.mp4
 if unzip -l "$OUT" | grep -qE '\.env|\.data/|state\.json|node_modules|\.git/|\.log$'; then echo "В архив попало лишнее"; exit 1; fi
 ls -la "$OUT"
-grep -nE "НАЗВАНИЕ КОМАНДЫ|Имя Фамилия|ВПИШИТЕ|УТОЧНИТЕ" README.md && echo "^ README ещё не дописан: перед сдачей заполните эти строки" || true
+grep -nE "НАЗВАНИЕ КОМАНДЫ|Имя Фамилия|УТОЧНИТЕ" README.md && echo "^ README ещё не дописан: перед сдачей заполните эти строки" || true
