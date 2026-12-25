@@ -2,17 +2,20 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import express, { type NextFunction, type Request, type Response } from 'express';
 import type {
-  ApiError, Center, Dashboard, ErrorCode, Me, ParentEntry, ParentFamily, SessionInfo, ShareCreated, ShareInfo, ShareSections, ShareState,
+  ApiError, Center, Dashboard, ErrorCode, Me, ParentEntry, ParentFamily, ProtectReport, SecurityEventType, SecurityInfo, SessionInfo, ShareCreated, ShareInfo, ShareSections, ShareState,
 } from '../shared/contracts';
 import { AS_OF, loadData } from './data';
 import { buildDashboard, buildParentSummary, friendRef } from './domain';
 import { buildCalendar } from './ics';
 import { hashPassword, Limiter, parseCookies, randomToken, safeEqual, sha256, verifyPassword } from './security';
-import { Store, type StoredShare } from './store';
+import { Store, type StoredEvent, type StoredShare } from './store';
 
 const HOUR = 3_600_000;
 const SESSION_IDLE = 2 * HOUR;
 const SESSION_MAX = 12 * HOUR;
+/** «Запомнить меня» */
+const REMEMBER = 30 * 24 * HOUR;
+const MAX_EVENTS = 50;
 const MAX_ACTIVE_SHARES = 10;
 const PIN_TRIES = 5;
 const STUDENT_COOKIE = 'qadam_sid';
@@ -29,7 +32,7 @@ class Fail extends Error {
 
 const hostOf = (origin: string) => { try { return new URL(origin).host; } catch { return null; } };
 
-type Session = { key: string; learnerId: string; csrf: string; device: string; createdAt: number; seenAt: number };
+type Session = { key: string; learnerId: string; csrf: string; device: string; createdAt: number; seenAt: number; remember?: boolean };
 type FamilySession = { key: string; opened: { ref: string; shareId: string; tokenHash: string }[]; seenAt: number };
 
 /** Общее состояние для нескольких копий сервера (Vercel). save отвечает false, если его успел изменить кто-то другой */
@@ -90,21 +93,34 @@ export async function createApp(opts: AppOptions) {
     }
     return d;
   };
-  const meOf = (s: Session): Me => ({ csrf: s.csrf, dashboard: dashboardOf(s.learnerId), privacy: { showPairToFriends: store.prefs(s.learnerId).showPairToFriends } });
+  const meOf = (s: Session): Me => ({ csrf: s.csrf, dashboard: dashboardOf(s.learnerId), privacy: { showPairToFriends: store.prefs(s.learnerId).showPairToFriends }, alerts: alertsOf(s).length });
+
+  /* ── журнал безопасности ── */
+  const refOf = (s: Session) => sha256(s.key).slice(0, 12);
+  /** Пишет только тип, время, устройство и ID ссылки. Сохраняет вызывающий */
+  const log = (learnerId: string, type: SecurityEventType, extra: Omit<StoredEvent, 'type' | 'at'> = {}) => {
+    const g = store.guard(learnerId);
+    g.events = [...g.events, { type, at: now(), ...extra }].slice(-MAX_EVENTS);
+  };
+  const LOUD = new Set<SecurityEventType>(['new-device', 'login-blocked', 'password', 'share-created', 'share-revoked', 'share-locked', 'protected']);
+  const alertsOf = (s: Session) => { const g = store.guard(s.learnerId); return g.events.filter((e) => LOUD.has(e.type) && e.at > g.seenAt && e.session !== refOf(s)); };
 
   /* ── сессии ── */
+  const dead = (s: Session) => now() - s.seenAt > (s.remember ? REMEMBER : SESSION_IDLE) || now() - s.createdAt > (s.remember ? REMEMBER : SESSION_MAX);
+  const sessionsOf = (learnerId: string) => [...sessions.values()].filter((x) => x.learnerId === learnerId && !dead(x));
+  const closeOthers = (s: Session) => { const list = sessionsOf(s.learnerId).filter((x) => x.key !== s.key); for (const x of list) sessions.delete(x.key); return list.length; };
   const cookie = (req: Request, res: Response, name: string, value: string, path: string, maxAge: number) =>
     res.append('Set-Cookie', `${name}=${value}; Path=${path}; HttpOnly; SameSite=Strict; Max-Age=${maxAge}${req.secure ? '; Secure' : ''}`);
   const sessionOf = (req: Request): Session | null => {
     const raw = parseCookies(req.headers.cookie)[STUDENT_COOKIE];
     const s = raw && sessions.get(sha256(raw));
     if (!s) return null;
-    if (now() - s.seenAt > SESSION_IDLE || now() - s.createdAt > SESSION_MAX) { sessions.delete(s.key); return null; }
+    if (dead(s)) { sessions.delete(s.key); return null; }
     s.seenAt = now();
     return s;
   };
   const sweep = () => {
-    for (const s of sessions.values()) if (now() - s.seenAt > SESSION_IDLE || now() - s.createdAt > SESSION_MAX) sessions.delete(s.key);
+    for (const s of sessions.values()) if (dead(s)) sessions.delete(s.key);
     for (const f of families.values()) if (now() - f.seenAt > SESSION_MAX) families.delete(f.key);
   };
   const student = (req: Request): Session => {
@@ -131,6 +147,11 @@ export async function createApp(opts: AppOptions) {
     const s = store.state.shares.find((x) => x.id === id && x.learnerId === learnerId);
     if (!s) throw new Fail('NOT_FOUND');
     return s;
+  };
+  const revokeAll = (learnerId: string) => {
+    const list = store.state.shares.filter((x) => x.learnerId === learnerId && !x.revokedAt && shareState(x) !== 'expired');
+    for (const x of list) x.revokedAt = now();
+    return list.length;
   };
   const SHARE_REASON = { expired: 'SHARE_EXPIRED', revoked: 'SHARE_REVOKED', locked: 'SHARE_LOCKED' } as const;
   const shareUrl = (req: Request, token: string) => `${req.protocol}://${req.headers.host}/family#${token}`;
@@ -234,6 +255,7 @@ export async function createApp(opts: AppOptions) {
     const b = body(req);
     const username = text(b.username, 80).trim().toLowerCase();
     const password = text(b.password, 200);
+    const remember = b.remember === undefined ? false : bool(b.remember);
     const ip = req.ip ?? '';
     const key = `${username}|${ip}`;
     const wait = Math.max(loginByUser.retryAfter(key), loginByIp.retryAfter(ip));
@@ -245,6 +267,7 @@ export async function createApp(opts: AppOptions) {
       loginByUser.fail(key);
       loginByIp.fail(ip);
       const locked = loginByUser.retryAfter(key);
+      if (locked && learnerId) { log(learnerId, 'login-blocked'); store.save(); }
       throw locked ? new Fail('TOO_MANY_ATTEMPTS', { retryAfterSec: locked }) : new Fail('INVALID_CREDENTIALS');
     }
     loginByUser.clear(key);
@@ -252,9 +275,13 @@ export async function createApp(opts: AppOptions) {
     const old = sessionOf(req);
     if (old) sessions.delete(old.key);
     const sid = randomToken();
-    const s: Session = { key: sha256(sid), learnerId, csrf: randomToken(24), device: deviceOf(req.headers['user-agent']), createdAt: now(), seenAt: now() };
+    const s: Session = { key: sha256(sid), learnerId, csrf: randomToken(24), device: deviceOf(req.headers['user-agent']), createdAt: now(), seenAt: now(), ...(remember ? { remember } : {}) };
     sessions.set(s.key, s);
-    cookie(req, res, STUDENT_COOKIE, sid, '/api', SESSION_MAX / 1000);
+    const g = store.guard(learnerId);
+    log(learnerId, g.devices.length && !g.devices.includes(s.device) ? 'new-device' : 'login', { device: s.device, session: refOf(s) });
+    g.devices = [...new Set([...g.devices, s.device])].slice(-20);
+    store.save();
+    cookie(req, res, STUDENT_COOKIE, sid, '/api', (remember ? REMEMBER : SESSION_MAX) / 1000);
     res.json(meOf(s));
   });
   api.post('/logout', (req, res) => {
@@ -276,23 +303,65 @@ export async function createApp(opts: AppOptions) {
     const username = accounts.find((a) => a.learnerId === s.learnerId)!.username;
     if (next.length < 8 || new Set(next).size < 4 || next === current || next.toLowerCase().includes(username.split('.')[0]!)) throw new Fail('WEAK_PASSWORD');
     store.state.passwords[s.learnerId] = await hashPassword(next, scryptN);
+    store.guard(s.learnerId).passwordChangedAt = now();
+    log(s.learnerId, 'password', { device: s.device, session: refOf(s) });
     store.save();
     passwordChange.clear(s.learnerId);
-    for (const x of [...sessions.values()]) if (x.learnerId === s.learnerId && x.key !== s.key) sessions.delete(x.key);
+    closeOthers(s);
     res.json({ ok: true });
   });
-  api.get('/sessions', (req, res) => {
-    const s = student(req);
-    const list: SessionInfo[] = [...sessions.values()]
-      .filter((x) => x.learnerId === s.learnerId && now() - x.seenAt <= SESSION_IDLE && now() - x.createdAt <= SESSION_MAX)
-      .sort((a, b) => b.seenAt - a.seenAt)
-      .map((x) => ({ ref: sha256(x.key).slice(0, 12), current: x.key === s.key, device: x.device, createdAt: iso(x.createdAt), lastSeenAt: iso(x.seenAt) }));
-    res.json(list);
-  });
+  const sessionList = (s: Session): SessionInfo[] => sessionsOf(s.learnerId)
+    .sort((a, b) => b.seenAt - a.seenAt)
+    .map((x) => ({ ref: refOf(x), current: x.key === s.key, device: x.device, createdAt: iso(x.createdAt), lastSeenAt: iso(x.seenAt) }));
+  api.get('/sessions', (req, res) => { res.json(sessionList(student(req))); });
   api.delete('/sessions/others', (req, res) => {
     const s = student(req);
-    for (const x of [...sessions.values()]) if (x.learnerId === s.learnerId && x.key !== s.key) sessions.delete(x.key);
+    if (closeOthers(s)) { log(s.learnerId, 'session-closed', { device: s.device, session: refOf(s) }); store.save(); }
     res.json({ ok: true });
+  });
+  api.delete('/sessions/:ref', (req, res) => {
+    const s = student(req);
+    const x = sessionsOf(s.learnerId).find((o) => refOf(o) === req.params.ref);
+    if (!x) throw new Fail('NOT_FOUND');
+    sessions.delete(x.key);
+    log(s.learnerId, 'session-closed', { device: s.device, session: refOf(s) });
+    store.save();
+    res.json({ ok: true });
+  });
+
+  /* центр безопасности */
+  api.get('/security', (req, res) => {
+    const s = student(req);
+    const g = store.guard(s.learnerId);
+    const mine = store.state.shares.filter((x) => x.learnerId === s.learnerId);
+    const active = mine.filter((x) => shareState(x) === 'active');
+    const fresh = new Set(alertsOf(s));
+    const before = g.events.filter((e) => (e.type === 'login' || e.type === 'new-device') && e.session !== refOf(s)).at(-1);
+    res.json({
+      passwordChangedAt: g.passwordChangedAt ? iso(g.passwordChangedAt) : null,
+      previousLogin: before ? { at: iso(before.at), device: before.device ?? '—' } : null,
+      sessions: sessionList(s),
+      shares: { active: active.length, withoutPin: active.filter((x) => !x.pin).length },
+      events: [...g.events].reverse().map((e) => ({ type: e.type, at: iso(e.at), device: e.device ?? null, label: mine.find((x) => x.id === e.shareId)?.label ?? null, fresh: fresh.has(e) })),
+    } satisfies SecurityInfo);
+  });
+  api.post('/security/seen', (req, res) => {
+    store.guard(student(req).learnerId).seenAt = now();
+    store.save();
+    res.json({ ok: true });
+  });
+  /** Экстренная защита: личность подтверждаем паролем, учебные данные не трогаем */
+  api.post('/security/protect', async (req, res) => {
+    const s = student(req);
+    const password = text(body(req).password, 200);
+    const wait = passwordChange.retryAfter(s.learnerId);
+    if (wait) throw new Fail('TOO_MANY_ATTEMPTS', { retryAfterSec: wait });
+    if (!(await verifyPassword(password, store.state.passwords[s.learnerId]!))) { passwordChange.fail(s.learnerId); throw new Fail('INVALID_CREDENTIALS'); }
+    passwordChange.clear(s.learnerId);
+    const report: ProtectReport = { sessions: closeOthers(s), shares: revokeAll(s.learnerId) };
+    log(s.learnerId, 'protected', { device: s.device, session: refOf(s) });
+    store.save();
+    res.json(report);
   });
   api.patch('/privacy', (req, res) => {
     const s = student(req);
@@ -340,6 +409,7 @@ export async function createApp(opts: AppOptions) {
       createdAt: now(), expiresAt: now() + hours * HOUR, revokedAt: null, openCount: 0, lastOpenedAt: null,
     };
     store.state.shares.push(share);
+    log(s.learnerId, 'share-created', { shareId: share.id, device: s.device, session: refOf(s) });
     store.save();
     res.status(201).json({ share: shareInfo(share), url: shareUrl(req, token) } satisfies ShareCreated);
   });
@@ -362,13 +432,20 @@ export async function createApp(opts: AppOptions) {
     const token = randomToken();
     share.retiredHashes.push(share.tokenHash);
     Object.assign(share, { tokenHash: sha256(token), pinFails: 0 });
+    log(s.learnerId, 'share-rotated', { shareId: share.id, device: s.device, session: refOf(s) });
     store.save();
     res.json({ share: shareInfo(share), url: shareUrl(req, token) } satisfies ShareCreated);
+  });
+  api.delete('/shares', (req, res) => {
+    const s = student(req);
+    if (revokeAll(s.learnerId)) log(s.learnerId, 'share-revoked', { device: s.device, session: refOf(s) });
+    store.save();
+    res.json({ ok: true });
   });
   api.delete('/shares/:id', (req, res) => {
     const s = student(req);
     const share = ownShare(s.learnerId, req.params.id);
-    share.revokedAt ??= now();
+    if (!share.revokedAt) { share.revokedAt = now(); log(s.learnerId, 'share-revoked', { shareId: share.id, device: s.device, session: refOf(s) }); }
     store.save();
     res.json(shareInfo(share));
   });
@@ -395,12 +472,14 @@ export async function createApp(opts: AppOptions) {
       const pin = text(b.pin, 10);
       share.pinFails += 1; // засчитываем до проверки: параллельные запросы не дадут лишних попыток
       if (!(await verifyPassword(pin, share.pin))) {
+        if (share.pinFails === PIN_TRIES) log(share.learnerId, 'share-locked', { shareId: share.id });
         store.save();
         throw share.pinFails >= PIN_TRIES ? new Fail('SHARE_LOCKED') : new Fail('PIN_INVALID', { attemptsLeft: PIN_TRIES - share.pinFails });
       }
       share.pinFails = 0;
     }
     share.openCount += 1;
+    if (!already) log(share.learnerId, 'share-opened', { shareId: share.id, device: deviceOf(req.headers['user-agent']) });
     share.lastOpenedAt = now();
     store.save();
     let family = existing;

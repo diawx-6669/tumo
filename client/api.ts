@@ -1,5 +1,5 @@
 import type {
-  ApiError, Center, ErrorCode, Me, ParentFamily, ParentSummary, SessionInfo, ShareCreate, ShareCreated, ShareInfo, SharePatch, ShareSections,
+  ApiError, Center, ErrorCode, Me, ParentFamily, ParentSummary, ProtectReport, SecurityInfo, SessionInfo, ShareCreate, ShareCreated, ShareInfo, SharePatch, ShareSections,
 } from '@shared/contracts';
 
 /** Любая неудача запроса. Текст для человека: errorText(e, lang) из client/i18n */
@@ -34,12 +34,18 @@ const keepCsrf = (me: Me) => { csrf = me.csrf; return me; };
 const id = encodeURIComponent;
 
 export const api = {
-  login: (username: string, password: string) => call<Me>('POST', '/login', { username, password }).then(keepCsrf),
+  login: (username: string, password: string, remember = false) => call<Me>('POST', '/login', { username, password, remember }).then(keepCsrf),
   logout: () => call<{ ok: true }>('POST', '/logout'),
   me: () => call<Me>('GET', '/me').then(keepCsrf),
   changePassword: (current: string, next: string) => call<{ ok: true }>('POST', '/password', { current, next }),
   sessions: () => call<SessionInfo[]>('GET', '/sessions'),
   closeOtherSessions: () => call<{ ok: true }>('DELETE', '/sessions/others'),
+  closeSession: (ref: string) => call<{ ok: true }>('DELETE', `/sessions/${id(ref)}`),
+  security: {
+    get: () => call<SecurityInfo>('GET', '/security'),
+    seen: () => call<{ ok: true }>('POST', '/security/seen'),
+    protect: (password: string) => call<ProtectReport>('POST', '/security/protect', { password }),
+  },
   setPrivacy: (showPairToFriends: boolean) => call<{ ok: true }>('PATCH', '/privacy', { showPairToFriends }),
   hideRequest: (ref: string, hidden: boolean) => call<{ ok: true }>('PATCH', `/requests/${id(ref)}`, { hidden }),
   center: () => call<Center>('GET', '/center'),
@@ -49,6 +55,7 @@ export const api = {
     create: (body: ShareCreate) => call<ShareCreated>('POST', '/shares', body),
     update: (shareId: string, patch: SharePatch) => call<ShareInfo>('PATCH', `/shares/${id(shareId)}`, patch),
     rotate: (shareId: string) => call<ShareCreated>('POST', `/shares/${id(shareId)}/rotate`),
+    revokeAll: () => call<{ ok: true }>('DELETE', '/shares'),
     revoke: (shareId: string) => call<ShareInfo>('DELETE', `/shares/${id(shareId)}`),
   },
   parent: {

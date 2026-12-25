@@ -1,15 +1,15 @@
-import { useEffect, useState, type FormEvent } from 'react';
-import type { SessionInfo, Skill } from '@shared/contracts';
-import { api, ApiFail } from '../api';
+import { useState } from 'react';
+import type { Skill } from '@shared/contracts';
 import { useApp } from '../context';
-import { errorText, fmtDate, fmtMoment, fmtPair } from '../i18n';
-import { Button, Chip, Icon, Note, toast } from '../ui';
+import { fmtDate, fmtPair } from '../i18n';
+import { Button, Chip, Icon } from '../ui';
 import { MORE } from '../Shell';
 import { LOOKS } from '../family/story/look';
 import { pour } from '../show/motion';
 import { NextProfile } from '../next';
 import { paint, readColor, saveColor, TUMO } from '../theme';
 import { SkillIcon, SkillTag } from './parts';
+import { Security } from './Security';
 
 const years = (d: string, asOf: string) => `${d.slice(0, 4)}` !== asOf.slice(0, 4) ? ` ${d.slice(0, 4)}` : '';
 
@@ -59,50 +59,6 @@ function ColorPick({ id, skills }: { id: string; skills: Skill[] }) {
         ))}
       </div>
     </div>
-  );
-}
-
-function Security() {
-  const { t, lang } = useApp();
-  const [list, setList] = useState<SessionInfo[] | null>(null);
-  const [fail, setFail] = useState('');
-  const [busy, setBusy] = useState(false);
-  const load = () => api.sessions().then(setList, () => setList([]));
-  useEffect(() => { void load(); }, []);
-  const change = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    const form = e.currentTarget, f = new FormData(form);
-    setFail('');
-    if (f.get('next') !== f.get('again')) { setFail(t('Новые пароли не совпадают.', 'Жаңа құпиясөздер сәйкес емес.')); return; }
-    setBusy(true);
-    try {
-      await api.changePassword(String(f.get('current')), String(f.get('next')));
-      form.reset();
-      await load();
-      toast(t('Пароль изменён, на других устройствах выполнен выход', 'Құпиясөз өзгерді, басқа құрылғылардан шықты'));
-    } catch (x) { setFail(errorText(x as ApiFail, lang)); } finally { setBusy(false); }
-  };
-  const others = (list ?? []).filter((s) => !s.current);
-  return (
-    <section className="open stack">
-      <h2>{t('Защита аккаунта', 'Аккаунтты қорғау')}</h2>
-      <div className="stack stack--s">
-        <h3>{t('Где выполнен вход', 'Қай жерден кірілген')}</h3>
-        {list === null ? <p role="status" className="muted">{t('Загружаем…', 'Жүктелуде…')}</p> : (
-          <ul className="stack stack--s">{list.map((s) => <li key={s.ref} className="person"><span className="ava"><Icon name="phone" /></span><span><b>{s.device}</b><span className="muted small">{s.current ? t('Это устройство', 'Осы құрылғы') : t(`Был здесь ${fmtMoment(s.lastSeenAt, lang)}`, `Соңғы кіру: ${fmtMoment(s.lastSeenAt, lang)}`)}</span></span></li>)}</ul>
-        )}
-        {others.length > 0 && <Button icon="logout" onClick={() => api.closeOtherSessions().then(load).then(() => toast(t('На других устройствах выполнен выход', 'Басқа құрылғылардан шықты')))}>{t('Выйти на других устройствах', 'Басқа құрылғылардан шығу')}</Button>}
-      </div>
-      <form className="stack stack--s" onSubmit={change}>
-        <h3>{t('Сменить пароль', 'Құпиясөзді өзгерту')}</h3>
-        <p className="small muted">{t('Если пароль узнал кто-то ещё, смени его: чужие входы закроются сразу.', 'Құпиясөзді біреу біліп қойса, ауыстыр: бөтен кірулер бірден жабылады.')}</p>
-        <label className="field"><span>{t('Текущий пароль', 'Қазіргі құпиясөз')}</span><input className="input" name="current" type="password" autoComplete="current-password" required /></label>
-        <label className="field"><span>{t('Новый пароль, от 8 символов', 'Жаңа құпиясөз, кемінде 8 таңба')}</span><input className="input" name="next" type="password" autoComplete="new-password" minLength={8} required /></label>
-        <label className="field"><span>{t('Новый пароль ещё раз', 'Жаңа құпиясөзді қайтала')}</span><input className="input" name="again" type="password" autoComplete="new-password" minLength={8} required /></label>
-        {fail && <Note tone="bad" role="alert">{fail}</Note>}
-        <Button type="submit" variant="main" icon="key" busy={busy}>{t('Сменить пароль', 'Құпиясөзді өзгерту')}</Button>
-      </form>
-    </section>
   );
 }
 

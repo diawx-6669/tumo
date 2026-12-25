@@ -363,7 +363,26 @@ export type Me = {
   csrf: string;
   dashboard: Dashboard;
   privacy: { showPairToFriends: boolean };
+  /** непросмотренные события безопасности, которые сделало другое устройство */
+  alerts?: number;
 };
+
+/** Без паролей, токенов, кодов и адресов: только что и когда произошло */
+export type SecurityEventType =
+  | 'login' | 'new-device' | 'login-blocked' | 'password' | 'session-closed' | 'protected'
+  | 'share-created' | 'share-opened' | 'share-rotated' | 'share-revoked' | 'share-locked';
+export type SecurityEvent = { type: SecurityEventType; at: IsoDateTime; device: string | null; /** для кого ссылка */ label: string | null; fresh: boolean };
+export type SecurityInfo = {
+  /** null: ещё действует пароль, который выдали организаторы */
+  passwordChangedAt: IsoDateTime | null;
+  /** вход перед текущим, null если его не было */
+  previousLogin: { at: IsoDateTime; device: string } | null;
+  sessions: SessionInfo[];
+  shares: { active: number; withoutPin: number };
+  /** последние первыми, до 50 */
+  events: SecurityEvent[];
+};
+export type ProtectReport = { sessions: number; shares: number };
 
 export type SessionInfo = { ref: string; current: boolean; device: string; createdAt: IsoDateTime; lastSeenAt: IsoDateTime };
 

@@ -12,7 +12,8 @@
     "start": "node dist/server.mjs",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "check": "npm run typecheck && npm test"
+    "check": "npm run typecheck && npm test",
+    "package:submission": "bash scripts/pack.sh shreders"
   },
   "devDependencies": {
     "@fontsource-variable/geologica": "5.3.1",

@@ -371,3 +371,17 @@
 .parent__remind { display: none; }
 .parent:has(.fam-foot) > .parent__remind { display: grid; justify-items: start; gap: var(--s2); margin-top: var(--s4); }
 @media print { .parent { max-width: none; padding: 0; } }
+
+/* ── центр безопасности ── */
+.remember { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+.remember input { width: 24px; height: 24px; margin: 0; accent-color: var(--ink); }
+.remember small { display: block; color: var(--muted); font-size: 14px; }
+.alertdot { flex: none; width: 10px; height: 10px; margin-left: auto; border-radius: 50%; background: var(--accent); }
+.guardlist > li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 2px 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+.guardlist > li > .icon { margin-top: 2px; }
+.guardlist > li > span { display: grid; gap: 2px; }
+.guardlist .is-ok { color: var(--ok); }
+.guardlist .is-wait { color: var(--wait); }
+.guardlist .row { margin-top: 8px; }
+.seclog li { display: grid; gap: 1px; padding: 10px 0; border-top: 1px solid var(--line); }
+.seclog .is-fresh { padding-left: 12px; border-left: 4px solid var(--accent); }

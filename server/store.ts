@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { ShareSections } from '../shared/contracts';
+import type { SecurityEventType, ShareSections } from '../shared/contracts';
 import type { PasswordHash } from './security';
 
 export type StoredShare = {
@@ -8,8 +8,11 @@ export type StoredShare = {
   tokenHash: string; retiredHashes: string[]; pin: PasswordHash | null; pinFails: number;
   createdAt: number; expiresAt: number; revokedAt: number | null; openCount: number; lastOpenedAt: number | null;
 };
+/** session: какое устройство это сделало (короткий хеш), shareId вместо имени и адреса ссылки */
+export type StoredEvent = { type: SecurityEventType; at: number; device?: string; shareId?: string; session?: string };
+export type Guard = { events: StoredEvent[]; seenAt: number; devices: string[]; passwordChangedAt: number | null };
 export type Prefs = { showPairToFriends: boolean; hiddenRequests: string[] };
-type State = { version: 1; passwords: Record<string, PasswordHash>; shares: StoredShare[]; prefs: Record<string, Prefs> };
+type State = { version: 1; passwords: Record<string, PasswordHash>; shares: StoredShare[]; prefs: Record<string, Prefs>; guard?: Record<string, Guard> };
 
 /** Состояние приложения одним JSON-файлом: ставится без установки БД на любом iMac */
 export class Store {
@@ -26,6 +29,9 @@ export class Store {
   }
   prefs(learnerId: string): Prefs {
     return (this.state.prefs[learnerId] ??= { showPairToFriends: false, hiddenRequests: [] });
+  }
+  guard(learnerId: string): Guard {
+    return ((this.state.guard ??= {})[learnerId] ??= { events: [], seenAt: 0, devices: [], passwordChangedAt: null });
   }
   /** Запись через временный файл: обрыв питания не оставит половину JSON */
   save() {

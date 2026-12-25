@@ -55,7 +55,7 @@ export function Shell({ screen, children }: { screen: Screen; children: ReactNod
   const inner = useMemo(() => ({ ...app, go }), [app, screen]); // eslint-disable-line react-hooks/exhaustive-deps
   const mark = NAV.find((i) => i.screen === screen)?.icon ?? 'more';
   const link = (i: Item, label = t(i.ru, i.kk)) => (
-    <a key={i.screen} data-nav={i.screen} href={`#/${i.screen}`} aria-current={screen === i.screen ? 'page' : undefined} onClick={(e) => { e.preventDefault(); go(i.screen); }}><Icon name={i.icon} /><span>{label}</span></a>
+    <a key={i.screen} data-nav={i.screen} href={`#/${i.screen}`} aria-current={screen === i.screen ? 'page' : undefined} onClick={(e) => { e.preventDefault(); go(i.screen); }}><Icon name={i.icon} /><span>{label}</span>{i.screen === 'profile' && !!me.alerts && <span className="alertdot"><span className="vh">{t('Есть события безопасности', 'Қауіпсіздік оқиғалары бар')}</span></span>}</a>
   );
   const inMore = MORE.some((i) => i.screen === screen) || screen === 'more';
   return (

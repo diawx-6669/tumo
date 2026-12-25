@@ -29,7 +29,7 @@ export function Login({ lang, setLang, onLogin, notice }: { lang: Language; setL
     setBusy(true);
     setError(null);
     try {
-      const me = await api.login(String(f.get('username')).trim(), String(f.get('password')));
+      const me = await api.login(String(f.get('username')).trim(), String(f.get('password')), f.has('remember'));
       // лестница со входа перетекает в лестницу «Сегодня»: даём новой сцене собраться до снимка
       morph('login', async () => { flushSync(() => onLogin(me)); scrollTo(0, 0); await pause(60); });
     } catch (x) {
@@ -56,6 +56,7 @@ export function Login({ lang, setLang, onLogin, notice }: { lang: Language; setL
           <label className="field"><span>{t('Пароль', 'Құпиясөз')}</span>
             <span className="login__pass"><input className="input" name="password" type={shown ? 'text' : 'password'} autoComplete="current-password" required aria-invalid={error?.code === 'INVALID_CREDENTIALS' || undefined} />
               <button type="button" onClick={() => setShown(!shown)} aria-pressed={shown}><Icon name="eye" /><span className="vh">{t('Показать пароль', 'Құпиясөзді көрсету')}</span></button></span></label>
+          <label className="remember"><input type="checkbox" name="remember" /><span>{t('Запомнить меня на 30 дней', 'Мені 30 күнге есте сақтау')}<small>{t('Только на своём устройстве, не в классе.', 'Тек өз құрылғыңда, сыныпта емес.')}</small></span></label>
           <div aria-live="polite">{message && <Note tone={locked && wait <= 0 ? 'ok' : 'bad'}>{message}</Note>}</div>
           <Button type="submit" variant="main" wide busy={busy} disabled={wait > 0}>{t('Войти', 'Кіру')}</Button>
         </form>
