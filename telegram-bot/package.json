@@ -1,0 +1,37 @@
+{
+  "name": "qadam-telegram",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TUMO Qadam Bot — персональный помощник ученика TUMO Astana в Telegram",
+  "type": "module",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "setup": "tsx scripts/setup.ts",
+    "dev": "tsx src/index.ts",
+    "watch": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "npm run build && node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test \"tests/**/*.test.ts\"",
+    "link-code": "tsx scripts/link-code.ts",
+    "unlink": "tsx scripts/unlink.ts",
+    "check-data": "tsx scripts/check-data.ts",
+    "doctor": "tsx scripts/doctor.ts",
+    "mock-api": "tsx scripts/mock-api.ts"
+  },
+  "dependencies": {
+    "@resvg/resvg-wasm": "^2.6.2",
+    "csv-parse": "^7.0.3",
+    "dotenv": "^18.0.10",
+    "grammy": "^1.48.0",
+    "luxon": "^3.7.2",
+    "tsx": "^4.23.16",
+    "typescript": "5.9"
+  },
+  "devDependencies": {
+    "@types/luxon": "^3.7.6",
+    "@types/node": "^22.20.8"
+  }
+}
