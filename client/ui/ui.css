@@ -16,6 +16,7 @@ button, a, input, select, textarea, summary { -webkit-tap-highlight-color: trans
 :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; box-shadow: 0 0 0 2px var(--white); }
 .on-ink :focus-visible { outline-color: var(--lime); box-shadow: none; }
 .num { font-variant-numeric: tabular-nums; }
+.sign.num { white-space: nowrap; }
 .muted { color: var(--muted); }
 .small { font-size: 14px; }
 .vh { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -89,12 +90,12 @@ textarea.input { resize: vertical; min-height: 120px; line-height: 1.45; }
 .tabs button[aria-pressed='true'], .tabs button[aria-selected='true'] { background: var(--white); box-shadow: 0 0 0 1.5px var(--ink); }
 
 /* диалог: на телефоне выезжает снизу */
-.dialog { width: min(560px, 100vw); max-width: none; max-height: min(88dvh, 860px); margin: auto; padding: 0; border: 0; border-radius: var(--r-core); background: var(--white); color: var(--ink); overflow: auto; overscroll-behavior: contain; }
+.dialog { width: min(560px, 100vw); max-width: none; max-height: min(88dvh, 860px); margin: auto; padding: 0; border: 0; border-radius: var(--r-core); clip-path: inset(0 round var(--r-core)); background: var(--white); color: var(--ink); overflow: auto; overscroll-behavior: contain; } /* clip-path: без него Chrome на программной отрисовке красит скруглённые углы чёрным */
 .dialog::backdrop { background: rgb(13 34 38 / .55); }
-.dialog__head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 10px 10px 20px; background: inherit; }
+.dialog__head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 10px 10px 20px; background: var(--white); }
 .dialog__body { padding: 4px 20px calc(20px + env(safe-area-inset-bottom)); }
 @media (max-width: 640px) {
-  .dialog { width: 100vw; margin: auto 0 0; border-radius: var(--r-core) var(--r-core) 0 0; }
+  .dialog { width: 100vw; margin: auto 0 0; border-radius: var(--r-core) var(--r-core) 0 0; clip-path: inset(0 round var(--r-core) var(--r-core) 0 0); }
 }
 .toast { position: fixed; left: 50%; bottom: calc(84px + env(safe-area-inset-bottom)); z-index: 50; transform: translateX(-50%); max-width: min(92vw, 460px); padding: 12px 18px; border-radius: var(--r-room); background: var(--ink); color: var(--white); font-weight: 600; }
 
