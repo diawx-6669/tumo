@@ -27,6 +27,7 @@ export const NextToday = () => {
         'go',
         'check',
         'coach',
+        'timer',
       ]} />
     </>
   );
