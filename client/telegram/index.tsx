@@ -26,13 +26,27 @@ export function TelegramGo({ target, children }: { target: Target; children: Rea
     : <><Button icon="send" onClick={() => setOpen(true)}>{children}</Button>{open && <Connect target={target} onClose={() => setOpen(false)} />}</>;
 }
 
-/** Полоса у ближайшего занятия на главной. Пока бота нет, её тоже нет */
-export function TelegramStrip() {
-  const { me, t } = useApp();
+const BOT = 'Tumo_ast_ai_bot';
+/** Просто открывает бота. Если он на связи с сайтом, ссылка сразу подключает этого ученика */
+function OpenBot({ main }: { main?: boolean }) {
+  const { t } = useApp();
   const s = useTelegram();
-  if (!s?.bot || (!s.linkedAt && !s.online)) return null;
-  if (!s.linkedAt) return <div className="tg-strip"><TelegramGo target="home">{t('Получать напоминания в Telegram', 'Telegram-да еске салу алу')}</TelegramGo></div>;
-  return <div className="tg-strip">{me.dashboard.nextSession && <Take />}<External href={goUrl(s.bot, 'home')}>{t('Открыть Telegram', 'Telegram-ды ашу')}</External></div>;
+  const label = t('Открыть Telegram-бота', 'Telegram-ботты ашу');
+  const open = async (e: React.MouseEvent) => {
+    if (!s?.online || s.linkedAt) return;
+    e.preventDefault();
+    const tab = window.open('', '_blank'); // вкладку открываем сразу: после ответа сервера браузер её заблокирует
+    const url = await api.telegram.link('home').then((l) => l.url, () => null) ?? goUrl(BOT, 'home');
+    if (tab) tab.location.href = url; else location.href = url;
+  };
+  return <a className={`btn ${main ? 'btn--main' : ''}`} href={goUrl(s?.bot ?? BOT, 'home')} target="_blank" rel="noopener noreferrer" onClick={open}><Icon name="send" />{label}</a>;
+}
+
+/** Полоса у ближайшего занятия на главной */
+export function TelegramStrip() {
+  const { me } = useApp();
+  const s = useTelegram();
+  return <div className="tg-strip">{s?.linkedAt && s.bot && me.dashboard.nextSession && <Take />}<OpenBot /></div>;
 }
 
 /** «Взять с собой»: карточка ближайшего занятия в личный Telegram. «Отправлено» пишем только после ответа Telegram */
@@ -74,13 +88,11 @@ export function TelegramCard() {
     setBusy(true); setFail('');
     try { setStatus(await job()); if (done) toast(done); } catch (e) { setFail(errorText(e as ApiFail, lang)); } finally { setBusy(false); }
   };
-  // бота ни разу не запускали: не показываем кнопку, которая ничего не сделает
-  if (!s || (!s.bot && !s.linkedAt)) return null;
+  if (!s) return null;
   return (
     <section className="open stack tg-card">
       <div className="row row--between"><h2 className="tg-title"><Icon name="send" />{t('Telegram-ассистент', 'Telegram-көмекші')}</h2>{s.linkedAt ? <Chip tone="ok" icon="check">{t('Подключён', 'Қосылған')}</Chip> : <Chip icon="circle">{t('Не подключён', 'Қосылмаған')}</Chip>}</div>
       <p className="muted">{t('Занятие, кабинет на карте и следующий шаг прямо в Telegram. Данные те же, что здесь.', 'Сабақ, картадағы кабинет және келесі қадам тікелей Telegram-да. Деректер осындағымен бірдей.')}</p>
-      {!s.online && <Note>{t('Бот сейчас не на связи. Кабинет работает и без него.', 'Бот қазір байланыста емес. Кабинет онсыз да жұмыс істейді.')}</Note>}
       {s.linkedAt && (
         <fieldset className="tg-notify" disabled={busy}>
           <legend>{t('Уведомления', 'Хабарламалар')}</legend>
@@ -93,7 +105,7 @@ export function TelegramCard() {
       <div className="row">
         {s.linkedAt && s.bot
           ? <><External main href={goUrl(s.bot, 'home')}>{t('Открыть бота', 'Ботты ашу')}</External><Button variant="bad" busy={busy} onClick={() => run(api.telegram.unlink, t('Telegram отключён', 'Telegram ажыратылды'))}>{t('Отключить', 'Ажырату')}</Button></>
-          : <Button variant="main" icon="send" disabled={!s.online} onClick={() => setOpen(true)}>{t('Подключить Telegram', 'Telegram-ды қосу')}</Button>}
+          : <><OpenBot main />{s.online && <Button onClick={() => setOpen(true)}>{t('Подключить по QR', 'QR арқылы қосу')}</Button>}</>}
       </div>
       {s.linkedAt && <p className="small muted">{t(`Подключён ${fmtMoment(s.linkedAt, lang)}. Смена пароля отключает Telegram.`, `Қосылған уақыты: ${fmtMoment(s.linkedAt, lang)}. Құпиясөз ауысса, Telegram ажыратылады.`)}</p>}
       {open && <Connect target="home" onClose={() => setOpen(false)} />}
