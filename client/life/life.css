@@ -20,3 +20,7 @@
 .life-set legend { padding: 0; font-weight: 700; }
 .life-set .life-check { padding: var(--s1) 0; }
 .input.life-draft { min-height: 230px; }
+
+/* вопросы для разговора дома */
+.life-topics { display: grid; gap: var(--s3); max-width: 640px; }
+.life-topics li { padding-left: var(--s3); border-left: 3px solid var(--green); }
