@@ -4,6 +4,7 @@ import { SKILLS } from '@shared/skills';
 import { RejectHelp } from '../assistant';
 import { fmtDateFull } from '../assistant/answer';
 import { useApp } from '../context';
+import { NextPath } from '../next';
 import { activityLabel, fmtDate, fmtPair, plural, subscriptionHint, subscriptionLabel } from '../i18n';
 import { buildStaircase, type Step } from '../steps';
 import { Fallback, StairView } from '../StairView';
@@ -27,6 +28,7 @@ export function Path({ activityId }: { activityId: string | null }) {
         </section>
       )}
       {!d.next && d.options.length > 0 && <Options onOpen={open} />}
+      <NextPath />
       <History />
       {!d.onboarding && <Activities onOpen={open} />}
       {selected && <ActivityDialog a={selected} onClose={() => go('path', true)} />}

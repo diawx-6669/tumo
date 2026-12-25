@@ -5,12 +5,14 @@ import { onOpenTool, type Tool } from './open';
 import { Search } from './Search';
 import { SelfCheck } from './SelfCheck';
 import { Tour } from './Tour';
+import { Book } from './Book';
 import './next.css';
 
 const VIEW: Record<Tool, ComponentType<{ onClose: () => void }>> = {
   search: Search,
   check: SelfCheck,
   tour: Tour,
+  book: Book,
 };
 
 export function NextLayer() {
