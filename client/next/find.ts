@@ -57,6 +57,7 @@ type ToolRow = [tool: Tool, icon: IconName, ru: string, kk: string, also: string
 export const TOOLS: ToolRow[] = [
   ['go', 'map', 'Иду в TUMO', 'TUMO-ға барамын', 'дорога как пройти время кабинет жол', (d) => !!d.nextSession],
   ['check', 'check', 'Проверь себя перед сдачей', 'Тапсырар алдында өзіңді тексер', 'замечания исправить ескерту түзету', (d) => d.activities.some((a) => a.state === 'rework' || a.state === 'blocked')],
+  ['coach', 'chat', 'Вопросы коучу', 'Коучқа сұрақтар', 'встреча записать кездесу', () => true],
   ['book', 'redo', 'Книга замечаний', 'Ескертулер кітабы', 'reject отзывы преподаватель', (d) => d.activities.some((a) => a.rejects > 0)],
   ['compare', 'chart', 'Сравнить воркшопы', 'Воркшоптарды салыстыру', 'выбрать варианты таңдау', (d) => d.options.length > 1],
   ['tour', 'eye', 'Экскурсия за 90 секунд', '90 секундтық экскурсия', 'показать обучение таныстыру', () => true],

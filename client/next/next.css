@@ -87,4 +87,9 @@ html.life-large .next-go__how { font-size: clamp(22px, 6.4vw, 35px); }
 
 html.life-large .next-table td { grid-template-columns: minmax(0, 1fr); gap: 0; }
 
+/* вопросы коучу */
+.next-list { display: grid; counter-reset: q; }
+.next-list li { display: grid; grid-template-columns: minmax(0, 1fr) 44px; align-items: center; gap: var(--s2); min-height: 52px; border-bottom: 1px solid var(--line); }
+.next-list span::before { counter-increment: q; content: counter(q) '. '; font-weight: 700; }
+.next-list .vh::before { content: none; counter-increment: none; }
 

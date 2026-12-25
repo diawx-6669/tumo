@@ -8,6 +8,7 @@ import { Tour } from './Tour';
 import { Book } from './Book';
 import { GoScreen } from './GoScreen';
 import { Compare } from './Compare';
+import { Coach } from './Coach';
 import './next.css';
 
 const VIEW: Record<Tool, ComponentType<{ onClose: () => void }>> = {
@@ -17,6 +18,7 @@ const VIEW: Record<Tool, ComponentType<{ onClose: () => void }>> = {
   book: Book,
   go: GoScreen,
   compare: Compare,
+  coach: Coach,
 };
 
 export function NextLayer() {

@@ -5,6 +5,7 @@ export type Tool = 'search'
   | 'book'
   | 'go'
   | 'compare'
+  | 'coach'
   ;
 const EVENT = 'qadam-next-open';
 export const openTool = (tool: Tool) => window.dispatchEvent(new CustomEvent(EVENT, { detail: tool }));
