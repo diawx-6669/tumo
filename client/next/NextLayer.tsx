@@ -1,6 +1,6 @@
 /* Поверх всех экранов: поиск и инструменты */
 import { useEffect, useState, type ComponentType } from 'react';
-import { onOpenTool, type Tool } from './open';
+import { findAway, onOpenTool, type Tool } from './open';
 import { FindButton } from './FindButton';
 import { Search } from './Search';
 import { SelfCheck } from './SelfCheck';
@@ -37,11 +37,23 @@ export function NextLayer() {
     window.addEventListener('keydown', on);
     return () => window.removeEventListener('keydown', on);
   }, []);
+  const [away, setAway] = useState(false);
+  useEffect(() => {
+    let last = window.scrollY;
+    const on = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - last) < 8) return;
+      setAway(findAway(last, y, window.innerHeight, document.documentElement.scrollHeight));
+      last = y;
+    };
+    window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
   const View = tool && VIEW[tool];
   return (
     <>
       {tool !== 'tour' && (
-      <div className="next-float no-print">
+      <div className={`next-float no-print ${away ? 'is-away' : ''}`}>
         <TimerPill />
         <FindButton />
       </div>
