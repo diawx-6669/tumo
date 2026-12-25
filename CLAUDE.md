@@ -8,6 +8,8 @@
 | Claude №2 | feat/family | client/family/, tests/family/ |
 | Claude №3 | feat/assistant | client/assistant/, tests/assistant/, docs/qa/ |
 
+Ветки feat/family и feat/assistant слиты в `main` 25.12. Дальше: `git fetch && git merge origin/main`, работа по-прежнему в своей папке и ветке.
+
 - Запуск: `npm install`, затем `npm run dev`, адрес http://127.0.0.1:5173. Нужен Node 20.19+ или 22.12+.
 - Проверка: `npm run check` (типы и все тесты).
 - Не менять чужие папки, package.json, контракт и общие стили. Новых зависимостей не добавлять. Нужна правка — запиши в отчёт.
