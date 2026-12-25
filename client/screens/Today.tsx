@@ -24,6 +24,7 @@ export function Today() {
         <div>
           <h1>{t('Привет', 'Сәлем')}, {d.learner.firstName}</h1>
           <p className="muted">{fmtDay(d.asOf, lang)}. {t('Твой коуч', 'Коучың')}: {d.learner.coach}</p>
+          <p className="muted">{d.onboarding ? t(`Онбординг: пробуешь все ${d.onboarding.total} направлений`, `Онбординг: ${d.onboarding.total} бағытты байқап көресің`) : `${t('Направления', 'Бағыттар')}: ${d.learner.skills.map((s) => s[lang]).join(', ')}`}</p>
         </div>
         {d.learner.status === 'Freeze' ? <Chip tone="bad" icon="lock">Freeze</Chip> : <Chip tone="ok" icon="check">Active</Chip>}
       </header>

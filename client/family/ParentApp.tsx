@@ -4,6 +4,7 @@ import { api, ApiFail } from '../api';
 import { errorText, fmtMoment, makeT } from '../i18n';
 import { Button, Note } from '../ui';
 import { ParentView } from './ParentView';
+import { weeklyReminder } from './reminder';
 
 export type ParentAppProps = { token: string | null; language: Language; onLanguage: (l: Language) => void };
 
@@ -13,11 +14,17 @@ export function ParentApp({ token, language: lang, onLanguage }: ParentAppProps)
   const [error, setError] = useState<ApiFail | null>(null);
   const [ref, setRef] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  /** Эта ссылка закрыта, но в окне уже открыты другие дети */
+  const [others, setOthers] = useState<ParentFamily | null>(null);
 
   const show = useCallback((f: ParentFamily, last = false) => { setFamily(f); setError(null); if (last) setRef(f.children.at(-1)?.ref ?? null); }, []);
   const open = useCallback(async (tk: string, pin?: string) => {
     setBusy(true);
-    try { show(await api.parent.open(tk, pin), true); } catch (e) { setError(e as ApiFail); } finally { setBusy(false); }
+    try { show(await api.parent.open(tk, pin), true); } catch (e) {
+      setFamily(null);
+      setError(e as ApiFail);
+      api.parent.summary().then((f) => setOthers(f.children.some((c) => c.ok) ? f : null), () => {});
+    } finally { setBusy(false); }
   }, [show]);
   useEffect(() => {
     if (token) void open(token);
@@ -27,11 +34,14 @@ export function ParentApp({ token, language: lang, onLanguage }: ParentAppProps)
   const live = !!family;
   useEffect(() => {
     if (!live) return;
-    const refresh = () => { if (document.visibilityState === 'visible') api.parent.summary().then((f) => show(f), (e) => { if ((e as ApiFail).code === 'UNAUTHENTICATED') { setFamily(null); setError(e); } }); };
+    const refresh = () => { if (document.visibilityState === 'visible') api.parent.summary().then((f) => show(f), (e) => {
+      if ((e as ApiFail).code !== 'UNAUTHENTICATED') return; // нет связи: оставляем экран, попробуем через 5 секунд
+      if (token) void open(token); else { setFamily(null); setError(e); }
+    }); };
     const timer = setInterval(refresh, 5000);
     document.addEventListener('visibilitychange', refresh);
     return () => { clearInterval(timer); document.removeEventListener('visibilitychange', refresh); };
-  }, [live, show]);
+  }, [live, show, token, open]);
 
   const add = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -71,10 +81,11 @@ export function ParentApp({ token, language: lang, onLanguage }: ParentAppProps)
             {error.code === 'PIN_INVALID' && <Note tone="bad" role="alert">{errorText(error, lang)}</Note>}
             <Button type="submit" variant="main" busy={busy}>{t('Открыть сводку', 'Қорытындыны ашу')}</Button>
           </form>
-        ) : error ? <>{closed(error.code)}{AddForm}</> : !family ? <p role="status">{t('Открываем сводку…', 'Қорытынды ашылуда…')}</p> : !kid ? <>{closed('UNAUTHENTICATED')}{AddForm}</> : (
+        ) : error ? <>{closed(error.code)}{others && <Button variant="main" onClick={() => { show(others); setOthers(null); }}>{t('Показать остальных детей', 'Басқа балаларды көрсету')}</Button>}{AddForm}</> : !family ? <p role="status">{t('Открываем сводку…', 'Қорытынды ашылуда…')}</p> : !kid ? <>{closed('UNAUTHENTICATED')}{AddForm}</> : (
           <>
             {family.children.length > 1 && <div className="fam-kids no-print" role="group" aria-label={t('Дети', 'Балалар')}>{family.children.map((c, i) => <button key={c.ref} type="button" aria-pressed={c === kid} onClick={() => setRef(c.ref)}>{c.ok ? c.summary.childName : t(`Ссылка ${i + 1} закрыта`, `${i + 1}-сілтеме жабық`)}</button>)}</div>}
-            {kid.ok ? <><ParentView key={kid.ref} s={kid.summary} lang={lang} /><div className="row no-print"><Button icon="print" onClick={() => print()}>{t('Распечатать или сохранить в PDF', 'Басып шығару немесе PDF сақтау')}</Button><span className="small muted">{t(`Ссылка действует до ${fmtMoment(kid.expiresAt, lang)}`, `Сілтеме ${fmtMoment(kid.expiresAt, lang)} дейін жарамды`)}</span></div></>
+            {kid.ok ? <><ParentView key={kid.ref} s={kid.summary} lang={lang} /><div className="row no-print"><Button icon="print" onClick={() => print()}>{t('Распечатать или сохранить в PDF', 'Басып шығару немесе PDF сақтау')}</Button>
+              {token && <Button icon="calendar" onClick={() => weeklyReminder(kid.summary.childName, kid.expiresAt, lang)}>{t('Напоминать по воскресеньям', 'Жексенбі сайын еске салу')}</Button>}<span className="small muted">{t(`Ссылка действует до ${fmtMoment(kid.expiresAt, lang)}`, `Сілтеме ${fmtMoment(kid.expiresAt, lang)} дейін жарамды`)}</span></div></>
               : <>{closed(kid.reason)}<Button onClick={() => api.parent.forget(kid.ref).then((f) => show(f, true))}>{t('Убрать с этого экрана', 'Осы экраннан алып тастау')}</Button></>}
             {AddForm}
           </>

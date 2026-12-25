@@ -9,7 +9,13 @@ export const isRepeated = (a: Activity) => {
   return r.length > 1 && r.at(-1) === r.at(-2);
 };
 /** Шаги — это предложения самого замечания, от себя ничего не добавляем */
-export const stepsFrom = (feedback: string): string[] => core(feedback).split(/(?<=[.!?])\s+(?=[А-ЯA-ZЁ«])/).map((s) => s.trim()).filter(Boolean);
+export const stepsFrom = (feedback: string): string[] => {
+  // без lookbehind: Safari до 16.4 его не понимает и не запустил бы весь файл
+  const parts = core(feedback).split(/([.!?])\s+(?=[А-ЯA-ZЁ«])/);
+  const out: string[] = [];
+  for (let i = 0; i < parts.length; i += 2) out.push(`${parts[i]}${parts[i + 1] ?? ''}`.trim());
+  return out.filter(Boolean);
+};
 
 export const draftFor = (d: Dashboard, a: Activity, lang: Language): string => {
   const t = makeT(lang);
