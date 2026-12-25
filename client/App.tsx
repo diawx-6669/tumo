@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Center, Language, Me } from '@shared/contracts';
 import { api, onSessionLost } from './api';
 import { AssistantPanel } from './assistant';
@@ -18,6 +18,7 @@ import { Schedule } from './screens/Schedule';
 import { Today } from './screens/Today';
 import { Broken, Shell } from './Shell';
 import { canRender3d, Fallback } from './StairView';
+import { paint, readColor } from './theme';
 import { Button, Toasts } from './ui';
 
 const readLang = (): Language => {
@@ -76,6 +77,8 @@ function Student({ lang, setLang }: { lang: Language; setLang: (l: Language) => 
 
   useEffect(() => { api.me().then(setMe, () => {}).finally(() => setReady(true)); }, []);
   const learnerId = me?.dashboard.learner.id;
+  // до отрисовки 3D, и сбрасываем при выходе: чужой цвет не остаётся
+  useLayoutEffect(() => { paint(learnerId ? readColor(learnerId) : null); return () => paint(null); }, [learnerId]);
   useEffect(() => {
     if (!learnerId) { setCenter(null); return; }
     api.center().then(setCenter, () => {});

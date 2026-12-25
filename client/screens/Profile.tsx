@@ -1,10 +1,12 @@
 import { useEffect, useState, type FormEvent } from 'react';
-import type { SessionInfo } from '@shared/contracts';
+import type { SessionInfo, Skill } from '@shared/contracts';
 import { api, ApiFail } from '../api';
 import { useApp } from '../context';
 import { errorText, fmtDate, fmtMoment, fmtPair } from '../i18n';
 import { Button, Chip, Icon, Note, toast } from '../ui';
 import { MORE } from '../Shell';
+import { LOOKS } from '../family/story/look';
+import { paint, readColor, saveColor, TUMO } from '../theme';
 
 const years = (d: string, asOf: string) => `${d.slice(0, 4)}` !== asOf.slice(0, 4) ? ` ${d.slice(0, 4)}` : '';
 
@@ -26,10 +28,32 @@ export function Profile() {
           </dl>
           <h2>{t('Направления', 'Бағыттар')}</h2>
           {l.skills.length ? <ul className="row">{l.skills.map((s) => <li key={s.id}><Chip>{s[lang]}</Chip></li>)}</ul> : <p>{t('Ты на онбординге: пробуешь все 11 направлений и выберешь четыре позже.', 'Сен онбордингтесің: 11 бағытты байқап көріп, төртеуін кейін таңдайсың.')}</p>}
+          <ColorPick id={l.id} skills={l.skills.length ? l.skills : me.dashboard.onboarding?.triedSkills ?? []} />
         </section>
         <Security />
       </div>
       <Button icon="logout" onClick={logout}>{t('Выйти из аккаунта', 'Аккаунттан шығу')}</Button>
+    </div>
+  );
+}
+
+/** У каждого направления на сайте TUMO свой цвет: выбранный красит весь кабинет вместе с 3D */
+function ColorPick({ id, skills }: { id: string; skills: Skill[] }) {
+  const { t, lang } = useApp();
+  const [now, setNow] = useState(() => readColor(id));
+  if (!skills.length) return null;
+  const pick = (s: Skill['id'] | null) => { setNow(s); saveColor(id, s); paint(s); };
+  return (
+    <div className="stack stack--s">
+      <h2 id="color-pick">{t('Цвет кабинета', 'Кабинет түсі')}</h2>
+      <p className="muted">{t('Выбери цвет своего направления. Изменится весь сайт, даже лестница.', 'Бағытыңның түсін таңда. Бүкіл сайт, тіпті баспалдақ та өзгереді.')}</p>
+      <div className="swatches" role="group" aria-labelledby="color-pick">
+        {[null, ...skills].map((s) => (
+          <button key={s?.id ?? 'tumo'} type="button" aria-pressed={now === (s?.id ?? null)} style={{ background: s ? LOOKS[s.id].color : TUMO }} onClick={() => pick(s?.id ?? null)}>
+            {s ? <svg className="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={LOOKS[s.id].icon} /></svg> : <Icon name="path" />}{s ? s[lang] : 'TUMO'}
+          </button>
+        ))}
+      </div>
     </div>
   );
 }

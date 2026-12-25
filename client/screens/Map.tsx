@@ -10,11 +10,13 @@ import { RoomPlate } from './parts';
 const Building = lazy(() => import('../three/Building'));
 const KK: [string, string][] = [['2 этаж', '2-қабат'], ['3 этаж', '3-қабат'], ['Лифтовая зона', 'Лифт аймағы'], ['Винтовая лестница', 'Бұрандалы баспалдақ'], ['Лестница · WC', 'Баспалдақ · WC'], ['Зона SL', 'SL аймағы'], ['здание «Шар», EXPO', '«Шар» ғимараты, EXPO']];
 
-/** Официальная схема организаторов без изменений, поверх неё выделение и путь */
+const PAINT: [string, string][] = [['#0D2226', '#111111'], ['#B7FF96', 'var(--accent)']];
+
+/** Официальная схема организаторов в цветах сайта, поверх неё выделение и путь */
 function Plan({ center, floor, room, zoom, lang, onPick }: { center: Center; floor: 2 | 3; room: RoomId | null; zoom: boolean; lang: Language; onPick: (id: RoomId) => void }) {
   const svg = useMemo(() => {
     const raw = center.floors.find((f) => f.floor === floor)!.svg.replace(/^[\s\S]*?<svg[^>]*>/, '').replace(/<\/svg>\s*$/, '');
-    return lang === 'kk' ? KK.reduce((s, [a, b]) => s.replaceAll(a, b), raw) : raw;
+    return [...PAINT, ...(lang === 'kk' ? KK : [])].reduce((s, [a, b]) => s.replaceAll(a, b), raw);
   }, [center, floor, lang]);
   const r = center.rooms.find((x) => x.id === room && x.floor === floor);
   const pts = r ? smooth(routeTo(r.id)) : [];
@@ -46,6 +48,8 @@ export function MapScreen({ roomId }: { roomId: string | null }) {
   const [floor, setFloor] = useState<2 | 3>(wanted?.floor ?? 3);
   const [mode, setMode] = useState<'3d' | 'plan'>(canRender3d ? '3d' : 'plan');
   const [zoom, setZoom] = useState(false);
+  const [stroll, setStroll] = useState<'off' | 'go' | 'there'>('off');
+  useEffect(() => setStroll('off'), [roomId, floor, mode]);
   useEffect(() => { if (wanted) setFloor(wanted.floor); }, [wanted]);
   if (!center) return <p role="status">{t('Загружаем схему…', 'Сызба жүктелуде…')}</p>;
   const room = wanted && wanted.floor === floor ? wanted : null;
@@ -63,9 +67,13 @@ export function MapScreen({ roomId }: { roomId: string | null }) {
         </div>
       </header>
       <div className="mapx__stage card">
-        {mode === '3d' ? <Fallback fallback={plan}><Suspense fallback={null}><Building center={center} room={room?.id ?? null} floor={floor} onPick={pick} /></Suspense></Fallback> : plan}
+        {mode === '3d' ? <Fallback fallback={plan}><Suspense fallback={null}><Building center={center} room={room?.id ?? null} floor={floor} stroll={stroll !== 'off' && !!room} onPick={pick} onArrive={() => setStroll('there')} /></Suspense></Fallback> : plan}
         {mode === 'plan' && room && <Button className="mapx__zoom" icon="eye" onClick={() => setZoom(!zoom)}>{zoom ? t('Весь этаж', 'Бүкіл қабат') : t('Приблизить', 'Жақындату')}</Button>}
-        {mode === '3d' && <Button className="mapx__zoom" icon="redo" onClick={() => go('map', true)} disabled={!room}>{t('Весь этаж', 'Бүкіл қабат')}</Button>}
+        {mode === '3d' && room && stroll !== 'off' && <p className="mapx__here" role="status">{stroll === 'there' ? t('Ты на месте', 'Орныңа жеттің') : t('Идём от винтовой лестницы', 'Бұрандалы баспалдақтан бара жатырмыз')}<b>{roomLabel(room.id, lang)}</b></p>}
+        {mode === '3d' && room && <div className="mapx__tools">
+          {stroll === 'off' ? <><Button icon="redo" onClick={() => go('map', true)}>{t('Весь этаж', 'Бүкіл қабат')}</Button><Button variant="lime" icon="eye" onClick={() => setStroll('go')}>{t('Пройти самому', 'Өзің жүріп өт')}</Button></>
+            : <Button onClick={() => setStroll('off')}>{t('Вид сверху', 'Жоғарыдан қарау')}</Button>}
+        </div>}
       </div>
       <aside className="stack">
         {room ? (

@@ -7,7 +7,7 @@ import { Fallback } from './StairView';
 import { Icon, Note, type IconName } from './ui';
 
 export const Brand = () => (
-  <span className="brand"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><path d="M12 50h13V38h13V26h13V14" fill="none" stroke="var(--lime)" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" /></svg><span className="sign">TUMO Qadam</span></span>
+  <span className="brand"><svg viewBox="0 0 64 64" width="34" height="34" aria-hidden="true"><path d="M12 50h13V38h13V26h13V14" fill="none" stroke="var(--accent)" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" /></svg><span className="sign">TUMO Qadam</span></span>
 );
 export const LangSwitch = ({ lang, setLang }: { lang: Language; setLang: (l: Language) => void }) => (
   <div className="lang" role="group" aria-label="Тіл / Язык">
