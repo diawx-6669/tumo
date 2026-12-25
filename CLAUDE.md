@@ -11,7 +11,7 @@
 | Claude «Дизайн» | feat/design | client/ui/, client/screens/ (кроме Map.tsx), client/Shell.tsx, client/StairView.tsx, client/show/, все *.css, tests/show/ |
 | Claude «Новое» | feat/next | client/next/, tests/next/ и по одной строке подключения в чужом файле |
 
-Ветки feat/family, feat/assistant, feat/wow-effects и feat/life слиты в `main` 25.12. Дальше: `git fetch && git merge origin/main`, работа по-прежнему в своей папке и ветке.
+Ветки feat/family, feat/assistant, feat/wow-effects, feat/life, feat/design и feat/next слиты в `main` 25.12. Дальше: `git fetch && git merge origin/main`, работа по-прежнему в своей папке и ветке.
 
 Взять проект: `git clone -b main https://github.com/diawx-6669/tumo.git`. В репозитории нет `data/accounts.csv` и `data/tumo_demo_data.json`: там логины и пароли, а репозиторий публичный. Скопируйте оба файла в `data/` из архива организаторов, без них сервер не запустится. В Git их не добавлять.
 
