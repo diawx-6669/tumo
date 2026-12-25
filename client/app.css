@@ -373,6 +373,9 @@
 .parent:has(.fam-foot) > .parent__remind { display: grid; justify-items: start; gap: var(--s2); margin-top: var(--s4); }
 @media print { .parent { max-width: none; padding: 0; } }
 
+/* #main получает фокус после перехода: общая белая обводка рисовала линии по краям страницы */
+.page:focus-visible { box-shadow: none; }
+
 /* ── центр безопасности ── */
 .remember { display: grid; grid-template-columns: 24px minmax(0, 1fr); align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
 .remember input { width: 24px; height: 24px; margin: 0; accent-color: var(--ink); }
