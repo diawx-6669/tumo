@@ -5,12 +5,12 @@ import { fileURLToPath } from 'node:url';
 import { get, put } from '@vercel/blob';
 import { createApp, type Remote } from './app';
 
-const FILE = 'state.json';
+const FILE = process.env.STATE_FILE ?? 'state.json';
 let etag: string | undefined;
 const remote: Remote = {
   async load() {
     const r = await get(FILE, { access: 'private', useCache: false });
-    etag = r?.blob.etag;
+    etag = r?.blob.etag.replace(/^W\//, ''); // при сжатии приходит «слабый» ETag, для записи нужен обычный
     return r?.stream ? new Response(r.stream).text() : null;
   },
   async save(text) {
@@ -19,7 +19,7 @@ const remote: Remote = {
       etag = r.etag;
       return true;
     } catch (e) {
-      console.error('[qadam] состояние не записано:', (e as Error).name);
+      console.error('[qadam] состояние не записано:', (e as Error).message);
       return false;
     }
   },
