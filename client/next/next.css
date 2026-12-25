@@ -68,6 +68,23 @@ html.life-large .next-go__how { font-size: clamp(22px, 6.4vw, 35px); }
 .next-go__warn { display: flex; gap: var(--s2); font-size: 18px; font-weight: 700; }
 .next-go__warn .icon { margin-top: 3px; color: var(--accent); }
 
+/* сравнение: на телефоне строка превращается в блок с подписями */
+.next-set { min-width: 0; margin: 0; padding: 0; border: 0; }
+.next-set legend { padding: 0; font-weight: 700; }
+.next-table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.next-table th, .next-table td { padding: var(--s2); border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+.next-table li + li { margin-top: var(--s1); }
+.next-table__of { display: none; }
+.dialog:has(.next-table) { width: min(860px, 100vw); }
+@media (max-width: 720px) {
+  .next-table, .next-table tbody, .next-table tr, .next-table th, .next-table td { display: block; }
+  .next-table thead { display: none; }
+  .next-table tr { padding: var(--s3) 0; border-top: 2px solid var(--ink); }
+  .next-table th, .next-table td { padding: var(--s1) 0; border: 0; }
+  .next-table td { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: var(--s3); align-items: start; }
+  .next-table__of { display: block; }
+}
 
+html.life-large .next-table td { grid-template-columns: minmax(0, 1fr); gap: 0; }
 
 

@@ -33,6 +33,7 @@ export const NextToday = () => {
 export const NextPath = () => {
   const { t } = useApp();
   return <ToolMenu title={t('Разобраться', 'Талдап көру')} tools={['book'
+    , 'compare'
     , 'check']} />;
 };
 export const NextProfile = () => {
