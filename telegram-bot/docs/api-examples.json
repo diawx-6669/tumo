@@ -1,0 +1,482 @@
+{
+  "_note": "Ответы для TA-2023. Длинные списки сокращены: activities, attendance.records, rooms.",
+  "GET /me/profile": {
+    "firstName": "Нуржан",
+    "lastName": "Каримов",
+    "age": 13,
+    "stage": "Self-learning",
+    "accountStatus": "Active",
+    "skills": [
+      "Разработка игр",
+      "Программирование",
+      "Генеративный ИИ",
+      "Веб-разработка"
+    ],
+    "pairDays": [
+      2,
+      5
+    ],
+    "pairTime": "14:30-16:30",
+    "joinedDate": "2025-03-06",
+    "academicToday": "2026-12-22",
+    "friends": {
+      "accepted": 5,
+      "incoming": 1,
+      "outgoing": 1
+    }
+  },
+  "GET /me/coach": {
+    "name": "Аружан Төребек",
+    "assignedDate": "2025-03-06"
+  },
+  "GET /me/attendance": {
+    "overall": {
+      "present": 12,
+      "late": 0,
+      "absent": 2,
+      "excused": 0,
+      "visited": 12,
+      "counted": 14,
+      "percent": 86
+    },
+    "months": {
+      "2026-11": {
+        "present": 6,
+        "late": 0,
+        "absent": 2,
+        "excused": 0,
+        "visited": 6,
+        "counted": 8,
+        "percent": 75
+      },
+      "2026-12": {
+        "present": 6,
+        "late": 0,
+        "absent": 0,
+        "excused": 0,
+        "visited": 6,
+        "counted": 6,
+        "percent": 100
+      }
+    },
+    "records": [
+      {
+        "date": "2026-12-11",
+        "kind": "workshop",
+        "status": "present",
+        "workshopTitle": "Programming Level 1"
+      },
+      {
+        "date": "2026-12-15",
+        "kind": "workshop",
+        "status": "present",
+        "workshopTitle": "Programming Level 1"
+      },
+      {
+        "date": "2026-12-18",
+        "kind": "workshop",
+        "status": "present",
+        "workshopTitle": "Programming Level 1"
+      }
+    ],
+    "lastVisit": "2026-12-18"
+  },
+  "GET /me/freeze-risk": {
+    "accountStatus": "Active",
+    "atRisk": false,
+    "windowStart": "2026-12-08",
+    "windowEnd": "2026-12-21",
+    "windowRecords": [
+      {
+        "date": "2026-12-08",
+        "kind": "workshop",
+        "status": "present",
+        "workshopTitle": "Programming Level 1"
+      },
+      {
+        "date": "2026-12-11",
+        "kind": "workshop",
+        "status": "present",
+        "workshopTitle": "Programming Level 1"
+      },
+      {
+        "date": "2026-12-15",
+        "kind": "workshop",
+        "status": "present",
+        "workshopTitle": "Programming Level 1"
+      },
+      {
+        "date": "2026-12-18",
+        "kind": "workshop",
+        "status": "present",
+        "workshopTitle": "Programming Level 1"
+      }
+    ]
+  },
+  "GET /me/workshops/current": {
+    "id": "W13",
+    "title": "Programming Level 1",
+    "skill": "Программирование",
+    "level": 1,
+    "leader": "Арман Жунусов",
+    "room": "9",
+    "floor": 3,
+    "days": [
+      2,
+      5
+    ],
+    "time": "14:30-16:30",
+    "startDate": "2026-11-30",
+    "endDate": "2026-12-26",
+    "firstSession": "2026-12-01",
+    "sessions": 8,
+    "status": "Ongoing"
+  },
+  "GET /me/workshops/next": {
+    "id": "W23",
+    "title": "Generative AI Level 1",
+    "skill": "Генеративный ИИ",
+    "level": 1,
+    "leader": "Тимур Сагиев",
+    "room": "10",
+    "floor": 3,
+    "days": [
+      2,
+      5
+    ],
+    "time": "14:30-16:30",
+    "startDate": "2027-01-11",
+    "endDate": "2027-02-06",
+    "firstSession": "2027-01-12",
+    "sessions": 8,
+    "status": "Subscribed"
+  },
+  "GET /me/activities": [
+    {
+      "id": "GENAI-02",
+      "title": "Prompting Basics",
+      "skill": "Генеративный ИИ",
+      "branch": "Level I",
+      "requiredForLevel": 1,
+      "state": "done",
+      "attempts": [
+        {
+          "number": 1,
+          "date": "2026-11-23",
+          "status": "Award",
+          "feedback": "Аккуратно и вовремя, так держать."
+        }
+      ]
+    },
+    {
+      "id": "GENAI-04",
+      "title": "AI Ethics and Copyright",
+      "skill": "Генеративный ИИ",
+      "branch": "Level I",
+      "requiredForLevel": 1,
+      "state": "rejected",
+      "attempts": [
+        {
+          "number": 1,
+          "date": "2026-12-14",
+          "status": "Reject",
+          "feedback": "Использованы чужие фото людей без разрешения. Замени их на свои или сгенерированные материалы."
+        }
+      ]
+    },
+    {
+      "id": "PRG-07",
+      "title": "p5.js Library",
+      "skill": "Программирование",
+      "branch": "Level II",
+      "requiredForLevel": 2,
+      "state": "new",
+      "attempts": []
+    }
+  ],
+  "GET /me/prerequisites?target=next": {
+    "workshop": {
+      "id": "W23",
+      "title": "Generative AI Level 1",
+      "skill": "Генеративный ИИ",
+      "level": 1,
+      "leader": "Тимур Сагиев",
+      "room": "10",
+      "floor": 3,
+      "days": [
+        2,
+        5
+      ],
+      "time": "14:30-16:30",
+      "startDate": "2027-01-11",
+      "endDate": "2027-02-06",
+      "firstSession": "2027-01-12",
+      "sessions": 8,
+      "status": "Subscribed"
+    },
+    "activities": [
+      {
+        "id": "GENAI-02",
+        "title": "Prompting Basics",
+        "skill": "Генеративный ИИ",
+        "branch": "Level I",
+        "requiredForLevel": 1,
+        "state": "done",
+        "attempts": [
+          {
+            "number": 1,
+            "date": "2026-11-23",
+            "status": "Award",
+            "feedback": "Аккуратно и вовремя, так держать."
+          }
+        ]
+      },
+      {
+        "id": "GENAI-03",
+        "title": "Image Generation",
+        "skill": "Генеративный ИИ",
+        "branch": "Level I",
+        "requiredForLevel": 1,
+        "state": "done",
+        "attempts": [
+          {
+            "number": 1,
+            "date": "2026-11-19",
+            "status": "Award",
+            "feedback": "Хорошая работа, засчитано."
+          }
+        ]
+      },
+      {
+        "id": "GENAI-04",
+        "title": "AI Ethics and Copyright",
+        "skill": "Генеративный ИИ",
+        "branch": "Level I",
+        "requiredForLevel": 1,
+        "state": "rejected",
+        "attempts": [
+          {
+            "number": 1,
+            "date": "2026-12-14",
+            "status": "Reject",
+            "feedback": "Использованы чужие фото людей без разрешения. Замени их на свои или сгенерированные материалы."
+          }
+        ]
+      }
+    ],
+    "done": 2,
+    "total": 3
+  },
+  "GET /me/schedule?from=2026-12-21&to=2026-12-27": [
+    {
+      "date": "2026-12-22",
+      "startTime": "14:30",
+      "endTime": "16:30",
+      "kind": "workshop",
+      "workshop": {
+        "id": "W13",
+        "title": "Programming Level 1",
+        "skill": "Программирование",
+        "level": 1,
+        "leader": "Арман Жунусов",
+        "room": "9",
+        "floor": 3,
+        "days": [
+          2,
+          5
+        ],
+        "time": "14:30-16:30",
+        "startDate": "2026-11-30",
+        "endDate": "2026-12-26",
+        "firstSession": "2026-12-01",
+        "sessions": 8,
+        "status": "Ongoing"
+      },
+      "roomId": "9",
+      "floor": 3,
+      "attendance": null,
+      "confirmed": true
+    },
+    {
+      "date": "2026-12-25",
+      "startTime": "14:30",
+      "endTime": "16:30",
+      "kind": "workshop",
+      "workshop": {
+        "id": "W13",
+        "title": "Programming Level 1",
+        "skill": "Программирование",
+        "level": 1,
+        "leader": "Арман Жунусов",
+        "room": "9",
+        "floor": 3,
+        "days": [
+          2,
+          5
+        ],
+        "time": "14:30-16:30",
+        "startDate": "2026-11-30",
+        "endDate": "2026-12-26",
+        "firstSession": "2026-12-01",
+        "sessions": 8,
+        "status": "Ongoing"
+      },
+      "roomId": "9",
+      "floor": 3,
+      "attendance": null,
+      "confirmed": true
+    }
+  ],
+  "GET /me/next-session": {
+    "date": "2026-12-22",
+    "startTime": "14:30",
+    "endTime": "16:30",
+    "kind": "workshop",
+    "workshop": {
+      "id": "W13",
+      "title": "Programming Level 1",
+      "skill": "Программирование",
+      "level": 1,
+      "leader": "Арман Жунусов",
+      "room": "9",
+      "floor": 3,
+      "days": [
+        2,
+        5
+      ],
+      "time": "14:30-16:30",
+      "startDate": "2026-11-30",
+      "endDate": "2026-12-26",
+      "firstSession": "2026-12-01",
+      "sessions": 8,
+      "status": "Ongoing"
+    },
+    "roomId": "9",
+    "floor": 3,
+    "attendance": null,
+    "confirmed": true
+  },
+  "GET /me/recommendations": {
+    "step": {
+      "kind": "rejected",
+      "activity": {
+        "id": "GENAI-04",
+        "title": "AI Ethics and Copyright",
+        "skill": "Генеративный ИИ",
+        "branch": "Level I",
+        "requiredForLevel": 1,
+        "state": "rejected",
+        "attempts": [
+          {
+            "number": 1,
+            "date": "2026-12-14",
+            "status": "Reject",
+            "feedback": "Использованы чужие фото людей без разрешения. Замени их на свои или сгенерированные материалы."
+          }
+        ]
+      },
+      "workshop": {
+        "id": "W23",
+        "title": "Generative AI Level 1",
+        "skill": "Генеративный ИИ",
+        "level": 1,
+        "leader": "Тимур Сагиев",
+        "room": "10",
+        "floor": 3,
+        "days": [
+          2,
+          5
+        ],
+        "time": "14:30-16:30",
+        "startDate": "2027-01-11",
+        "endDate": "2027-02-06",
+        "firstSession": "2027-01-12",
+        "sessions": 8,
+        "status": "Subscribed"
+      },
+      "prerequisites": {
+        "done": 2,
+        "total": 3
+      }
+    },
+    "workshops": []
+  },
+  "GET /me/achievements": {
+    "completedWorkshops": [
+      {
+        "id": "W03",
+        "title": "Game Development Level 1",
+        "skill": "Разработка игр",
+        "level": 1,
+        "leader": "Камила Исаева",
+        "room": "4",
+        "floor": 3,
+        "days": [
+          2,
+          5
+        ],
+        "time": "14:30-16:30",
+        "startDate": "2026-11-02",
+        "endDate": "2026-11-28",
+        "firstSession": "2026-11-03",
+        "sessions": 8,
+        "status": "Complete"
+      }
+    ],
+    "otherWorkshops": [],
+    "awardedActivities": 12,
+    "awardedBySkill": [
+      {
+        "skill": "Программирование",
+        "count": 4
+      },
+      {
+        "skill": "Разработка игр",
+        "count": 4
+      },
+      {
+        "skill": "Генеративный ИИ",
+        "count": 3
+      },
+      {
+        "skill": "Веб-разработка",
+        "count": 1
+      }
+    ]
+  },
+  "GET /rooms": [
+    {
+      "id": "Robotics",
+      "floor": 2,
+      "kind": "workshop",
+      "svgId": "room-Robotics",
+      "cx": 700,
+      "cy": 200,
+      "w": 160,
+      "h": 120,
+      "angle": 0,
+      "howToGet": "2 этаж: от винтовой лестницы направо, зона с длинными столами у окон"
+    },
+    {
+      "id": "SL2",
+      "floor": 2,
+      "kind": "self-learning",
+      "svgId": "room-SL2",
+      "cx": 662,
+      "cy": 708,
+      "w": 210,
+      "h": 140,
+      "angle": 0,
+      "howToGet": "2 этаж: зона с шестиугольными столами напротив лифтовой зоны"
+    }
+  ],
+  "POST /links/consume": {
+    "request": {
+      "code": "ABCD-EFGH",
+      "telegramUserId": 123456789
+    },
+    "response": {
+      "subject": "случайная-строка"
+    }
+  }
+}

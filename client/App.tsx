@@ -98,7 +98,7 @@ function Student({ lang, setLang }: { lang: Language; setLang: (l: Language) => 
   useEffect(() => { if (seen.current !== screen) { seen.current = screen; scrollTo(0, 0); document.getElementById('main')?.focus({ preventScroll: true }); } }, [screen]);
 
   if (!ready) return <div className="boot" role="status"><span className="vh">{t('Загружаем…', 'Жүктелуде…')}</span></div>;
-  if (!me) return <Login lang={lang} setLang={setLang} notice={notice} onLogin={(m) => { setNotice(''); setMe(m); go('today', true); }} />;
+  if (!me) return <Login lang={lang} setLang={setLang} notice={notice} onLogin={(m) => { setNotice(''); setMe(m); if (!location.hash) go('today', true); }} />;
 
   const app: AppState = {
     me, center, lang, t, go, setLang,

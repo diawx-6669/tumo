@@ -4,6 +4,7 @@ import type { ProtectReport, SecurityEventType, SecurityInfo } from '@shared/con
 import { api, ApiFail } from '../api';
 import { useApp } from '../context';
 import { errorText, fmtMoment } from '../i18n';
+import { refresh } from '../telegram/state';
 import { Button, Dialog, Icon, Note, toast, type IconName } from '../ui';
 
 const EVENT: Record<SecurityEventType, [string, string]> = {
@@ -36,6 +37,7 @@ export function Security() {
       others.length ? t('Не узнаёшь устройство? Заверши вход ниже.', 'Құрылғыны танымайсың ба? Төменде кіруді аяқта.') : ''],
     [info.shares.withoutPin === 0, 'family', info.shares.active ? t(`Родительских ссылок открыто: ${info.shares.active}`, `Ата-анаға ашық сілтеме: ${info.shares.active}`) : t('Родительских ссылок нет', 'Ата-анаға сілтеме жоқ'),
       info.shares.withoutPin ? t(`Без кода: ${info.shares.withoutPin}. Такую ссылку откроет любой, кому её перешлют.`, `Кодсыз: ${info.shares.withoutPin}. Мұндай сілтемені кімге жіберсе, сол ашады.`) : ''],
+    ...(info.telegramLinked ? [[true, 'send', t('Telegram подключён', 'Telegram қосылған'), t('Отключить можно в блоке «Telegram-ассистент» ниже.', 'Төмендегі «Telegram-көмекші» блогында ажыратуға болады.')] as [boolean, IconName, string, string]] : []),
   ];
   const events = all ? info.events : info.events.slice(0, 5);
   return (
@@ -60,7 +62,7 @@ export function Security() {
 
       <div className="card card--core on-ink stack stack--s">
         <h3>{t('Кто-то вошёл вместо тебя?', 'Сенің орныңа біреу кірді ме?')}</h3>
-        <p>{t('Одна кнопка закроет чужие входы и все родительские ссылки.', 'Бір батырма бөтен кірулер мен ата-анаға берілген барлық сілтемені жабады.')}</p>
+        <p>{t('Одна кнопка закроет чужие входы, все родительские ссылки и Telegram.', 'Бір батырма бөтен кірулер мен ата-анаға берілген барлық сілтемені және Telegram-ды жабады.')}</p>
         <Button variant="lime" icon="shield" onClick={() => setAsk('protect')}>{t('Защитить аккаунт', 'Аккаунтты қорғау')}</Button>
       </div>
 
@@ -95,13 +97,13 @@ function Protect({ onClose, onDone }: { onClose: () => void; onDone: () => Promi
     e.preventDefault();
     const password = String(new FormData(e.currentTarget).get('password'));
     setBusy(true); setFail('');
-    try { setReport(await api.security.protect(password)); await onDone(); } catch (x) { setFail(errorText(x as ApiFail, lang)); } finally { setBusy(false); }
+    try { setReport(await api.security.protect(password)); await onDone(); void refresh().catch(() => {}); } catch (x) { setFail(errorText(x as ApiFail, lang)); } finally { setBusy(false); }
   };
   return (
     <Dialog title={t('Защитить аккаунт', 'Аккаунтты қорғау')} onClose={onClose}>
       {report ? (
         <div className="stack" role="status">
-          <Note tone="ok" title={t('Готово', 'Дайын')}>{t(`Завершено входов: ${report.sessions}. Закрыто родительских ссылок: ${report.shares}.`, `Аяқталған кіру: ${report.sessions}. Жабылған сілтеме: ${report.shares}.`)}</Note>
+          <Note tone="ok" title={t('Готово', 'Дайын')}>{t(`Завершено входов: ${report.sessions}. Закрыто родительских ссылок: ${report.shares}.`, `Аяқталған кіру: ${report.sessions}. Жабылған сілтеме: ${report.shares}.`)}{report.telegram && ` ${t('Telegram отключён.', 'Telegram ажыратылды.')}`}</Note>
           <p>{t('Теперь смени пароль: старый мог узнать кто-то ещё. Учебные данные не изменились.', 'Енді құпиясөзді ауыстыр: ескісін біреу білуі мүмкін. Оқу деректері өзгерген жоқ.')}</p>
           <Button variant="main" icon="key" onClick={() => { onClose(); setTimeout(() => document.getElementById('password-current')?.focus()); }}>{t('Сменить пароль', 'Құпиясөзді өзгерту')}</Button>
         </div>
@@ -111,6 +113,7 @@ function Protect({ onClose, onDone }: { onClose: () => void; onDone: () => Promi
           <ul className="stack stack--s">
             <li><b>{t('Выйдем на всех других устройствах.', 'Басқа барлық құрылғыдан шығамыз.')}</b></li>
             <li><b>{t('Закроем все родительские ссылки.', 'Ата-анаға берілген барлық сілтемені жабамыз.')}</b> {t('Родителям понадобится новая.', 'Ата-анаға жаңасы керек болады.')}</li>
+            <li><b>{t('Отключим Telegram, если он подключён.', 'Telegram қосулы болса, ажыратамыз.')}</b></li>
             <li>{t('Оценки, посещаемость и друзья останутся как есть.', 'Бағалар, қатысу және достар сол күйінде қалады.')}</li>
           </ul>
           <label className="field"><span>{t('Подтверди своим паролем', 'Құпиясөзіңмен раста')}</span><input className="input" name="password" type="password" autoComplete="current-password" required /></label>

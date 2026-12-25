@@ -28,6 +28,6 @@ const remote: Remote = {
 const here = dirname(fileURLToPath(import.meta.url));
 let app: ReturnType<typeof createApp> | undefined;
 export default async (req: IncomingMessage, res: ServerResponse) => {
-  app ??= createApp({ dataDir: join(here, 'data'), stateDir: '/tmp/qadam', publicDir: join(here, 'public'), remote }).catch((e) => { app = undefined; throw e; });
+  app ??= createApp({ dataDir: join(here, 'data'), stateDir: '/tmp/qadam', bot: { key: process.env.API_SERVICE_KEY || undefined, username: process.env.TELEGRAM_BOT_USERNAME || undefined }, publicDir: join(here, 'public'), remote }).catch((e) => { app = undefined; throw e; });
   (await app)(req, res);
 };

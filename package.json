@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "node scripts/dev.mjs",
+    "dev:all": "node scripts/all.mjs",
     "build": "node scripts/build.mjs",
     "start": "node dist/server.mjs",
     "test": "vitest run",

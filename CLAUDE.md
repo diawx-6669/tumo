@@ -9,6 +9,7 @@
 | Claude №3 | feat/assistant | client/assistant/, tests/assistant/, docs/qa/ |
 | Claude №4 | feat/life | client/life/, tests/life/ |
 | Claude «Дизайн» | feat/design | client/ui/, client/screens/ (кроме Map.tsx), client/Shell.tsx, client/StairView.tsx, client/show/, все *.css, tests/show/ |
+| Claude «Telegram» | feat/telegram-integration | telegram-bot/, client/telegram/, server/bot/, scripts/all.mjs, start-all-mac.command и по одной строке подключения в чужом файле |
 | Claude «Новое» | feat/next | client/next/, tests/next/ и по одной строке подключения в чужом файле |
 
 Ветки feat/family, feat/assistant, feat/wow-effects, feat/life, feat/design и feat/next слиты в `main` 25.12. Дальше: `git fetch && git merge origin/main`, работа по-прежнему в своей папке и ветке.
